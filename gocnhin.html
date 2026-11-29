@@ -45,7 +45,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background-color .4s, color .4s;
 }
-/* sương mờ phía trên và dưới màn hình */
+ 
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:9vh;pointer-events:none;z-index:2}
 body::before{top:0;background:linear-gradient(var(--bg) 20%,transparent)}
 body::after{bottom:0;background:linear-gradient(transparent,var(--bg) 80%)}
@@ -161,7 +161,7 @@ h1 .w{display:inline-block;animation:surface 2.6s cubic-bezier(.2,.6,.2,1) both}
 .fx-shade{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;
   background:radial-gradient(ellipse 75% 65% at 50% 55%,rgba(5,7,8,.55),rgba(5,7,8,.97))}
 .fx-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-/* tên riêng: người màu ấm, thẻ và hệ xanh băng, vật phẩm màu đồng; lần đầu trong chương loé sáng một nhịp */
+ 
 :root{--nm-person:#94503F;--nm-item:#7D6528}
 :root[data-theme="dark"]{--nm-person:#E2A894;--nm-item:#D2B470}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nm-person:#E2A894;--nm-item:#D2B470}}
@@ -175,7 +175,7 @@ em .nm{font-style:italic}
 @keyframes nmlit{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .7em currentColor,0 0 .2em currentColor}100%{text-shadow:0 0 0 transparent}}
 @keyframes nmlitice{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .9em currentColor,0 0 .25em currentColor}100%{text-shadow:0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.nm.first.lit{animation:none}}
-/* chỗ chạm được: nhịp tròn màu đèn đập liên tục tới khi người đọc chạm, chữ gợi ý màu đèn; tranh động không có dấu này */
+ 
 .tap-host{position:relative}
 .tapdot{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none;z-index:2}
 .tapdot::before,.tapdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lamp);opacity:0;animation:tapring 2.4s ease-out infinite}
@@ -195,7 +195,7 @@ em .nm{font-style:italic}
 .act-rub{position:relative;margin:2.4em -16px}
 .act-rub canvas{display:block;width:100%;height:min(44vh,320px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
 @media (min-width:720px){.act-rub{margin-left:-4em;margin-right:-4em}}
-/* tin nhắn Luke và Clevia ở ch03: bong bóng như trên màn hình điện thoại */
+ 
 .scene p.msg{text-indent:0;max-width:78%;margin:.55em 0;padding:.5em .85em;border-radius:1.1em;font-size:.93em;line-height:1.5;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .scene p.msg.in{background:var(--veil);border-bottom-left-radius:.35em}
 .scene p.msg.out{margin-left:auto;background:color-mix(in srgb,var(--ice) 22%,var(--bg));border-bottom-right-radius:.35em}
@@ -241,7 +241,7 @@ em .nm{font-style:italic}
 .dust.gone{opacity:0;pointer-events:none}
 .protect-hint{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;text-align:center;font-size:13px;letter-spacing:.08em;color:var(--lamp);opacity:0;transition:opacity .6s;pointer-events:none}
 .protect-hint.on{opacity:1}
-/* tương tác người đọc */
+ 
 .act{margin:2.4em auto;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .act-hint{display:block;margin-top:.5em;font-size:13px;color:var(--soft);font-style:italic;letter-spacing:.03em;transition:opacity 1.2s}
 .act.done .act-hint,.act.holding .act-hint{opacity:0}
@@ -314,7 +314,7 @@ em .nm{font-style:italic}
 
 
 
-/* lời thoại: vạch màu theo người nói, câu đắt đóng khung riêng */
+ 
 :root{--sp-clevia:#8E2238;--sp-luke:#2F4E82;--sp-leon:#4F5B68;--sp-other:#94503F;--sp-x:#9AA49F}
 :root[data-theme="dark"]{--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}}
@@ -329,7 +329,7 @@ em .nm{font-style:italic}
 .scene p.say[data-act~="line"].seen{animation:lineIn .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 
-/* năng lực nhân vật chính kích hoạt: đoạn chữ liên quan loé lên rồi giữ vạch màu */
+ 
 :root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224}
 :root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}}
@@ -439,7 +439,7 @@ em .nm{font-style:italic}
 .tg-msg{margin:2.6em 0 0}
 
 
-/* Bộ sưu tập thẻ: thẻ nhỏ bay vào biểu tượng album ở góc dưới phải */
+ 
 .bst-fly{position:fixed;z-index:60;width:58px;aspect-ratio:856/540;border-radius:5px;pointer-events:none;
   background:linear-gradient(135deg,#2c3436,#101518);border:1px solid #56636a;box-shadow:0 0 18px color-mix(in srgb,var(--ice) 60%,transparent);
   transition:transform .85s cubic-bezier(.5,0,.2,1),opacity .85s ease}
@@ -457,7 +457,7 @@ em .nm{font-style:italic}
 @media (prefers-reduced-motion: reduce){.bst-fly{transition:none}.bst-pill{transition:none}.bst-pill.hit svg{animation:none}}
 
 
-/* Nhật ký hệ thống: một dòng xanh băng thoáng hiện dưới thanh đầu trang */
+ 
 .nk-line{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));z-index:57;transform:translate(-50%,-8px);opacity:0;pointer-events:none;
   max-width:calc(100vw - 32px);padding:.45em .9em;border-radius:3px;background:rgba(8,16,20,.9);border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);
   color:#8FD3E0;font-size:13.5px;line-height:1.4;letter-spacing:.01em;text-align:center;box-shadow:0 0 18px -4px color-mix(in srgb,var(--ice) 45%,transparent);
@@ -608,10 +608,9 @@ article p.pen-flash{animation:penflash .8s ease-out}
 
 </style>
 <style>
-/* Giao diện chính trang đọc (Clair chốt 24/11): "Đêm Artos dịu + Trang sách" và thoại G (ngoặc màu người nói, sáng lên khi đọc tới).
-   theme.js luôn gắn data-ui="b c soft" và data-say="g" lên <html>. */
+ 
 
-/* ================= GIAO DIỆN B: ĐÊM ARTOS ================= */
+ 
 @property --tint{syntax:"<color>";inherits:true;initial-value:transparent}
 html[data-ui~="b"]{--tint:transparent;transition:--tint 2.4s ease}
 html[data-ui~="b"] .ui-amb{position:fixed;inset:-10vh 0;z-index:0;pointer-events:none;
@@ -638,7 +637,7 @@ html[data-ui~="b"] .scene .plate canvas{-webkit-mask-image:radial-gradient(ellip
 html[data-ui~="b"] .end{border-top:0;position:relative}
 html[data-ui~="b"] .end::before{content:"";position:absolute;top:0;left:15%;right:15%;border-top:1px solid var(--ice);opacity:.4;box-shadow:0 0 12px var(--ice)}
 html[data-ui~="b"] .end .mark{font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ice)}
-/* trang chủ */
+ 
 html[data-ui~="b"] .toc-hero{position:relative;text-align:center;padding-top:calc(90px + env(safe-area-inset-top))}
 html[data-ui~="b"] .toc-hero .plate{display:none}
 html[data-ui~="b"] .toc-hero .ui-rings{top:120px}
@@ -652,7 +651,7 @@ html[data-ui~="b"] .toc .n{color:var(--ice);font-size:1.25em;font-weight:300;fle
 html[data-ui~="b"] .toc li.read{opacity:.7}
 @media (prefers-reduced-motion: reduce){html[data-ui~="b"] .ui-rings g,html[data-ui~="b"] .break::before{animation:none}}
 
-/* ================= GIAO DIỆN C: TRANG SÁCH ================= */
+ 
 html[data-ui~="c"]{--disp:"Literata",Georgia,serif}
 html[data-ui~="c"]:not([data-theme="dark"]){--bg:#EDEFF0;--veil:#E1E4E7;--ink:#1D2126;--soft:#626A72;--line:#C8CDD2}
 @media (prefers-color-scheme: dark){html[data-ui~="c"]:not([data-theme="light"]){--bg:#111315;--veil:#1A1D21;--ink:#DCDEE0;--soft:#8A9097;--line:#2B3035}}
@@ -682,7 +681,7 @@ html[data-ui~="c"] .toc a::after{content:"";order:2;flex:1;border-bottom:1px dot
 
 @keyframes uiHeard{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 .55em color-mix(in srgb,var(--sp) 70%,transparent)}100%{text-shadow:0 0 0 transparent}}
 
-/* ================= B DỊU (?giao=d) và B + C (?giao=e): thêm lớp "soft" ================= */
+ 
 html[data-ui~="soft"] .ui-rings{width:min(78vw,380px);opacity:.22}
 html[data-ui~="soft"] .ui-rings g{animation-duration:160s}
 html[data-ui~="soft"] .chapno{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--ice);-webkit-text-stroke:0;margin:0 0 1em;opacity:.85}
@@ -694,7 +693,7 @@ html[data-ui~="soft"] .toc li{border:0;border-bottom:1px solid var(--line);borde
 html[data-ui~="soft"] .toc li:hover{box-shadow:none}
 html[data-ui~="soft"] .toc a{padding:.85em 0}
 html[data-ui~="soft"] .toc .n{font-size:1em}
-/* B + C: chữ và nền của trang sách, vòng tròn và nhuốm màu của đêm Artos, đổi sang màu đồng */
+ 
 
 html[data-ui~="c"][data-ui~="b"] .chapno{color:var(--lamp);font-variant:normal;text-transform:uppercase;font-size:13px;letter-spacing:.38em}
 html[data-ui~="c"][data-ui~="b"] .chapno::before,html[data-ui~="c"][data-ui~="b"] .chapno::after{content:none}
@@ -703,7 +702,7 @@ html[data-ui~="c"][data-ui~="b"] .end::before{box-shadow:none}
 html[data-ui~="c"][data-ui~="b"] .end .mark{color:var(--soft);letter-spacing:0;text-transform:none;font-size:24px}
 html[data-ui~="c"][data-ui~="b"] .toc .n{color:var(--lamp)}
 
-/* ================= THOẠI G: ngoặc màu + sáng lên (D gộp F) ================= */
+ 
 html[data-say="g"] .scene p.say{border-left:0;margin:.6em 0;padding-left:0;text-indent:0}
 html[data-say="g"] .say .q{transition:color 1.6s ease,text-shadow 2.4s ease;color:var(--ink)}
 html[data-say="g"] .say .qm,html[data-say="g"] .say .qe{color:var(--sp);opacity:.35;transition:opacity 1.2s}
@@ -713,9 +712,7 @@ html[data-say="g"] .say.heard .q{animation:uiHeard 2.4s ease-out}
 html[data-say="g"] .say-x .qm,html[data-say="g"] .say-x .qe{color:var(--soft)}
 html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
-/* ================= BẢNG MÀU (Clair chốt 24/11, sửa 28/11): giao diện trang đọc chỉ đỏ, xanh nước biển của Artos, trắng đen; không vàng, cam, đồng.
-   Luật này CHỈ cho giao diện (nút, link, khung, nền, thanh). Chữ, màu riêng nhân vật, hiệu ứng, tranh: tự do mọi màu. =================
-   --lamp đổi ở <body> nên mọi chữ, nút, nhịp chạm, chữ cái đầu cảnh thành đỏ; tranh động vẫn đọc --lamp ở <html> nên ánh đèn trong tranh giữ nguyên. */
+ 
 html body{--lamp:#B3263A}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) body{--lamp:#E2566C}}
 html[data-theme="dark"] body{--lamp:#E2566C}
@@ -728,12 +725,12 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
 </style>
 <script>
-/* Giao diện chính (Clair chốt 24/11): Đêm Artos dịu + Trang sách, thoại G. CSS ở theme.css. */
+
 (function () {
   var root = document.documentElement;
   root.setAttribute('data-ui', 'b c soft');
   root.setAttribute('data-say', 'g');
-  // màu nhuốm nền theo tiếng nền của cảnh
+
   var TINT = { night: '#1d3a52', rivernight: '#1d3a52', nighttense: '#3a1d2a', chains: '#2b3440', void: '#101c26', cave: '#1b2a2a', mine: '#26282c', shaft: '#1e2a2c', anvil: '#262a2e', stillshaft: '#101c26', shuffle: '#2e1a20', dust: '#2a2626',
     hearth: '#5a1a24', hearthlow: '#40161e', hut: '#3a1e26', whet: '#2e2a30', dusk: '#40243a', dawn: '#40303c',
     day: '#2a3c48', noon: '#384650', farm: '#2a3c44', paddy: '#26404a', market: '#3a2a34', street: '#33393f', run: '#3f2a2a',
@@ -760,7 +757,6 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
     document.querySelectorAll('.scene[data-sound]').forEach(function (s) { io.observe(s); });
     addEventListener('a07-theme', paint);
 
-    // thoại: tách dấu ngoặc để tô màu người nói, sáng lên khi đọc tới
     document.querySelectorAll('.say .q').forEach(function (q) {
       var h = q.innerHTML; if (h.charAt(0) === '“') h = '<span class="qm">“</span>' + h.slice(1);
       if (h.slice(-1) === '”') h = h.slice(0, -1) + '<span class="qe">”</span>';
@@ -781,14 +777,14 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .gn-count{color:var(--ice);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1.6em}
 .gch h2{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin:2em 0 1em;padding-bottom:.6em;border-bottom:1px solid color-mix(in srgb,var(--ice) 35%,transparent)}
 .gch h2 span{text-transform:none;letter-spacing:0;font-style:italic;font-size:15px;color:var(--soft);margin-left:.5em}
-/* Clair 25/11: hai cột, chương nào có nhiều bài thì trải cả hàng */
+ 
 .gwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
 @media (min-width:720px){.gwrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .gch.multi{grid-column:1/-1}
 .gch h2{margin:1.6em 0 .9em}
 .gch h2 span{display:block;margin:.35em 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grow{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px}
-/* thẻ: mặt lưng vòng tròn rối như mọi thẻ trong truyện; mặt trước ghi ai kể và tên bài */
+ 
 .pc{position:relative;aspect-ratio:5/7;perspective:1100px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .pc .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.3,.7,.2,1);transform:rotateY(180deg)}
 .pc.up .in{transform:none}
@@ -811,7 +807,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .pc.luke{--pv:#8FD3E0}.pc.leon{--pv:#b4bec4}.pc.phu{--pv:#c3a8ec}
 .pc.locked .in{transform:rotateY(180deg)}.pc.locked .ba svg{filter:grayscale(1) brightness(.55)}
 .pc.locked .tag{opacity:.9}
-/* thẻ đã lật: mặt lưng ghi người kể (trên) và tên bài (dưới vòng tròn), màu người kể */
+ 
 .pc .tw,.pc .tt{display:none}
 .pc.seen .tw{display:block;color:var(--pv);opacity:1;letter-spacing:.16em}
 .pc.seen .tt{display:block;position:absolute;left:8%;right:8%;top:70%;text-align:center;font-size:15px;line-height:1.2;font-style:italic;color:#ece7dc}
@@ -819,7 +815,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @keyframes pcnope{0%,100%{translate:0}25%{translate:-6px}50%{translate:5px}75%{translate:-3px}}
 .pc:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:14px}
 .gn-empty{color:var(--soft);font-style:italic}
-/* bài đọc: cùng kiểu chữ với trang chương */
+ 
 .reader{margin-top:.4em}
 .reader .rh{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pv);margin:0 0 .4em}
 .reader h2{font-weight:300;font-style:italic;font-size:clamp(32px,8vw,48px);line-height:1.1;margin:0 0 1.2em;text-shadow:0 0 .6em color-mix(in srgb,var(--pv) 35%,transparent)}
@@ -834,7 +830,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .gn-go a.cur{background:var(--veil);border-color:var(--lamp)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gn-title{text-shadow:0 0 18px rgba(143,211,224,.4)}}
 :root[data-theme="dark"] .gn-title{text-shadow:0 0 18px rgba(143,211,224,.4)}
-/* nét riêng của Luke: sợi chỉ đỏ dọc mép trái, dài dần theo chỗ đang đọc, rung ở đoạn có sợi chỉ */
+ 
 .thread{position:fixed;left:1px;top:0;width:14px;height:100vh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}
 .reader.luke ~ .thread.on{opacity:1}
 .thread path{fill:none;stroke:#B3263A;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(226,86,108,.55))}
@@ -844,7 +840,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @keyframes twang{0%{transform:none}8%{transform:translateX(3px) skewY(.6deg)}18%{transform:translateX(-2.4px)}30%{transform:translateX(1.8px)}44%{transform:translateX(-1.1px)}60%{transform:translateX(.6px)}100%{transform:none}}
 .pv-text p.pluck.lit{text-shadow:0 0 .8em color-mix(in srgb,var(--lamp) 25%,transparent);transition:text-shadow 1.2s}
 .pv-text p.hit.lit{color:var(--pv);transition:color .5s}
-/* khối tương tác: nhẹ, không loé, không rung trang */
+ 
 .gact{margin:1.6em auto 2em;max-width:20em;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;user-select:none;-webkit-user-select:none}
 .gact:focus-visible .pb-stage{box-shadow:0 0 0 2px var(--lamp)}
 .gact-hint{font-size:13px!important;letter-spacing:.06em;color:var(--soft);margin:.7em 0 0!important;line-height:1.4!important;font-style:italic}
@@ -875,7 +871,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @keyframes pmwait{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .palm.hold .pm-hand{animation:none;transform:scale(.92);border-color:var(--pv);box-shadow:0 0 18px color-mix(in srgb,var(--pv) 55%,transparent)}
 .palm.done .pm-hand{animation:none;border-color:var(--pv);box-shadow:0 0 12px color-mix(in srgb,var(--pv) 40%,transparent)}
-/* nét riêng của Leon: chuỗi mắt xích dọc mép trái, thêm từng mắt theo chỗ đang đọc; lắc ở đoạn có sợi xích */
+ 
 .lkedge{position:fixed;left:0;top:0;width:16px;height:100vh;overflow:hidden;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}
 .reader.leon ~ .lkedge.on{opacity:1}
 .lkedge ellipse{fill:none;stroke:#6b767c;stroke-width:1.3;opacity:0;transition:opacity .5s}
@@ -890,7 +886,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .gact.links:focus-visible .lk-stage{box-shadow:0 0 0 2px var(--lamp)}
 .lk-cv{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion: reduce){.lkedge.rattle svg{animation:none!important}}
-/* nét riêng của Talia: vết nứt dọc mép trái dài dần theo chỗ đang đọc; đoạn có "vết nứt" thì toác thêm một nhánh */
+ 
 .tkedge{position:fixed;left:0;top:0;width:16px;height:100vh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s}
 .reader.n-talia ~ .tkedge.on{opacity:1}
 .tkedge path{fill:none;stroke:#3a3530;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
@@ -908,7 +904,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .ck-n.bump{animation:cknum .35s ease-out}
 @keyframes cknum{0%{transform:scale(1.35)}100%{transform:none}}
 @media (prefers-reduced-motion: reduce){.tkedge.crk svg,.ck-n.bump,.tkedge path.b{animation:none!important}.tkedge path.b{stroke-dashoffset:0}}
-/* nét riêng của Mira: mạch máu đỏ mảnh dọc mép trái, dài dần theo chỗ đang đọc, đập đều; đoạn có "mạch" thì đập mạnh; cuối bài thì lặng */
+ 
 .vnedge{position:fixed;left:0;top:0;width:16px;height:100vh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;--vn:#B3263A}
 .reader.n-mira ~ .vnedge.on{opacity:1}
 .vnedge svg{animation:vnbeat 1.1s ease-out infinite}
@@ -928,22 +924,22 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @media (prefers-reduced-motion: reduce){.vnedge svg,.vnedge.thb path{animation:none!important}}
 @media (prefers-reduced-motion: reduce){.pc .in{transition:none!important}.thread.twang svg,.pb-stone,.pm-hand{animation:none!important}.pc.turning .in,.pc.new .ba,.pc.turning .fa::after{animation:none!important}}
 
-/* đợt 2: khối giữ nguyên bề ngang dù dòng gợi ý ngắn đi */
+ 
 .gact.lash,.gact.call,.gact.mun,.gact.send{width:100%;max-width:20em}
-/* quất xích (Leon) */
+ 
 .ls-stage{position:relative;height:180px;border-radius:12px;overflow:hidden;touch-action:manipulation}
 .gact.lash:focus-visible .ls-stage,.gact.call:focus-visible .cl-stage,.gact.mun:focus-visible .mn-stage,.gact.send:focus-visible .sd-stage{box-shadow:0 0 0 2px var(--lamp)}
 .ls-cv,.cl-cv,.mn-cv{position:absolute;inset:0;width:100%;height:100%}
-/* áp tay gọi cá (Oscar) */
+ 
 .cl-stage{position:relative;height:180px;border-radius:12px;overflow:hidden;touch-action:none;-webkit-touch-callout:none}
 .cl-n{position:absolute;right:14px;bottom:8px;font-style:italic;font-size:20px;color:#bfe3ea;text-shadow:0 0 10px rgba(143,211,224,.5);pointer-events:none}
 .gact.call.enough .gact-hint{color:var(--pv)}
-/* Mun trong khói (Ruby) */
+ 
 .mn-stage{position:relative;height:190px;border-radius:12px;overflow:hidden;touch-action:none;-webkit-touch-callout:none;cursor:none}
 .mn-n{position:absolute;right:10px;top:8px;display:flex;gap:6px;pointer-events:none}
 .mn-n i{width:12px;height:17px;border-radius:2px;border:1px dashed rgba(195,168,236,.45)}
 .mn-n i.on{border:1px solid #9fb6c4;background:#14202b;box-shadow:0 0 8px rgba(195,168,236,.5)}
-/* gửi tin (Luke) */
+ 
 .sd-stage{position:relative;border-radius:14px;overflow:hidden;background:#0d1519;border:1px solid #22323a;padding:10px 10px 8px;text-align:left}
 .sd-log{height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%);mask-image:linear-gradient(to bottom,transparent,#000 40%)}
 .sd-log .b{max-width:78%;font-size:13px;line-height:1.4;padding:6px 10px;border-radius:12px;font-style:normal}
@@ -967,7 +963,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @keyframes sdgo{0%{box-shadow:0 0 0 0 rgba(143,211,224,.55)}70%,100%{box-shadow:0 0 0 10px rgba(143,211,224,0)}}
 .gact.send.sent .sd-tx,.gact.send.sent .sd-caret{opacity:0;transition:opacity .25s}
 .gact.send.sent .sd-go{animation:none;background:#22323a;color:#6d7b82}
-/* nét riêng Oscar: đường nước dọc mép trái */
+ 
 .oxedge{position:fixed;left:0;top:0;width:16px;height:100vh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;--ox:#2f7f95}
 .reader.n-oscar ~ .oxedge.on{opacity:1}
 .oxedge svg{animation:oxbr 4s ease-in-out infinite}
@@ -979,7 +975,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .oxedge{--ox:#7fc4d6}}
 :root[data-theme="dark"] .oxedge{--ox:#7fc4d6}
 .pv-text p.lap.lit{text-shadow:0 0 .8em rgba(127,196,214,.3);transition:text-shadow 1.2s}
-/* nét riêng Ruby: dấu chân mèo dọc mép trái */
+ 
 .rbedge{position:fixed;left:0;top:0;width:18px;height:100vh;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s;--rb:#6a4f98}
 .reader.n-ruby ~ .rbedge.on{opacity:1}
 .rbedge span{position:absolute;width:10px;height:10px;opacity:0;transform:scale(.6) rotate(8deg);transition:opacity .5s,transform .5s}
@@ -1967,11 +1963,11 @@ body > main{position:relative;z-index:1}
   var RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var dn=get('a07-done');if(dn===null)dn=get('a07-max');dn=+dn||0;
   var seen=[];try{seen=JSON.parse(get('a07-pov-seen')||'[]')||[]}catch(e){}
-  /* người kể chưa nêu tên: đọc hết tới chương nêu tên thì đổi sang tên thật */
+
   [].forEach.call(document.querySelectorAll('.wn'),function(x){if(dn>=+x.getAttribute('data-u'))x.textContent=x.getAttribute('data-real')});
   [].forEach.call(document.querySelectorAll('.pc[data-real]'),function(x){if(dn>=+x.getAttribute('data-u'))x.setAttribute('aria-label',x.getAttribute('data-real')+x.getAttribute('aria-label').replace(/^[^:]*/,''))});
   function mark(id){if(seen.indexOf(id)<0){seen.push(id);store('a07-pov-seen',JSON.stringify(seen))}}
-  /* tiếng theo nút Tiếng (a07-sfx); không tiếng trầm */
+
   var ac=null,out=null,nb=null;
   function ctx(){if(get('a07-sfx')==='off')return null;if(!ac){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
     ac=new AC();out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -2003,8 +1999,7 @@ body > main{position:relative;z-index:1}
     open++;if(seen.indexOf(id)>=0)c.classList.add('seen');else c.classList.add('new')});
   document.getElementById('pcount').textContent=open?'Đã mở '+open+' góc nhìn':'';
   var reader=document.getElementById('reader'),list=document.getElementById('plist'),thr=document.getElementById('thread'),thp=thr.querySelector('path');
-  /* sợi chỉ dài dần theo chỗ đang đọc; tới đoạn có sợi chỉ thì rung khẽ (mỗi đoạn một lần) */
-  /* nét riêng Leon: chuỗi mắt xích dọc mép trái, thêm từng mắt theo chỗ đang đọc; lắc khẽ ở đoạn có "sợi xích" */
+
   var lke=document.getElementById('lkedge'),LK=[],fp=[];
   function buildEdge(){var n=Math.ceil(innerHeight/13)+1,ns='http://www.w3.org/2000/svg',sv=lke.querySelector('svg');sv.innerHTML='';sv.setAttribute('viewBox','0 0 16 '+(n*13));sv.setAttribute('height',n*13);LK=[];
     for(var i=0;i<n;i++){var e=document.createElementNS(ns,'ellipse');e.setAttribute('cx',8);e.setAttribute('cy',i*13+7);e.setAttribute('rx',i%2?1.6:4.2);e.setAttribute('ry',7.6);sv.appendChild(e);LK.push(e)}
@@ -2013,7 +2008,7 @@ body > main{position:relative;z-index:1}
     tkP=p;if(reader.classList.contains('n-talia'))tkp.style.strokeDashoffset=String(1-p);
     if(reader.classList.contains('leon')){if(!LK.length)buildEdge();var k=Math.round(p*LK.length);LK.forEach(function(e,i){e.classList.toggle('on',i<k)})}}
   addEventListener('resize',function(){if(LK.length){LK=[];readScroll()}});
-  /* nét riêng Talia: vết nứt dọc mép trái, dài dần theo chỗ đang đọc; đoạn có "vết nứt" thì toác thêm một nhánh, tiếng rắc khẽ */
+
   var tke=document.getElementById('tkedge'),tkp=tke.querySelector('path.m'),tkg=tke.querySelector('g'),tkP=0;
   (function(){var d='M8 0',y=0,x=8,k=1;while(y<1000){y+=18+Math.abs(Math.sin(k*3.7))*26;x=8+Math.sin(k*2.3)*3.2+Math.sin(k*.7)*1.6;d+=' L'+x.toFixed(1)+' '+Math.min(1000,y).toFixed(0);k++}tkp.setAttribute('d',d)})();
   function tkBranch(){var y=Math.max(20,Math.min(980,tkP*1000)),side=Math.random()<.5?-1:1,ns='http://www.w3.org/2000/svg',p=document.createElementNS(ns,'path'),x=8,yy=y,d='M8 '+y.toFixed(0);
@@ -2026,13 +2021,13 @@ body > main{position:relative;z-index:1}
       if(el.classList.contains('rattle')&&!reader.hidden&&reader.classList.contains('leon')){lke.classList.remove('rattle');void lke.offsetWidth;lke.classList.add('rattle');SND.rattle()}
       if(el.classList.contains('crackle')&&!reader.hidden&&reader.classList.contains('n-talia')){tkBranch();SND.crk()}})},{rootMargin:'0px 0px -35% 0px'});
     [].forEach.call(document.querySelectorAll('.pv-text p.pluck,.pv-text p.rattle,.pv-text p.crackle'),function(p){io.observe(p)})}
-  /* viên sỏi: thả xuống, tiếng lách cách đúng lúc chạm đất, đoạn "vang lên đúng lúc" sáng lên */
+
   [].forEach.call(document.querySelectorAll('.gact.pebble'),function(a){var busy=0;
     function go(){if(busy)return;busy=1;a.classList.remove('land','back');a.classList.add('drop');
       setTimeout(function(){a.classList.remove('drop');a.classList.add('land','used');SND.clink();var h=a.parentNode.querySelector('p.hit');if(h)h.classList.add('lit');a.querySelector('.gact-hint').textContent='thả lại'},RED?0:420);
       setTimeout(function(){a.classList.add('back')},RED?600:1500);setTimeout(function(){a.classList.remove('land','back');busy=0},RED?700:2100)}
     a.onclick=go;a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  /* nắm tay: giữ thì nhịp sợ dịu dần (3,2 giây), buông sớm thì giật lại; đỏ sang tím; dịu hẳn thì đoạn "Bà lại nắm lấy tay cậu" sáng lên */
+
   [].forEach.call(document.querySelectorAll('.gact.palm'),function(a){
     var cv=a.querySelector('.pm-cv'),g=cv.getContext('2d'),st=a.querySelector('.pm-stage'),hint=a.querySelector('.gact-hint'),c=0,hold=0,done=0,last=0,ph=0,run=0,nextTick=0,W=0,H=0;
     function fit(){var d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}
@@ -2047,7 +2042,7 @@ body > main{position:relative;z-index:1}
       g.strokeStyle=col;g.lineWidth=1.6;g.shadowColor=col;g.shadowBlur=done?6:4+6*(1-c);g.beginPath();
       for(var x=0;x<=W;x+=2){var u=x/W,env=Math.sin(u*Math.PI),k=Math.pow(Math.max(0,Math.sin(ph-u*9)),8),jit=(1-c)*(Math.sin(x*.9+now*.04)*.5+Math.sin(x*.37+now*.023)*.5),y=mid-env*(k*H*.32*amp+jit*H*.05*(done?0:1));x?g.lineTo(x,y):g.moveTo(x,y)}
       g.stroke();g.shadowBlur=0;
-      /* nhịp chưa yên của chính bà: một chấm nhỏ ở góc, run nhẹ mãi */
+
       if(done){var bx=W*.86,by=H*.24,q=Math.pow(Math.max(0,Math.sin(now*.011)),4);g.fillStyle=mix(red,'#8a6fb8',.6);g.globalAlpha=.35+.4*q;g.beginPath();g.arc(bx+Math.sin(now*.05)*.8,by,2+q*1.5,0,7);g.fill();g.globalAlpha=1}
       if(run)requestAnimationFrame(frame)}
     var io2='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=1;last=0;fit();requestAnimationFrame(frame)}else if(!e.isIntersecting)run=0})}):null;
@@ -2059,7 +2054,7 @@ body > main{position:relative;z-index:1}
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){st.addEventListener(n,off)});
     st.addEventListener('contextmenu',function(e){e.preventDefault()});
     a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)on()}};a.onkeyup=function(e){if(e.key==='Enter'||e.key===' ')off()}});
-  /* dò mắt xích: chạm / miết, mắt được chạm sáng lên, gợn chạy về phía Leon (bên phải); đủ 5 mắt thì rụt về */
+
   [].forEach.call(document.querySelectorAll('.gact.links'),function(a){
     var cv=a.querySelector('.lk-cv'),g=cv.getContext('2d'),st=a.querySelector('.lk-stage'),hint=a.querySelector('.gact-hint'),N=9,T=[],P=[],waves=[],cnt=0,done=0,doneAt=0,down=0,run=0,W=0,H=0,kb=0;
     for(var i=0;i<N;i++){T.push(0);P.push(null)}
@@ -2070,13 +2065,13 @@ body > main{position:relative;z-index:1}
       if(!done)off+=Math.sin(now*.0013+i*.7)*H*.008;return[x,y+off]}
     function touch(i,px,py,now){if(done||i<0||i>=N)return;var fresh=!T[i];T[i]=now;if(fresh){cnt++;P[i]=[px,py];waves.push({i:i,t:now});SND.tink(i);
         hint.textContent=cnt<5?'dò tiếp…':'';if(cnt>=5){done=1;doneAt=now;a.classList.add('done','used');setTimeout(function(){hint.textContent='cái chạm rụt về';SND.still();var h=a.parentNode.querySelector('p.hit');if(h)h.classList.add('lit');
-          /* đưa dấu ngón tay sang chuỗi mắt xích dọc mép trang */
+
           if(LK.length){var on=0;LK.forEach(function(e){if(e.classList.contains('on'))on++});var base=Math.max(0,on-N);fp=[];T.forEach(function(v,k){if(v)fp.push(base+k)});fp.forEach(function(k){if(LK[k])LK[k].classList.add('fp')})}},RED?0:700)}}}
     function hitAt(e){var r=st.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now(),best=-1,bd=1e9;
       for(var i=0;i<N;i++){var p=pos(i,now),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=i}}
       if(bd<Math.max(26,W/N*.7))touch(best,(x-pos(best,now)[0])/(W/N),(y-pos(best,now)[1])/H,now)}
     function frame(now){if(!W)fit();g.clearRect(0,0,W,H);var col=css('--pv','#b4bec4'),lamp=css('--lamp','#8FD3E0'),lw=Math.max(1.4,W/220),lnk=W/N*.62;
-      /* đầu xích bên phải chạy ra khỏi khung, về phía Leon */
+
       g.lineWidth=lw;
       for(var i=0;i<N;i++){var p=pos(i,now),q=pos(Math.min(N-1,i+1),now),ang=i<N-1?Math.atan2(q[1]-p[1],q[0]-p[0]):Math.atan2(p[1]-pos(i-1,now)[1],p[0]-pos(i-1,now)[0]),lit=T[i]?Math.max(done?.35:.45,1-(now-T[i])/1400):0;
         g.save();g.translate(p[0],p[1]);g.rotate(ang);
@@ -2084,7 +2079,7 @@ body > main{position:relative;z-index:1}
         g.strokeStyle=col;g.globalAlpha=done&&!T[i]?.55:1;g.beginPath();g.ellipse(0,0,lnk*.62,i%2?lnk*.12:lnk*.34,0,0,7);g.stroke();g.shadowBlur=0;
         if(lit>0){g.strokeStyle=lamp;g.globalAlpha=lit*.9;g.beginPath();g.ellipse(0,0,lnk*.62,i%2?lnk*.12:lnk*.34,0,0,7);g.stroke()}
         g.globalAlpha=1;g.restore();
-        /* dấu đầu ngón tay ở lại trên mắt xích */
+
         if(P[i]){var fx=p[0]+Math.max(-.3,Math.min(.3,P[i][0]))*lnk,fy=p[1]+Math.max(-.12,Math.min(.12,P[i][1]))*H;g.fillStyle=lamp;g.globalAlpha=done?.28+.1*Math.sin(now*.002+i):.5;g.beginPath();g.ellipse(fx,fy,3.2,4.2,.3,0,7);g.fill();g.globalAlpha=1}}
       var e=pos(N-1,now);g.strokeStyle=col;g.globalAlpha=.6;g.beginPath();g.moveTo(e[0],e[1]);g.lineTo(W+4,e[1]-H*.06);g.stroke();g.globalAlpha=1;
       waves=waves.filter(function(w){return now-w.t<2600});
@@ -2097,7 +2092,7 @@ body > main{position:relative;z-index:1}
     ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){st.addEventListener(n,function(){down=0})});
     st.addEventListener('contextmenu',function(e){e.preventDefault()});
     a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(done)return;while(kb<N&&T[kb])kb++;touch(kb,0,0,performance.now());kb+=2}}});
-  /* đếm vết nứt: mép tối ép dần vào, chạm vết nứt thì đếm được và mép nới ra; đủ bảy vết thì tiếng cuốc vang lại */
+
   [].forEach.call(document.querySelectorAll('.gact.cracks'),function(a){
     var cv=a.querySelector('.ck-cv'),g=cv.getContext('2d'),st=a.querySelector('.ck-stage'),hint=a.querySelector('.gact-hint'),num=a.querySelector('.ck-n'),N=10,NEED=7,C=[],cnt=0,done=0,doneAt=0,run=0,W=0,H=0,last=0,press=.15,nextPass=0,passAt=-1e9,kb=0;
     function sd(i){var x=Math.sin(i*12.9898+4.1)*43758.5453;return x-Math.floor(x)}
@@ -2122,10 +2117,10 @@ body > main{position:relative;z-index:1}
       g.lineCap='round';
       C.forEach(function(c,i){var lit=c.t?Math.max(.55,1-(now-c.t)/1600):0;g.lineWidth=i?1.3:2;g.strokeStyle='rgba(0,0,0,.85)';line(c);
         if(lit){g.save();g.strokeStyle=pv;g.globalAlpha=lit;g.shadowColor=pv;g.shadowBlur=8*lit;g.lineWidth=i?1.4:2;line(c);g.restore()}});
-      /* bóng ngoài khe đi qua: vệt tối lướt ngang, dừng, đi tiếp */
+
       if(!done&&!RED&&now>nextPass&&run){passAt=now;nextPass=now+6500+Math.random()*3000;SND.pass()}
       var pa=(now-passAt)/3200;if(pa>=0&&pa<1){var sx=pa<.4?pa/.4*.5:pa<.6?.5:.5+(pa-.6)/.4*.5,sh=g.createLinearGradient(0,0,W,0);sh.addColorStop(Math.max(0,sx-.15),'rgba(0,0,0,0)');sh.addColorStop(sx,'rgba(0,0,0,.45)');sh.addColorStop(Math.min(1,sx+.15),'rgba(0,0,0,0)');g.fillStyle=sh;g.fillRect(0,0,W,H)}
-      /* mép tối ép vào theo nỗi sợ chỗ kín, phập phồng theo hơi thở bằng mũi */
+
       var br=.5+.5*Math.sin(now*.0016),ew=W*(.04+.3*press)+br*W*.015*(done?0:1);
       if(ew>1){var L=g.createLinearGradient(0,0,ew,0);L.addColorStop(0,'rgba(0,0,0,.97)');L.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=L;g.fillRect(0,0,ew,H);
         var Rg=g.createLinearGradient(W,0,W-ew,0);Rg.addColorStop(0,'rgba(0,0,0,.97)');Rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=Rg;g.fillRect(W-ew,0,ew,H)}
@@ -2136,18 +2131,17 @@ body > main{position:relative;z-index:1}
     st.addEventListener('pointerdown',function(e){ctx();hitAt(e)});
     st.addEventListener('contextmenu',function(e){e.preventDefault()});
     a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(done)return;while(kb<N&&C[kb].t)kb++;count(kb,performance.now())}}});
-  /* nét riêng Mira: một mạch máu đỏ mảnh dọc mép trái, dài dần theo chỗ đang đọc, đập đều; đoạn có chữ "mạch" thì đập mạnh một nhịp kèm tiếng tách;
-     tới "Rồi chị thôi đếm." thì thôi đập */
+
   var vne=document.getElementById('vnedge'),vnp=vne.querySelector('path.m');
   (function(){var d='M8 0',y=0,k=1;while(y<1000){y+=22+Math.abs(Math.sin(k*2.9))*24;d+=' L'+(8+Math.sin(k*1.7)*2.6+Math.sin(k*.5)*1.4).toFixed(1)+' '+Math.min(1000,y).toFixed(0);k++}vnp.setAttribute('d',d)})();
   addEventListener('scroll',function(){if(!reader.hidden&&reader.classList.contains('n-mira'))vnp.style.strokeDashoffset=String(1-tkP)},{passive:true});
   if('IntersectionObserver' in window){var io6=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||e.target._v)return;var el=e.target;el._v=1;el.classList.add('lit');if(reader.hidden||!reader.classList.contains('n-mira'))return;
       vne.classList.remove('thb');void vne.offsetWidth;vne.classList.add('thb');SND.tick(.05)})},{rootMargin:'0px 0px -35% 0px'});
     [].forEach.call(document.querySelectorAll('.pv-text p.throb'),function(p){io6.observe(p)});
-    /* đoạn cuối bài nằm sát đáy trang nên chỉ cần hiện trọn là đủ */
+
     var io8=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!reader.hidden&&reader.classList.contains('n-mira'))vne.classList.add('still')})},{threshold:.9});
     [].forEach.call(document.querySelectorAll('.pv-text p.flat'),function(p){io8.observe(p)})}
-  /* quấn băng: hai vòng có sẵn; người đọc quấn vòng ba; vòng bốn đang quấn dở thì bắp chân rút đi, băng tuột */
+
   [].forEach.call(document.querySelectorAll('.gact.wrap'),function(a){
     var cv=a.querySelector('.wr-cv'),g=cv.getContext('2d'),st=a.querySelector('.wr-stage'),hint=a.querySelector('.gact-hint'),num=a.querySelector('.wr-n'),
       W=0,H=0,run=0,bands=2,anim=null,gone=0,goneAt=0,first=0,nextBeat=0,beats=0,nextShuf=0,shufV=.025,press=0,last=0,sx=null;
@@ -2166,28 +2160,28 @@ body > main{position:relative;z-index:1}
     function frame(now){if(!W)fit();var dt=Math.min(.05,(now-(last||now))/1000);last=now;g.clearRect(0,0,W,H);
       var red=css('--vn','#E2566C'),gz='#ece8dc',bg=g.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,Math.max(W,H)*.7);bg.addColorStop(0,'#2a1c1e');bg.addColorStop(1,'#0e0b0c');g.fillStyle=bg;g.fillRect(0,0,W,H);
       var cx=W*.5,lw=Math.min(W*.24,96),off=gone?-ease((now-goneAt)/1100)*H*1.5:0,bh=H*.12;
-      /* nhịp mạch của người ấy: đều, không nhanh lên; bắp chân rút đi thì tiếng tách xa dần rồi tắt */
+
       var per=1100;if(first&&now>=nextBeat){nextBeat+=per;beats++;var v=gone?Math.max(0,.05-(now-goneAt)/5000*.05):.05;if(v>.004)SND.tick(v)}
       var beat=first?Math.pow(Math.max(0,1-((now-(nextBeat-per))/per)*4),2):.4*Math.pow(Math.max(0,Math.sin(now/per*Math.PI)),8);
       if(first&&!gone&&now>=nextShuf){nextShuf=now+2300;shufV=Math.min(.09,shufV+.012);SND.shuf(shufV)}
       if(first&&!gone)press=Math.min(1,press+dt*.08);else if(gone)press=Math.max(0,press-dt*.12);
       if(off>-H*1.4){g.save();g.translate(0,off);
-        /* da mỏng như giấy dầu: một dải mờ; xương trắng đục; mạch đỏ */
+
         var sk=g.createLinearGradient(cx-lw/2,0,cx+lw/2,0);sk.addColorStop(0,'rgba(240,200,190,0)');sk.addColorStop(.2,'rgba(240,200,190,.08)');sk.addColorStop(.8,'rgba(240,200,190,.08)');sk.addColorStop(1,'rgba(240,200,190,0)');g.fillStyle=sk;g.fillRect(cx-lw/2,-10,lw,H+20);
         g.strokeStyle='rgba(235,228,210,.28)';g.lineWidth=lw*.13;g.lineCap='round';g.beginPath();g.moveTo(cx-lw*.12,-10);g.quadraticCurveTo(cx-lw*.08,H*.5,cx-lw*.14,H+10);g.stroke();
         g.strokeStyle=red;g.shadowColor=red;g.shadowBlur=4+8*beat;g.globalAlpha=.55+.4*beat;g.lineWidth=2+1.2*beat;g.beginPath();g.moveTo(cx+lw*.1,-10);g.bezierCurveTo(cx+lw*.2,H*.3,cx+lw*.02,H*.6,cx+lw*.14,H+10);g.stroke();
         g.lineWidth=1+.6*beat;[[.2,-1],[.45,1],[.7,-1],[.85,1]].forEach(function(b){var y=H*b[0];g.beginPath();g.moveTo(cx+lw*.12,y);g.quadraticCurveTo(cx+lw*(.12+b[1]*.18),y+H*.05,cx+lw*(.12+b[1]*.36),y+H*.12);g.stroke()});
         g.shadowBlur=0;g.globalAlpha=1;
-        /* vết rách chéo */
+
         g.strokeStyle='#7a1f24';g.lineWidth=Math.max(3,lw*.07);g.beginPath();g.moveTo(cx-lw*.36,H*.3);g.quadraticCurveTo(cx,H*.45,cx+lw*.3,H*.64);g.stroke();
         g.strokeStyle='rgba(255,120,120,.25)';g.lineWidth=1;g.beginPath();g.moveTo(cx-lw*.34,H*.29);g.quadraticCurveTo(cx,H*.44,cx+lw*.31,H*.62);g.stroke();
         if(!gone)for(var i=0;i<bands;i++)band(cx,lw,H*.8-i*bh*.72,bh,1,gz,.95);
         if(anim){var u=ease((now-anim.t)/600);band(cx,lw,H*.8-anim.i*bh*.72,bh,anim.i>=3?Math.min(u,.42):u,gz,.95);if(u>=1&&anim.i<3){bands++;anim=null;num.textContent='còn '+(5-bands)+' vòng';hint.textContent=bands<3?'chạm để quấn một vòng':'chạm để quấn tiếp'}}
         g.restore()}
-      /* băng tuột: rơi xuống, vắt ngang đáy khung, đầu băng lay */
+
       if(gone){var du=(now-goneAt)/700;if(du<1)for(var j=0;j<=bands;j++)band(cx,lw,H*.8-j*bh*.72+du*du*H*.35,bh,j<bands?1:.42,gz,.95*(1-du));var fu=ease((now-goneAt-250)/900);if(fu>0){g.strokeStyle=gz;g.globalAlpha=.9*fu;g.lineWidth=Math.max(5,H*.05);g.lineCap='round';g.beginPath();g.moveTo(cx+lw*.4,H*.98);g.quadraticCurveTo(cx,H*(.98-.12*fu),cx-lw*.5,H*.86+(1-fu)*H*.1);
         for(var q=1;q<=12;q++){var uu=q/12;g.lineTo(cx-lw*.5-uu*W*.22,H*.86+uu*H*.08+Math.sin(now/380-uu*6)*H*.03*uu)}g.stroke();g.globalAlpha=1}}
-      /* tiếng chân tới gần: mép trên tối dần */
+
       if(press>.01){var tg=g.createLinearGradient(0,0,0,H*.7);tg.addColorStop(0,'rgba(0,0,0,'+(.9*press).toFixed(3)+')');tg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=tg;g.fillRect(0,0,W,H*.7)}
       if(run)requestAnimationFrame(frame)}
     var io7='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=1;last=0;fit();requestAnimationFrame(frame)}else if(!e.isIntersecting)run=0})}):null;
@@ -2197,7 +2191,6 @@ body > main{position:relative;z-index:1}
     st.addEventListener('contextmenu',function(e){e.preventDefault()});
     a.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 
-  /* ---------- tiếng thêm (không tiếng trầm) ---------- */
   SND.whip = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .12, 1300, 1.1, .07, 4800); };
   SND.clang = function (i) { if (!ctx()) return; var t = ac.currentTime; i = i || 0; noise(t, .035, 3600, 3, .15); tone(t, 1480 + i * 45, .55, .03, 'triangle'); tone(t + .004, 2230 + i * 60, .4, .016, 'sine'); tone(t, 3310, .22, .008, 'sine'); noise(t + .03, .3, 5200, 1.4, .035, 2600); };
   SND.lap = function (v) { if (!ctx()) return; var t = ac.currentTime; noise(t, .55, 900, 1.1, v || .035, 1500); };
@@ -2216,7 +2209,6 @@ body > main{position:relative;z-index:1}
   function runWhenSeen(a, start, stop) { if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }).observe(a); else start(); }
   function sd(i) { var x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); }
 
-  /* ---------- quất xích (Leon) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.lash'), function (a) {
     var cv = a.querySelector('.ls-cv'), g = cv.getContext('2d'), st = a.querySelector('.ls-stage'), hint = a.querySelector('.gact-hint'), W = 0, H = 0, run = 0,
       NB = 7, NEED = 4, n = 0, done = 0, L = null, sc = [], parts = [], sway = 0, swv = 0;
@@ -2243,21 +2235,21 @@ body > main{position:relative;z-index:1}
       if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; }
       var dk = 1;
       var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a2a26'); bg.addColorStop(1, '#1a1a17'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#030303'; g.fillRect(W * .08, H * .08, W * .84, H * .92); // miệng hầm sau cổng
+      g.fillStyle = '#030303'; g.fillRect(W * .08, H * .08, W * .84, H * .92);
       var cold = g.createRadialGradient(W * .5, H * .6, 0, W * .5, H * .6, W * .5); cold.addColorStop(0, 'rgba(60,70,72,.18)'); cold.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = cold; g.fillRect(0, 0, W, H);
-      // chấn song + hai thanh ngang
+
       for (var i = 0; i < NB; i++) { var x = bx(i); g.fillStyle = '#5a3a2a'; g.fillRect(x - 5, H * .06, 10, H * .94); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + 2, H * .06, 3, H * .94); g.fillStyle = 'rgba(200,120,80,.12)'; g.fillRect(x - 5, H * .06, 2, H * .94); }
       g.fillStyle = '#5a3a2a'; g.fillRect(bx(0) - 8, H * .14, bx(NB - 1) - bx(0) + 16, 7); g.fillRect(bx(0) - 8, H * .86, bx(NB - 1) - bx(0) + 16, 7);
-      // vết xước sáng đã để lại
+
       sc.forEach(function (s) { var x = bx(s.b), f = Math.min(1, (now - s.t) / 300); g.strokeStyle = 'rgba(244,236,222,' + (.55 + .4 * (1 - f)).toFixed(2) + ')'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - 5, s.y + 4 * s.s); g.lineTo(x + 5, s.y - 4 * s.s); g.stroke(); });
-      // ổ khoá trên vòng xích, lắc khi trúng
+
       swv += (-sway * 18 - swv * 3) * .016; sway += swv * .016; if (RED) sway = 0;
       var lx = (bx(3) + bx(4)) / 2, ly = H * .5; g.save(); g.translate(lx, ly - H * .06); g.rotate(sway);
       g.strokeStyle = '#6a3a26'; g.lineWidth = 3; for (var k = -2; k <= 2; k++) { if (!k) continue; g.beginPath(); g.ellipse(k * 12, 0, 6, 4, 0, 0, 7); g.stroke(); }
       g.strokeStyle = '#3a3a3c'; g.lineWidth = 4; g.beginPath(); g.arc(0, H * .06, 9, Math.PI, 0); g.stroke();
       var lkg = g.createLinearGradient(-14, 0, 14, 0); lkg.addColorStop(0, '#26262a'); lkg.addColorStop(.5, '#4a4a4c'); lkg.addColorStop(1, '#1e1e20'); g.fillStyle = lkg; g.beginPath(); g.moveTo(-14, H * .06); g.lineTo(14, H * .06); g.lineTo(14, H * .06 + 22); g.quadraticCurveTo(0, H * .06 + 30, -14, H * .06 + 22); g.fill();
       g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(-12, H * .06 + 2, 6, 18); g.restore();
-      // sợi xích đang quất: thép xám, cung từ mép trái dưới
+
       if (L) {
         var e = now - L.t, hx = bx(L.bi), hy = L.y, u = Math.min(1, e / 140), back = e > 300 ? Math.min(1, (e - 300) / 260) : 0;
         if (e >= 140 && !L.hit) impact(now);
@@ -2270,7 +2262,7 @@ body > main{position:relative;z-index:1}
         }
         if (e < 260 && e > 140) { var gl = g.createRadialGradient(hx, hy, 0, hx, hy, 46); gl.addColorStop(0, 'rgba(255,248,236,' + (.6 * (1 - (e - 140) / 120)).toFixed(2) + ')'); gl.addColorStop(1, 'rgba(255,248,236,0)'); g.fillStyle = gl; g.fillRect(hx - 46, hy - 46, 92, 92); }
       }
-      // bụi gỉ
+
       parts = parts.filter(function (p) { var v = (now - p.t) / 1000; if (v > 1.2) return false; g.fillStyle = 'rgba(176,82,48,' + (.85 * (1 - v / 1.2)).toFixed(2) + ')'; g.fillRect(p.x + p.vx * v, p.y + p.vy * v + 140 * v * v, 2.2, 2.2); return true; });
       if (run) requestAnimationFrame(frame);
     }
@@ -2281,7 +2273,6 @@ body > main{position:relative;z-index:1}
     a.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; } lash(bx(n % NB), H * (.3 + .1 * (n % 4))); } };
   });
 
-  /* ---------- áp tay gọi cá (Oscar) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.call'), function (a) {
     var cv = a.querySelector('.cl-cv'), g = cv.getContext('2d'), st = a.querySelector('.cl-stage'), hint = a.querySelector('.gact-hint'), num = a.querySelector('.cl-n'),
       W = 0, H = 0, run = 0, hold = 0, ht = 0, last = 0, fish = [], cnt = 0, done = 0, doneAt = 0, px = 0, py = 0, nextLap = 0, gusted = 0, said = 0, scat = 0;
@@ -2297,15 +2288,15 @@ body > main{position:relative;z-index:1}
       var mem = hold ? Math.max(0, Math.min(1, (ht - MEM) / 2.2)) : 0, tr = RED ? 0 : mem * 3.2;
       g.save(); if (tr) g.translate((Math.random() - .5) * tr, (Math.random() - .5) * tr);
       var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0a1619'); bg.addColorStop(1, '#1a2f35'); g.fillStyle = bg; g.fillRect(-4, -4, W + 8, H + 8);
-      // gợn tự nhiên chảy chậm (tắt hẳn khi phẳng lặng)
+
       var calm = done ? Math.max(0, 1 - (now - doneAt) / 250) : 1;
       g.strokeStyle = 'rgba(160,196,198,' + (.16 * calm + .03).toFixed(3) + ')'; g.lineWidth = 1;
       for (var r = 0; r < 9; r++) { var y = H * (r + .5) / 9, off = ((now / 1000 * (8 + r * 3) + sd(r) * W) % (W * 1.3)) - W * .15; g.beginPath(); g.moveTo(off, y); g.lineTo(off + W * (.06 + sd(r + 9) * .1), y + (done ? 0 : Math.sin(now / 900 + r) * 1.5)); g.stroke(); }
       if (hold) {
-        // gợn dài chạy về chỗ bàn tay
+
         for (var k = 0; k < 6; k++) { var u = 1 - ((now / 1000 * .55 + k / 6) % 1), rx = Math.max(W, H) * .9 * u + 6; g.strokeStyle = 'rgba(150,200,206,' + (.42 * (1 - u) + .04).toFixed(3) + ')'; g.lineWidth = 1 + (1 - u) * 1.6; g.beginPath(); g.ellipse(px, py, rx, rx * .45, 0, 0, 7); g.stroke(); }
         if (now > nextLap) { nextLap = now + 900; SND.lap(.03 + mem * .02); }
-        // cá tới
+
         if (!RED && fish.length < 18 && Math.random() < dt * (3 + ht * 2)) { var an = Math.random() * 6.283, R0 = Math.max(W, H) * .7; fish.push({ x: px + Math.cos(an) * R0, y: py + Math.sin(an) * R0 * .5, s: 6 + Math.random() * 6, ph: Math.random() * 6, got: 0 }); }
       }
       fish = fish.filter(function (f) {
@@ -2320,7 +2311,7 @@ body > main{position:relative;z-index:1}
         if (f.got) { g.fillStyle = 'rgba(255,255,255,.7)'; for (var b = 0; b < 5; b++) g.fillRect((Math.random() - .5) * f.s * 3, (Math.random() - .8) * f.s * 2, 2, 2); }
         g.restore(); g.globalAlpha = 1; return !(done && now - doneAt > 800);
       });
-      // ký ức: biển xám tràn vào
+
       if (mem > 0) {
         if (!gusted) { gusted = 1; SND.gust(.035); }
         g.fillStyle = 'rgba(118,128,130,' + (mem * .42).toFixed(3) + ')'; g.fillRect(-4, -4, W + 8, H + 8);
@@ -2329,7 +2320,7 @@ body > main{position:relative;z-index:1}
         var sw = Math.sin(((now / 1000) % 5) / 5 * Math.PI); g.fillStyle = 'rgba(60,70,72,' + (mem * .5).toFixed(3) + ')'; g.beginPath(); g.moveTo(0, H * .34); for (var x4 = 0; x4 <= W; x4 += 10) g.lineTo(x4, H * .34 - sw * 20 * mem * Math.exp(-Math.pow((x4 / W - .6) * 4, 2))); g.lineTo(W, H * .4); g.lineTo(0, H * .4); g.fill();
         if (ht >= ENOUGH && !said) { said = 1; hint.textContent = '"Đủ rồi chú ơi! Đủ rồi ạ!" · buông tay'; a.classList.add('enough'); SND.blip(); }
       }
-      // chỗ ngón tay: vòng nước lõm
+
       if (hold) { var pr = .5 + .5 * Math.sin(now / 160); var gl = g.createRadialGradient(px, py, 0, px, py, 50); gl.addColorStop(0, 'rgba(143,211,224,' + (.22 + .1 * pr).toFixed(2) + ')'); gl.addColorStop(1, 'rgba(143,211,224,0)'); g.fillStyle = gl; g.fillRect(px - 50, py - 50, 100, 100);
         g.strokeStyle = 'rgba(220,236,238,.7)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(px, py, 22 + pr * 2, 9 + pr, 0, 0, 7); g.stroke(); }
       if (done && now - doneAt < 1600) { var v = (now - doneAt) / 1600; g.strokeStyle = 'rgba(220,236,238,' + (.5 * (1 - v)).toFixed(2) + ')'; g.lineWidth = 1; g.beginPath(); g.ellipse(px, py, 22 + v * 60, 9 + v * 24, 0, 0, 7); g.stroke(); }
@@ -2345,7 +2336,6 @@ body > main{position:relative;z-index:1}
     a.onkeyup = function (e) { if (e.key === 'Enter' || e.key === ' ') end(); };
   });
 
-  /* ---------- Mun trong khói (Ruby) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.mun'), function (a) {
     var cv = a.querySelector('.mn-cv'), g = cv.getContext('2d'), st = a.querySelector('.mn-stage'), hint = a.querySelector('.gact-hint'), slots = a.querySelectorAll('.mn-n i'),
       W = 0, H = 0, run = 0, mx = -1, my = -1, trail = [], got = 0, done = 0, doneAt = 0, nextNear = 0, fly = [];
@@ -2362,24 +2352,24 @@ body > main{position:relative;z-index:1}
       if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; }
       var thin = done ? Math.min(1, (now - doneAt) / 1600) : 0;
       g.fillStyle = '#1a1a1c'; g.fillRect(0, 0, W, H);
-      // gian nhà mờ phía sau khói: cột, ghế đổ
+
       g.fillStyle = 'rgba(70,60,50,.5)'; [.12, .5, .88].forEach(function (u) { g.fillRect(W * u - 5, 0, 10, H); }); g.fillRect(W * .3, H * .78, W * .4, 6);
-      // đốm cảm thấy được ở túi có thẻ
+
       T.forEach(function (o) { if (o.k || mx < 0) return; var d = Math.hypot(o.x * W - mx, o.y * H - my); if (d > 110) return; var al = (1 - d / 110) * .55, x = o.x * W, y = o.y * H;
         var gl = g.createRadialGradient(x, y, 0, x, y, 26); gl.addColorStop(0, 'rgba(195,168,236,' + al.toFixed(2) + ')'); gl.addColorStop(1, 'rgba(195,168,236,0)'); g.fillStyle = gl; g.fillRect(x - 26, y - 26, 52, 52);
         g.strokeStyle = 'rgba(220,206,250,' + (al * .9).toFixed(2) + ')'; g.lineWidth = 1; g.strokeRect(x - 7, y - 10, 14, 20); });
-      // khói: những cụm xám trôi, cuộn
+
       for (var i = 0; i < 46; i++) { var x = (sd(i) * W * 1.3 + Math.sin(now / 2400 + i) * 30 + now / 1000 * (6 + sd(i + 50) * 8)) % (W * 1.3) - W * .15, y = sd(i + 100) * H + Math.cos(now / 2000 + i * 1.7) * 14, r = 34 + sd(i + 150) * 46;
         var cg = g.createRadialGradient(x, y, 0, x, y, r); cg.addColorStop(0, 'rgba(150,150,154,' + ((.34 - thin * .26)).toFixed(3) + ')'); cg.addColorStop(1, 'rgba(150,150,154,0)'); g.fillStyle = cg; g.fillRect(x - r, y - r, r * 2, r * 2); }
-      // dấu chân Mun và quầng tím chỗ ngón tay
+
       trail.forEach(function (p) { var v = (now - p.t) / 2200; if (v > 1) return; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = 'rgba(195,168,236,' + (.7 * (1 - v)).toFixed(2) + ')';
         g.beginPath(); g.ellipse(0, 2, 3.6, 3, 0, 0, 7); g.fill(); [[-3.6, -2], [-1.3, -4.2], [1.3, -4.2], [3.6, -2]].forEach(function (q) { g.beginPath(); g.ellipse(q[0], q[1], 1.2, 1.5, 0, 0, 7); g.fill(); }); g.restore(); });
       if (mx >= 0 && !done) { var gl2 = g.createRadialGradient(mx, my, 0, mx, my, 36); gl2.addColorStop(0, 'rgba(195,168,236,.28)'); gl2.addColorStop(1, 'rgba(195,168,236,0)'); g.fillStyle = gl2; g.fillRect(mx - 36, my - 36, 72, 72);
         var bl = (now % 3200) < 140 ? .15 : 1; g.fillStyle = 'rgba(236,226,255,.9)'; g.beginPath(); g.ellipse(mx - 5, my - 2, 1.8, 2.4 * bl, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(mx + 5, my - 2, 1.8, 2.4 * bl, 0, 0, 7); g.fill(); }
-      // thẻ bay lên góc phải trên
+
       fly.forEach(function (f) { var v = Math.min(1, (now - f.t) / 450), e = 1 - Math.pow(1 - v, 3), tx = W - 44 + f.i * 18, ty = 18, x = f.x + (tx - f.x) * e, y = f.y + (ty - f.y) * e - Math.sin(v * Math.PI) * 30;
         if (v >= 1) return; g.save(); g.translate(x, y); g.rotate(v * 6.283); g.fillStyle = '#14202b'; g.fillRect(-7, -10, 14, 20); g.strokeStyle = '#9fb6c4'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, 4, 0, 7); g.stroke(); g.restore(); });
-      // xong: khói mỏng đi, ở khung cửa một túi quần nắm chặt ánh đỏ, đập vài nhịp rồi tắt (Ruby nhìn thêm một nhịp)
+
       if (done) { var v2 = (now - doneAt) / 1000; if (v2 > .8 && v2 < 5) { var al2 = Math.min(1, (v2 - .8) / .6) * Math.max(0, 1 - (v2 - 3.6) / 1.4) * (.6 + .4 * Math.sin(v2 * 5)), x2 = W * .5, y2 = H * .86;
         var rg = g.createRadialGradient(x2, y2, 0, x2, y2, 22); rg.addColorStop(0, 'rgba(226,86,108,' + (al2 * .6).toFixed(2) + ')'); rg.addColorStop(1, 'rgba(226,86,108,0)'); g.fillStyle = rg; g.fillRect(x2 - 22, y2 - 22, 44, 44); } }
       if (run) requestAnimationFrame(frame);
@@ -2393,7 +2383,6 @@ body > main{position:relative;z-index:1}
     a.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ctx(); if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; } var o = T.filter(function (q) { return !q.k; })[0]; if (o) at(o.x * W, o.y * H); } };
   });
 
-  /* ---------- gửi "Anh sẽ đợi." (Luke) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.send'), function (a) {
     var hint = a.querySelector('.gact-hint'), log = a.querySelector('.sd-log'), sent = 0;
     function go() { if (sent) return; sent = 1; ctx(); a.classList.add('sent', 'used'); SND.send(); hint.textContent = 'đã gửi';
@@ -2405,11 +2394,9 @@ body > main{position:relative;z-index:1}
     log.scrollTop = log.scrollHeight;
   });
 
-  /* ---------- nét riêng Oscar: một đường nước xanh biển dọc mép trái, dâng dần theo chỗ đang đọc, gợn theo nhịp thở;
-     đoạn có chữ "gợn" thì gợn mạnh một nhịp + tiếng nước khẽ; tới "Ông rụt tay về" thì phẳng lặng (đoạn cuối lại gợn) ---------- */
   var oxe = document.getElementById('oxedge'), oxp = oxe.querySelector('path.m');
   (function () { var d = 'M8 0'; for (var y = 10; y <= 1000; y += 10) d += ' L' + (8 + Math.sin(y / 34) * 3).toFixed(1) + ' ' + y; oxp.setAttribute('d', d); })();
-  /* nét riêng Ruby: dấu chân mèo dọc mép trái, thêm dần theo chỗ đang đọc; đoạn có tên Mun thì dấu chân mới nhất sáng tím + tiếng meo khẽ */
+
   var rbe = document.getElementById('rbedge'), RB = [];
   function buildRb() { rbe.innerHTML = ''; RB = []; var n = Math.ceil(innerHeight / 34);
     for (var i = 0; i < n; i++) { var s = document.createElement('span'); s.style.top = (i * 34 + 8) + 'px'; s.style.left = (i % 2 ? 7 : 1) + 'px';
@@ -2426,7 +2413,6 @@ body > main{position:relative;z-index:1}
     [].forEach.call(document.querySelectorAll('.pv-text p.lap,.pv-text p.calmw,.pv-text p.paw'), function (p) { io9.observe(p); });
   }
 
-
   SND.cloth = function (v) { if (!ctx()) return; var t = ac.currentTime; noise(t, .18, 2400, .9, v || .05, 4200); noise(t + .09, .12, 3200, 1.2, (v || .05) * .6); };
   SND.tie = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .08, 3000, 1.4, .06, 5200); tone(t + .06, 1568, .35, .016, 'sine'); tone(t + .12, 2093, .4, .01, 'sine'); };
   SND.slip = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .3, 2600, .8, .035, 1600); };
@@ -2440,7 +2426,6 @@ body > main{position:relative;z-index:1}
   function g3dark() { var r = document.documentElement.getAttribute('data-theme'); return r ? r === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   function g3rg(hex, al) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + al.toFixed(3) + ')'; }
 
-  /* ---------- buộc nút vải (Luke) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.knot'), function (a) {
     var cv = a.querySelector('.kn-cv'), g = cv.getContext('2d'), st = a.querySelector('.kn-stage'), hint = a.querySelector('.gact-hint'), slots = a.querySelectorAll('.kn-n i'),
       W = 0, H = 0, run = 0, hold = 0, ht = 0, ten = 0, rel = 0, relT = 0, got = 0, done = 0, nextC = 0, LO = .42, HI = .7;
@@ -2454,14 +2439,14 @@ body > main{position:relative;z-index:1}
       else { rel = 'tight'; SND.slip(); hint.textContent = 'chặt quá, nới ra. buông sớm hơn chút'; }
     }
     function band(cx, cy, r, sq, tie, al, dk) {
-      // vòng vải xanh bạc màu, mép tưa sợi; sq: độ siết (0..1); tie: 0..1 nút đã thắt
+
       var rx = r * (1 - .18 * sq), ry = r * .62 * (1 - .32 * sq), cl = dk ? '#7f9cab' : '#5d7c8c', th = dk ? '#b8ccd6' : '#3f5966';
       g.save(); g.globalAlpha = al; g.lineCap = 'round';
       g.strokeStyle = cl; g.lineWidth = r * .34; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 6.283); g.stroke();
       g.strokeStyle = g3rg(th, .45); g.lineWidth = 1; for (var k = -1; k <= 1; k += 2) { g.beginPath(); g.ellipse(cx, cy, rx + k * r * .12, ry + k * r * .12, 0, 0, 6.283); g.stroke(); }
-      // sợi tưa dọc mép ngoài
+
       for (var i = 0; i < 22; i++) { var an = i / 22 * 6.283 + .1, ox = cx + Math.cos(an) * (rx + r * .17), oy = cy + Math.sin(an) * (ry + r * .17); g.strokeStyle = g3rg(th, .35); g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + Math.cos(an) * 4, oy + Math.sin(an) * 4); g.stroke(); }
-      // hai đuôi vải ở đáy vòng: siết thì kéo căng ra hai bên, thắt thì vắt chéo thành nút nhỏ
+
       var bx = cx, by = cy + ry + r * .1, sp = r * (.55 + .5 * sq) * (1 - .7 * tie), dn = r * (.75 - .25 * sq) * (1 - .45 * tie);
       g.strokeStyle = cl; g.lineWidth = r * .22;
       [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(bx + s * r * .08, by); g.quadraticCurveTo(bx + s * sp * .4, by + dn * .5 + (tie ? -s * 4 * tie : 0), bx + s * sp, by + dn); g.stroke();
@@ -2473,20 +2458,20 @@ body > main{position:relative;z-index:1}
       if (!run) return; if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; }
       var dk = g3dark(); g.clearRect(0, 0, W, H);
       var bgc = g.createLinearGradient(0, 0, 0, H); bgc.addColorStop(0, dk ? '#15130f' : '#efe7d8'); bgc.addColorStop(1, dk ? '#0d0c0a' : '#e2d8c6'); g.fillStyle = bgc; g.fillRect(0, 0, W, H);
-      // vệt nắng mảnh như sợi chỉ chéo qua khung
+
       g.strokeStyle = dk ? 'rgba(240,226,196,.07)' : 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W * .1, 0); g.lineTo(W * .55, H); g.stroke(); g.beginPath(); g.moveTo(W * .7, 0); g.lineTo(W * .95, H); g.stroke();
-      // độ siết
+
       if (hold) { var u = (now - ht) / 1700; ten = Math.min(1, u); if (ten >= 1 && !a.classList.contains('over')) a.classList.add('over'); if (now > nextC) { SND.cloth(.012 + .02 * ten); nextC = now + 260 - 140 * ten; } }
       else { a.classList.remove('over'); if (rel !== 'ok') ten = Math.max(0, ten - .03); else if (now - relT > 1100) ten = 0; }
       var r = Math.min(W * .16, H * .28), cy = H * .42;
-      // vòng đã thắt nằm nhỏ ở góc
+
       for (var i = 0; i < got && !(done && !(rel === 'ok' && now - relT < 1100)); i++) { if (i === got - 1 && rel === 'ok' && now - relT < 1100) continue; band(W * (.12 + i * .13), H * .2, r * .38, .5, 1, .85, dk); }
       if (!done || (rel === 'ok' && now - relT < 1100)) {
         var cur = rel === 'ok' && now - relT < 1100, tie = cur ? Math.min(1, (now - relT) / 420) : 0, sq = cur ? .55 : ten, shake = (!hold && (rel === 'loose' || rel === 'tight') && now - relT < 500) ? Math.sin((now - relT) / 30) * 3 * (1 - (now - relT) / 500) : 0;
         var mv = cur && now - relT > 600 ? (now - relT - 600) / 500 : 0, cx = W * .5 + shake, cyy = cy;
         if (mv > 0) { cx = W * .5 + (W * (.12 + (got - 1) * .13) - W * .5) * mv; cyy = cy + (H * .2 - cy) * mv; }
         band(cx, cyy, r * (1 - .62 * mv), sq, tie, 1, dk);
-        // thước siết: cung mảnh, đoạn vừa tay màu xanh băng (Luke)
+
         if (!cur) { var ax = W * .5, ay = H * .93, ar = Math.min(W * .3, 120), a0 = Math.PI * 1.1, a1 = Math.PI * 1.9, ang = function (v) { return a0 + (a1 - a0) * v; };
           g.lineCap = 'round'; g.lineWidth = 3; g.strokeStyle = dk ? 'rgba(244,236,222,.16)' : 'rgba(40,30,20,.15)'; g.beginPath(); g.arc(ax, ay, ar, a0, a1); g.stroke();
           g.strokeStyle = dk ? 'rgba(143,211,224,.75)' : 'rgba(47,127,149,.8)'; g.beginPath(); g.arc(ax, ay, ar, ang(LO), ang(HI)); g.stroke();
@@ -2503,7 +2488,6 @@ body > main{position:relative;z-index:1}
     a.onkeyup = function (e) { if (e.key === 'Enter' || e.key === ' ') end(); };
   });
 
-  /* ---------- bước sang ngang (Leon) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.sidestep'), function (a) {
     var cv = a.querySelector('.ss-cv'), g = cv.getContext('2d'), st = a.querySelector('.ss-stage'), hint = a.querySelector('.gact-hint'),
       W = 0, H = 0, run = 0, sx = .2, tx = .2, drag = 0, dx0 = 0, done = 0, doneAt = 0, nextScan = 0, slid = 0;
@@ -2513,34 +2497,34 @@ body > main{position:relative;z-index:1}
       if (!run) return; if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; }
       var dk = g3dark(); g.clearRect(0, 0, W, H);
       var bgc = g.createLinearGradient(0, 0, 0, H); bgc.addColorStop(0, dk ? '#120d0b' : '#ece2d2'); bgc.addColorStop(1, dk ? '#0a0807' : '#dfd2be'); g.fillStyle = bgc; g.fillRect(0, 0, W, H);
-      // lửa lò ở xa, ánh đỏ mờ góc trên phải (lửa vẫn là lửa)
+
       var fg = g.createRadialGradient(W * .9, H * .1, 2, W * .9, H * .1, W * .4); fg.addColorStop(0, dk ? 'rgba(200,70,40,.28)' : 'rgba(220,90,50,.2)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = fg; g.fillRect(0, 0, W, H);
       if (!drag) sx += (tx - sx) * (done ? .14 : .2);
       var lx = W * .5, ly = H * .16, rx = W * .5, ry = H * .84, slX = W * sx, slY = H * .52, slW = Math.min(52, W * .13), slH = H * .4;
       var block = Math.abs(slX - lx) < slW * .55, cut = block ? slY - slH / 2 : ry;
-      // cặp kính: hai đốm sáng vuông, loé lửa lò
+
       [-1, 1].forEach(function (s) { g.strokeStyle = dk ? 'rgba(232,236,238,.85)' : 'rgba(40,44,46,.85)'; g.lineWidth = 1.6; g.strokeRect(lx + s * 13 - 9, ly - 6, 18, 12); });
       g.beginPath(); g.moveTo(lx - 4, ly); g.lineTo(lx + 4, ly); g.stroke();
       var gl = .35 + .25 * Math.sin(now / 420); g.fillStyle = 'rgba(255,170,120,' + (gl * (dk ? .5 : .35)).toFixed(2) + ')'; g.fillRect(lx + 6, ly - 5, 7, 4);
-      // ánh nhìn: dải sáng lạnh, mảnh, quét chậm
+
       var bw = 10 + 4 * Math.sin(now / 300), bg2 = g.createLinearGradient(lx - bw, 0, lx + bw, 0);
       bg2.addColorStop(0, 'rgba(220,232,238,0)'); bg2.addColorStop(.5, dk ? 'rgba(220,232,238,.22)' : 'rgba(80,100,110,.18)'); bg2.addColorStop(1, 'rgba(220,232,238,0)');
       g.fillStyle = bg2; g.beginPath(); g.moveTo(lx - 3, ly + 8); g.lineTo(lx + 3, ly + 8); g.lineTo(lx + bw, cut); g.lineTo(lx - bw, cut); g.fill();
       var sy = ly + 8 + ((now / 900) % 1) * (cut - ly - 8); g.fillStyle = dk ? 'rgba(232,244,248,.5)' : 'rgba(60,80,90,.4)'; g.fillRect(lx - bw * .8, sy, bw * 1.6, 1.2);
-      // vòng tròn đỏ rượu (Clevia) + vạch đo khi bị ánh nhìn chạm tới
+
       var ring = dk ? '#c0485e' : '#8a1f2e', meas = block ? Math.max(0, 1 - (now - doneAt) / 700) : 1;
       g.strokeStyle = ring; g.lineWidth = 1.6; [10, 17].forEach(function (rr, i) { g.globalAlpha = .9 - i * .35; g.beginPath(); g.arc(rx, ry, rr + Math.sin(now / 500 + i) * 1.2, 0, 6.283); g.stroke(); }); g.globalAlpha = 1;
       if (meas > 0) { g.strokeStyle = dk ? 'rgba(220,232,238,' + (.5 * meas).toFixed(2) + ')' : 'rgba(60,80,90,' + (.5 * meas).toFixed(2) + ')'; g.lineWidth = 1;
         for (var k = 0; k < 12; k++) { var an = k / 12 * 6.283 + now / 4000, r1 = 22, r2 = k % 3 ? 26 : 31; g.beginPath(); g.moveTo(rx + Math.cos(an) * r1, ry + Math.sin(an) * r1); g.lineTo(rx + Math.cos(an) * r2, ry + Math.sin(an) * r2); g.stroke(); }
         g.beginPath(); g.moveTo(rx - 40, ry); g.lineTo(rx + 40, ry); g.moveTo(rx, ry - 34); g.lineTo(rx, ry + 34); g.setLineDash([2, 4]); g.stroke(); g.setLineDash([]);
         if (!block && now > nextScan) { SND.scan(.005); nextScan = now + 700; } }
-      // mảng thép xám (Leon)
+
       var steel = dk ? '#7d878c' : '#4e575b', sg = g.createLinearGradient(slX - slW / 2, 0, slX + slW / 2, 0); sg.addColorStop(0, g3rg(steel, .55)); sg.addColorStop(.5, g3rg(steel, .95)); sg.addColorStop(1, g3rg(steel, .6));
       g.fillStyle = sg; g.beginPath(); if (g.roundRect) g.roundRect(slX - slW / 2, slY - slH / 2, slW, slH, 8); else g.rect(slX - slW / 2, slY - slH / 2, slW, slH); g.fill();
       g.strokeStyle = dk ? 'rgba(220,228,232,.35)' : 'rgba(255,255,255,.4)'; g.lineWidth = 1; g.beginPath(); g.moveTo(slX - slW / 2 + 5, slY - slH / 2 + 6); g.lineTo(slX - slW / 2 + 5, slY + slH / 2 - 6); g.stroke();
-      // tia ánh nhìn vỡ ra ở mép trên mảng thép
+
       if (block) { for (var q = 0; q < 6; q++) { var aa = -Math.PI / 2 + (q - 2.5) * .35, ln = 6 + 5 * Math.abs(Math.sin(now / 200 + q)); g.strokeStyle = dk ? 'rgba(232,244,248,.45)' : 'rgba(60,80,90,.35)'; g.beginPath(); g.moveTo(slX + (q - 2.5) * 4, cut); g.lineTo(slX + (q - 2.5) * 4 + Math.cos(aa) * ln, cut + Math.sin(aa) * ln); g.stroke(); } }
-      // mấy mắt xích ở chân mảng thép: sau khi chắn thì cựa một lúc rồi nằm xuống
+
       var t2 = done ? (now - doneAt) / 1000 : 0, stir = done ? (t2 < .6 ? 0 : Math.max(0, 1 - (t2 - .6) / 2.4)) : .15;
       g.strokeStyle = steel; g.lineWidth = 2;
       for (var m = 0; m < 4; m++) { var mx = slX - slW / 2 - 6 - m * 11, my = slY + slH / 2 - 4 + Math.sin(now / 90 + m * 1.7) * 3 * stir; g.beginPath(); g.ellipse(mx, my, 6, m % 2 ? 3 : 4.5, Math.sin(now / 140 + m) * .5 * stir, 0, 6.283); g.stroke(); }
@@ -2556,7 +2540,6 @@ body > main{position:relative;z-index:1}
     a.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && !done) { e.preventDefault(); ctx(); if (!W) { var s = fitCv(cv, g); W = s[0]; H = s[1]; } SND.slide(); place(); } };
   });
 
-
   SND.door = function () { if (!ctx()) return; var t = ac.currentTime; [1318.5, 1760, 2349.3].forEach(function (f, i) { tone(t + i * .18, f, 1.1, .014, 'sine'); }); noise(t, .6, 5200, 2, .012, 7000); };
   SND.tinkle = function (v) { if (!ctx()) return; var t = ac.currentTime; for (var i = 0; i < 5; i++) { var f = 2600 + Math.random() * 1800; tone(t + i * .11 + Math.random() * .05, f, .5, (v || .008), 'sine'); tone(t + i * .11 + .004, f * 1.5, .3, (v || .008) * .4, 'sine'); } };
   SND.stir = function (v) { if (!ctx()) return; var t = ac.currentTime; noise(t, .05, 4200, 3, v || .03); tone(t, 1975.5, .25, (v || .03) * .25, 'triangle'); };
@@ -2566,7 +2549,6 @@ body > main{position:relative;z-index:1}
   function g4dark() { var r = document.documentElement.getAttribute('data-theme'); return r ? r === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   function g4lit(a) { var h = a.parentNode.querySelector('p.hit'); if (h) h.classList.add('lit'); }
 
-  /* ---------- lật tấm Teleport (Luke) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.lflip'), function (a) {
     var b = a.querySelector('.card'), hint = a.querySelector('.gact-hint'), first = 1;
     b.onclick = function () {
@@ -2578,7 +2560,6 @@ body > main{position:relative;z-index:1}
     };
   });
 
-  /* ---------- giữ sợi xích nằm yên (Leon) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.stir14'), function (a) {
     var cv = a.querySelector('.st14-cv'), g = cv.getContext('2d'), st = a.querySelector('.st14-stage'), hint = a.querySelector('.gact-hint'),
       W = 0, H = 0, run = 0, hold = 0, c = 0, done = 0, doneAt = 0, last = 0, nextStir = 0;
@@ -2591,31 +2572,31 @@ body > main{position:relative;z-index:1}
       var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
       if (!done) { c = hold ? Math.min(1, c + dt / (RED ? .5 : 2.6)) : Math.max(0, c - dt * .5); if (c >= 1) finish(); }
       var dk = g4dark(), T = done ? (now - doneAt) / 1000 : 0;
-      // đèn: lay lắt; sau khi dịu thì chao hai lần (0.9s, 1.5s) rồi tắt hẳn
+
       var lamp = .75 + .12 * Math.sin(now / 130) + .06 * Math.sin(now / 47);
       if (done) { if (T > .9 && T < 1.1) lamp *= .25; else if (T > 1.4 && T < 1.6) lamp *= .2; else if (T >= 1.8) lamp = Math.max(0, 1 - (T - 1.8) / .4) * .1; }
       g.clearRect(0, 0, W, H);
       g.fillStyle = dk ? '#0b0908' : '#d9cdb8'; g.fillRect(0, 0, W, H);
-      // mặt gạch: các hàng gạch mờ
+
       g.strokeStyle = dk ? 'rgba(120,60,44,' + (.18 * lamp + .05).toFixed(3) + ')' : 'rgba(120,70,50,' + (.25 * lamp + .08).toFixed(3) + ')'; g.lineWidth = 1;
       for (var r = 0; r < 6; r++) { var y = H * (.5 + r * .1); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke();
         for (var k = 0; k < 9; k++) { var x = (k + (r % 2) * .5) * W / 8; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + H * .1); g.stroke(); } }
-      // quầng đèn dầu góc trên trái
+
       var lg = g.createRadialGradient(W * .12, H * .12, 2, W * .12, H * .12, W * .55); lg.addColorStop(0, 'rgba(255,190,120,' + (.38 * lamp).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = lg; g.fillRect(0, 0, W, H);
       g.fillStyle = 'rgba(255,214,160,' + (.9 * lamp).toFixed(3) + ')'; g.beginPath(); g.ellipse(W * .12, H * .12, 3, 5, 0, 0, 6.283); g.fill();
-      // sợi xích cuộn ở giữa, mấy mắt đầu nhổm lên
+
       var steel = dk ? '#8a9498' : '#4a5357', cx = W * .45, cy = H * .72, n = 18, calm = done ? 1 : c;
       if (!done && !RED && now > nextStir && calm < .9) { SND.stir(.012 + .02 * (1 - calm)); nextStir = now + 700 + calm * 1400; }
       for (var i = 0; i < n; i++) {
         var a2 = i * .6, rr = Math.min(W, H * 2) * (.03 + i * .006), lx = cx + Math.cos(a2) * rr, ly = cy + Math.sin(a2) * rr * .4, rot = a2 + 1.2, lift = 0;
         var head = i >= n - 4, hk = i - (n - 4);
         if (head && !done) lift = Math.max(0, Math.sin(now / 260 + i * 1.1)) * H * .07 * (1 - calm) * (hk + 1) / 2;
-        if (head && done) { var u = Math.min(1, Math.max(0, (T - 1.9) / .35)); // duỗi thẳng về phía phải (con đường ra chợ)
+        if (head && done) { var u = Math.min(1, Math.max(0, (T - 1.9) / .35));
           var sx = cx + W * .14 + hk * W * .055, sy = cy - H * .04 - hk * H * .015; lx += (sx - lx) * u; ly += (sy - ly) * u; rot += (0 - rot) * u; }
         g.strokeStyle = steel; g.lineWidth = 2; g.beginPath(); g.ellipse(lx, ly - lift, 7, i % 2 ? 3.4 : 5, rot, 0, 6.283); g.stroke();
       }
-      // sau khi đèn tắt: mấy đốm chuông đồng nhỏ lấp loá rất xa ở mép phải
+
       if (done && T > 2.1) { var al = Math.min(1, (T - 2.1) / 1.2);
         for (var q = 0; q < 5; q++) { var bx = W * (.9 + (q % 2) * .04), by = H * (.38 + q * .05), tw = .5 + .5 * Math.sin(now / 150 + q * 2);
           g.fillStyle = 'rgba(176,160,130,' + (.55 * al * tw).toFixed(3) + ')'; g.beginPath(); g.arc(bx, by, 1.6, 0, 6.283); g.fill(); } }
@@ -2632,14 +2613,12 @@ body > main{position:relative;z-index:1}
     a.onkeyup = function (e) { if (e.key === 'Enter' || e.key === ' ') up(); };
   });
 
-
   SND.pencil = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .18, 3200, 1.2, .03, 4200); tone(t + .15, 2637, .6, .008, 'sine'); };
   SND.leaffall = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .5, 3400, 1.4, .025, 4800); noise(t + 2.2, .08, 2800, 2, .03); tone(t + 2.25, 2349.3, .9, .006, 'sine'); };
 
   function g5dark() { var r = document.documentElement.getAttribute('data-theme'); return r ? r === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   function g5loop(a, draw) { var run = 0; function f(now) { if (!run) return; draw(now / 1000); requestAnimationFrame(f); } if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !run) { run = 1; requestAnimationFrame(f); } else if (!e.isIntersecting) run = 0; }); }).observe(a); else { run = 1; requestAnimationFrame(f); } }
 
-  /* ---------- hai nét gạch (Luke) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.tally15'), function (a) {
     var cv = a.querySelector('.tl15-cv'), g = cv.getContext('2d'), hint = a.querySelector('.gact-hint'), W = 0, H = 0, marks = [];
     function go() { if (marks.length >= 2) return; ctx(); marks.push(performance.now() / 1000); SND.pencil(); a.classList.add('used');
@@ -2656,7 +2635,6 @@ body > main{position:relative;z-index:1}
     });
   });
 
-  /* ---------- chiếc lá gạo (Riina) ---------- */
   [].forEach.call(document.querySelectorAll('.gact.leaf15'), function (a) {
     var cv = a.querySelector('.lf15-cv'), g = cv.getContext('2d'), hint = a.querySelector('.gact-hint'), W = 0, H = 0, fT = 0;
     function go() { if (fT) return; ctx(); fT = performance.now() / 1000; SND.leaffall(); a.classList.add('used'); hint.textContent = '';
@@ -2669,16 +2647,15 @@ body > main{position:relative;z-index:1}
       var beam = g.createLinearGradient(0, 0, 0, H); beam.addColorStop(0, 'rgba(216,228,240,.14)'); beam.addColorStop(1, 'rgba(216,228,240,.02)'); g.fillStyle = beam; g.beginPath(); g.moveTo(W * 0.42, 0); g.lineTo(W * 0.58, 0); g.lineTo(W * 0.7, H); g.lineTo(W * 0.3, H); g.fill();
       var k = fT ? t - fT : 99, bob = k < 2 ? Math.sin(k * 9) * Math.exp(-k * 2) * 6 : 0, by = H * 0.3;
       g.strokeStyle = '#050403'; g.lineCap = 'round'; g.lineWidth = Math.max(8, H * 0.07); g.beginPath(); g.moveTo(-10, by + 10); g.quadraticCurveTo(W * 0.5, by - 10 + bob, W + 10, by - 30 + bob); g.stroke();
-      // mép mái lá thủng ở đáy khung
+
       g.fillStyle = dk ? '#0e0b08' : '#2a2218'; for (var e = 0; e < 26; e++) { var x = e / 25 * W, hh = 10 + ((e * 37) % 17); g.beginPath(); g.moveTo(x - 10, H); g.lineTo(x, H - hh); g.lineTo(x + 10, H); g.fill(); }
-      // chiếc lá: treo ở cành, chạm thì rơi xoay xoay
+
       var lx = W * 0.56, ly = by + 6 + bob, rot = 0.6 + Math.sin(t * 1.5) * 0.15, sc = 1;
       if (fT) { var u = Math.min(1, k / 2.2); lx = W * 0.56 + Math.sin(u * 10) * W * 0.06 * (1 - u); ly = by + 6 + u * (H * 0.62); rot = u * 14; sc = u < 1 ? Math.abs(Math.cos(u * 11)) * 0.75 + 0.25 : 0.5; }
       g.save(); g.translate(lx, ly); g.rotate(rot); g.scale(1, sc); g.fillStyle = dk ? '#8e3a32' : '#6a2a22'; g.beginPath(); g.ellipse(0, 10, 7, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(40,20,10,.6)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -3); g.lineTo(0, 24); g.stroke(); g.restore();
       if (!fT) { g.strokeStyle = 'rgba(232,240,236,' + (0.25 + 0.25 * Math.sin(t * 3)).toFixed(2) + ')'; g.setLineDash([3, 5]); g.beginPath(); g.ellipse(lx, ly + 10, 20, 24, 0, 0, 7); g.stroke(); g.setLineDash([]); }
     });
   });
-
 
   SND.rub16 = function () { if (!ctx()) return; var t = ac.currentTime; noise(t, .16, 2600, .9, .012, 3400); };
   SND.bells16 = function (v) { if (!ctx()) return; var t = ac.currentTime; for (var i = 0; i < 4; i++) { var f = 2700 + Math.random() * 1500; tone(t + i * .13 + Math.random() * .05, f, .45, v || .007, 'sine'); } };
@@ -2690,7 +2667,6 @@ body > main{position:relative;z-index:1}
   function g6dark() { var r = document.documentElement.getAttribute('data-theme'); return r ? r === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
   function g6lit(a) { if (typeof lit === 'function') lit(a); else { var h = a.parentNode.querySelector('p.hit'); if (h) h.classList.add('lit'); } }
 
-  // khung "giữ" dùng chung: o.dur giây giữ cho đủ; o.draw(g, W, H, c, done, T, now, dk); o.hold/o.early/o.done = chữ gợi ý; o.tick(c) mỗi khung lúc đang giữ; o.fin() khi đủ
   function g6hold(a, o) {
     var cv = a.querySelector('.g6-cv'), g = cv.getContext('2d'), st = a.querySelector('.g6-stage'), hint = a.querySelector('.gact-hint'),
       W = 0, H = 0, run = 0, hold = 0, c = 0, done = 0, doneAt = 0, last = 0;
@@ -2717,7 +2693,6 @@ body > main{position:relative;z-index:1}
 
   function g6sky(g, W, H, dk, top) { var sk = g.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, dk ? '#0b1016' : (top || '#5d6778')); sk.addColorStop(1, dk ? '#050607' : '#2f3540'); g.fillStyle = sk; g.fillRect(0, 0, W, H); }
 
-  /* ---------- Luke: giữ im lặng ---------- */
   [].forEach.call(document.querySelectorAll('.gact.hush16'), function (a) {
     var nextRub = 0;
     g6hold(a, {
@@ -2726,18 +2701,18 @@ body > main{position:relative;z-index:1}
       tick: function (c, now) { if (!RED && now > nextRub) { SND.rub16(); nextRub = now + 520; } },
       fin: function () { setTimeout(function () { SND.bells16(.008); }, RED ? 0 : 300); setTimeout(function () { SND.bells16(.006); }, RED ? 0 : 1300); },
       draw: function (g, W, H, c, done, T, now, dk, hold) {
-        // hai mép phên nứa, ở giữa là khe sáng: con đường chợ bạc trăng
+
         g.fillStyle = dk ? '#07080a' : '#1d1a16'; g.fillRect(0, 0, W, H);
         var x0 = W * .3, x1 = W * .7, road = g.createLinearGradient(0, 0, 0, H); road.addColorStop(0, dk ? '#1a2230' : '#6c7686'); road.addColorStop(1, dk ? '#2a3038' : '#9aa0a6');
         g.fillStyle = road; g.fillRect(x0, 0, x1 - x0, H * .72);
         for (var i = 0; i < 9; i++) { g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0 + (i % 2 ? -3 : 3), i * H * .09); g.lineTo(x0, i * H * .09 + H * .05); g.stroke(); g.beginPath(); g.moveTo(x1 + (i % 2 ? 3 : -3), i * H * .09); g.lineTo(x1, i * H * .09 + H * .05); g.stroke(); }
-        // khoảng tối nặng dần ở cuối chợ, nhích lại theo mức giữ
+
         var k = done ? 1 : c, bx = x0 + (x1 - x0) * (.82 - .3 * k), by = H * (.2 + .12 * k), br = H * (.08 + .14 * k);
         var bl = g.createRadialGradient(bx, by, 1, bx, by, br); bl.addColorStop(0, 'rgba(0,0,0,' + (.25 + .5 * k).toFixed(2) + ')'); bl.addColorStop(1, 'rgba(0,0,0,0)');
         g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, H * .72); g.clip(); g.fillStyle = bl; g.fillRect(x0, 0, x1 - x0, H);
         if (done) { var al = Math.min(1, T / .8); for (var q = 0; q < 6; q++) { var tw = .5 + .5 * Math.sin(now / 140 + q * 2.1); g.fillStyle = 'rgba(190,172,132,' + (.7 * al * tw).toFixed(3) + ')'; g.beginPath(); g.arc(bx - br * .4 + q * br * .16, by - br * .5 + (q % 2) * 4, 1.6, 0, 6.283); g.fill(); } }
         g.restore();
-        // chuôi kiếm tre nằm ngang dưới đáy, vệt đỏ (ngón cái) miết qua lại khi giữ
+
         var hy = H * .86, hx0 = W * .12, hx1 = W * .88;
         g.fillStyle = dk ? '#3c3322' : '#6b5a3a'; g.fillRect(hx0, hy - 7, hx1 - hx0, 14);
         g.strokeStyle = dk ? 'rgba(0,0,0,.5)' : 'rgba(0,0,0,.35)'; for (var n = 1; n < 6; n++) { var nx = hx0 + (hx1 - hx0) * n / 6; g.beginPath(); g.moveTo(nx, hy - 7); g.lineTo(nx, hy + 7); g.stroke(); }
@@ -2748,7 +2723,6 @@ body > main{position:relative;z-index:1}
     });
   });
 
-  /* ---------- Riina: giữ tiếng hát ---------- */
   [].forEach.call(document.querySelectorAll('.gact.hum16'), function (a) {
     var notes = [], ni = 0, nextN = 0;
     g6hold(a, {
@@ -2759,12 +2733,12 @@ body > main{position:relative;z-index:1}
         g6sky(g, W, H, dk);
         for (var s = 0; s < 14; s++) { g.fillStyle = 'rgba(255,255,255,' + (.25 + .3 * Math.sin(now / 900 + s * 1.7)).toFixed(2) + ')'; g.fillRect((s * 89.3) % W, (s * 37.1) % (H * .45), 1.3, 1.3); }
         g.fillStyle = 'rgba(230,236,244,.85)'; g.beginPath(); g.arc(W * .84, H * .2, 9, -1.2, 1.9); g.arc(W * .84 + 4, H * .2 - 2, 8, 1.9, -1.2, true); g.fill();
-        // mái lá sạp thẻ, mép răng cưa; chiếc ô cụp gác chéo trên nóc, chóp ánh vàng
+
         var ry = H * .68; g.fillStyle = dk ? '#120e0a' : '#2b2318'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, ry + 8); g.lineTo(W * .5, ry - 16); g.lineTo(W, ry + 10); g.lineTo(W, H); g.fill();
         for (var e = 0; e < 24; e++) { var x = e / 23 * W, hh = 6 + ((e * 31) % 11); g.beginPath(); g.moveTo(x - 9, H * .94); g.lineTo(x, H * .94 - hh); g.lineTo(x + 9, H * .94); g.fill(); }
         g.save(); g.translate(W * .26, ry - 4); g.rotate(-.5); g.fillStyle = '#060505'; g.beginPath(); g.moveTo(0, -4); g.lineTo(54, -2); g.lineTo(54, 2); g.lineTo(0, 4); g.fill();
         g.fillStyle = '#d8c48a'; g.beginPath(); g.moveTo(54, -2); g.lineTo(66, 0); g.lineTo(54, 2); g.fill(); g.strokeStyle = '#060505'; g.lineWidth = 3; g.beginPath(); g.arc(-4, 6, 6, -1.6, 1.6, true); g.stroke(); g.restore();
-        // nốt nhạc nhỏ vàng nhạt bay lên rồi trôi về bên phải (con đường chợ)
+
         notes = notes.filter(function (n) { return now - n.t < 3200; });
         notes.forEach(function (n) { var u = (now - n.t) / 3200, x = W * (n.x + u * .55), y = ry - 20 - u * H * .45 + Math.sin(u * 9 + n.i) * 6, al = Math.sin(u * Math.PI);
           g.fillStyle = 'rgba(236,220,170,' + (.85 * al).toFixed(2) + ')'; g.beginPath(); g.ellipse(x, y, 4, 3, -.4, 0, 6.283); g.fill();
@@ -2774,7 +2748,6 @@ body > main{position:relative;z-index:1}
     });
   });
 
-  /* ---------- Leon: rút xích về thật chậm ---------- */
   [].forEach.call(document.querySelectorAll('.gact.reel16'), function (a) {
     var lastLink = -1;
     g6hold(a, {
@@ -2782,14 +2755,14 @@ body > main{position:relative;z-index:1}
       tick: function (c) { var k = Math.floor(c * 14); if (k !== lastLink && !RED) { lastLink = k; SND.link16(); } },
       fin: function () { setTimeout(SND.screen16, RED ? 0 : 500); setTimeout(function () { SND.bells16(.006); }, RED ? 0 : 1500); },
       draw: function (g, W, H, c, done, T, now, dk) {
-        // mặt đất trước sạp, tấm phên ở mép trái; sợi xích vắt từ phên ra giữa đường, rút dần về
+
         var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, dk ? '#141820' : '#7a8290'); gr.addColorStop(1, dk ? '#22262c' : '#a8a49a'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
         for (var s = 0; s < 18; s++) { g.fillStyle = dk ? 'rgba(200,200,190,.12)' : 'rgba(60,50,40,.18)'; g.fillRect((s * 71.7) % W, H * .55 + (s * 23.3) % (H * .4), 4, 2); }
         var px = W * .16; g.fillStyle = dk ? '#0b0907' : '#3a2e20'; g.fillRect(0, 0, px, H);
         for (var r = 0; r < 7; r++) { g.strokeStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.moveTo(px * r / 7, 0); g.lineTo(px * r / 7, H); g.stroke(); }
         var n = 16, left = Math.round(n * (1 - (done ? 1 : c))), steel = dk ? '#8a9498' : '#40484c';
         for (var i = 0; i < left; i++) { var x = px + 10 + i * (W * .78 / n), y = H * .74 + Math.sin(i * .7) * 6; g.strokeStyle = steel; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 8, i % 2 ? 3.2 : 5.5, .1, 0, 6.283); g.stroke(); }
-        // tấm phên hạ xuống sau khi rút xong
+
         if (done) { var u = Math.min(1, T / .6); g.fillStyle = dk ? 'rgba(10,8,6,.96)' : 'rgba(46,36,24,.96)'; g.fillRect(0, 0, W, H * u);
           for (var r2 = 0; r2 < 14; r2++) { g.strokeStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.moveTo(W * r2 / 14, 0); g.lineTo(W * r2 / 14, H * u); g.stroke(); }
           if (T > 1.2) { var al = Math.min(1, (T - 1.2) / 1); g.fillStyle = 'rgba(220,226,234,' + (.5 * al).toFixed(2) + ')'; g.fillRect(W * .58, 0, 2, H);
@@ -2807,14 +2780,14 @@ body > main{position:relative;z-index:1}
     document.getElementById('back').textContent='Về chương '+c.getAttribute('data-ch');
     if(history.replaceState)history.replaceState(null,'','#'+id);
     SND.page();scrollTo({top:0,behavior:jump||RED?'auto':'smooth'});return true}
-  /* Clair 24/11: thẻ luôn nằm mặt lưng; thẻ mới lật lên một nhịp lúc mở rồi úp lại (lúc danh sách đã ẩn) */
+
   function flip(c,then){c.classList.remove('new');c.classList.add('up','turning');mark(c.getAttribute('data-id'));SND.flip();
     setTimeout(function(){c.classList.remove('turning');if(then)then();c.classList.remove('up');c.classList.add('seen');c.querySelector('.tx').textContent=''},RED?0:900)}
   cards.forEach(function(c){c.onclick=function(){
     if(c.classList.contains('locked')){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');SND.locked();return}
     var id=c.getAttribute('data-id');if(c.classList.contains('new'))flip(c,function(){show(id)});else show(id)}});
   document.getElementById('tolist').onclick=function(e){e.preventDefault();reader.hidden=true;list.hidden=false;thr.classList.remove('on');lke.classList.remove('on');tke.classList.remove('on');vne.classList.remove('on');oxe.classList.remove('on');rbe.classList.remove('on');setTimeout(function(){dispatchEvent(new Event('scroll'))},30);if(history.replaceState)history.replaceState(null,'',location.pathname);scrollTo(0,0)};
-  /* tới từ thẻ cuối chương: gocnhin.html#ch01-luke -> lật rồi mở luôn */
+
   var h=decodeURIComponent(location.hash.slice(1));
   if(h){var c=document.querySelector('.pc[data-id="'+h+'"]');if(c&&!c.classList.contains('locked')){mark(h);c.classList.remove('new');c.classList.add('seen');c.querySelector('.tx').textContent='';show(h,true)}}
 })();
@@ -2839,16 +2812,16 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
   boxes.forEach(function(b){var u=unit(b);b._u=u;b._k=boxes.filter(function(x){return unit(x)===u}).indexOf(b)});
   var saved=rd(); boxes.forEach(function(b){if((saved[b._u]||[]).indexOf(b._k)>=0)b._free=1});
   function keep(b){b._free=1;var o=rd(),l=o[b._u]||(o[b._u]=[]);if(l.indexOf(b._k)<0){l.push(b._k);try{localStorage.setItem('a07-giu',JSON.stringify(o))}catch(e){}}}
-  // xong một lần: chương có lớp done (tờ giấy gấp thì mở ra là đủ, giu-ok); góc nhìn thì done/sent/land hoặc câu đích đã sáng
+
   function ok(b){var c=b.classList;if(c.contains('done')||c.contains('giu-ok')||c.contains('sent')||c.contains('land'))return true;
     if(c.contains('gact')){var h=b.parentNode&&b.parentNode.querySelector('p.hit');if(h&&h.classList.contains('lit'))return true}return false}
   function shown(b){return b.getClientRects().length>0}
   function top(b){return b.getBoundingClientRect().top+scrollY}
-  // vị trí cuộn mà món tương tác nằm giữa màn hình
+
   function stop(b){var r=b.getBoundingClientRect(),h=r.height,vh=innerHeight;return h<vh-140?r.top+scrollY-(vh-h)/2:r.top+scrollY+h-vh+60}
   var gate=null, pushes=0, lastPush=0, onT=0;
   function find(){
-    if(root.classList.contains('pen-on'))return null; // Bút tác giả đang bật: Clair đọc lướt tự do
+    if(root.classList.contains('pen-on'))return null;
     for(var i=0;i<boxes.length;i++){var b=boxes[i];if(b._free)continue;if(ok(b)){keep(b);continue}if(shown(b))return b}
     return null;
   }
@@ -2868,7 +2841,7 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
     }
     if(gate){
       cut(gate);
-      // lần đầu món tương tác vào giữa màn hình: loé nhẹ một cái
+
       if(!onT){var r=gate.getBoundingClientRect();if(r.top>=0&&r.bottom<=innerHeight){onT=1;pulse(gate)}}
     } else window.a07fullH=0;
   }
@@ -2876,7 +2849,7 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
   function push(){
     if(!gate||!atEnd())return; var t=performance.now(); if(t-lastPush<700)return; lastPush=t;
     pulse(gate); if(pushes===0&&window.a07sfx)window.a07sfx('nudge');
-    // van an toàn: cố lướt mãi (khoảng 10 giây) mà tương tác không chạy được thì thả ra
+
     if(++pushes>=15){gate._free=1;open();gate=null;check()}
   }
   var ty=0, inBox=false;
@@ -2884,7 +2857,7 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
   addEventListener('touchmove',function(e){if(!inBox&&ty-e.touches[0].clientY>24)push()},{passive:true});
   addEventListener('wheel',function(e){if(e.deltaY>0)push()},{passive:true});
   addEventListener('keydown',function(e){if(/^(ArrowDown|PageDown|End| )$/.test(e.key))push()});
-  // bắt đầu sau khi trang đã nhảy về chỗ cũ (nếu có); tương tác nằm phía trên chỗ đang đọc coi như đã qua
+
   function passAbove(){boxes.forEach(function(b){if(!b._free&&!ok(b)&&shown(b)&&stop(b)<scrollY-8)b._free=1})}
   function start(){
     passAbove(); check();

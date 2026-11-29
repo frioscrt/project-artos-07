@@ -45,7 +45,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background-color .4s, color .4s;
 }
-/* sương mờ phía trên và dưới màn hình */
+ 
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:9vh;pointer-events:none;z-index:2}
 body::before{top:0;background:linear-gradient(var(--bg) 20%,transparent)}
 body::after{bottom:0;background:linear-gradient(transparent,var(--bg) 80%)}
@@ -161,7 +161,7 @@ h1 .w{display:inline-block;animation:surface 2.6s cubic-bezier(.2,.6,.2,1) both}
 .fx-shade{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;
   background:radial-gradient(ellipse 75% 65% at 50% 55%,rgba(5,7,8,.55),rgba(5,7,8,.97))}
 .fx-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-/* tên riêng: người màu ấm, thẻ và hệ xanh băng, vật phẩm màu đồng; lần đầu trong chương loé sáng một nhịp */
+ 
 :root{--nm-person:#94503F;--nm-item:#7D6528}
 :root[data-theme="dark"]{--nm-person:#E2A894;--nm-item:#D2B470}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nm-person:#E2A894;--nm-item:#D2B470}}
@@ -175,7 +175,7 @@ em .nm{font-style:italic}
 @keyframes nmlit{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .7em currentColor,0 0 .2em currentColor}100%{text-shadow:0 0 0 transparent}}
 @keyframes nmlitice{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .9em currentColor,0 0 .25em currentColor}100%{text-shadow:0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.nm.first.lit{animation:none}}
-/* chỗ chạm được: nhịp tròn màu đèn đập liên tục tới khi người đọc chạm, chữ gợi ý màu đèn; tranh động không có dấu này */
+ 
 .tap-host{position:relative}
 .tapdot{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none;z-index:2}
 .tapdot::before,.tapdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lamp);opacity:0;animation:tapring 2.4s ease-out infinite}
@@ -195,7 +195,7 @@ em .nm{font-style:italic}
 .act-rub{position:relative;margin:2.4em -16px}
 .act-rub canvas{display:block;width:100%;height:min(44vh,320px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
 @media (min-width:720px){.act-rub{margin-left:-4em;margin-right:-4em}}
-/* tin nhắn Luke và Clevia ở ch03: bong bóng như trên màn hình điện thoại */
+ 
 .scene p.msg{text-indent:0;max-width:78%;margin:.55em 0;padding:.5em .85em;border-radius:1.1em;font-size:.93em;line-height:1.5;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .scene p.msg.in{background:var(--veil);border-bottom-left-radius:.35em}
 .scene p.msg.out{margin-left:auto;background:color-mix(in srgb,var(--ice) 22%,var(--bg));border-bottom-right-radius:.35em}
@@ -241,7 +241,7 @@ em .nm{font-style:italic}
 .dust.gone{opacity:0;pointer-events:none}
 .protect-hint{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;text-align:center;font-size:13px;letter-spacing:.08em;color:var(--lamp);opacity:0;transition:opacity .6s;pointer-events:none}
 .protect-hint.on{opacity:1}
-/* tương tác người đọc */
+ 
 .act{margin:2.4em auto;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .act-hint{display:block;margin-top:.5em;font-size:13px;color:var(--soft);font-style:italic;letter-spacing:.03em;transition:opacity 1.2s}
 .act.done .act-hint,.act.holding .act-hint{opacity:0}
@@ -314,7 +314,7 @@ em .nm{font-style:italic}
 
 
 
-/* lời thoại: vạch màu theo người nói, câu đắt đóng khung riêng */
+ 
 :root{--sp-clevia:#8E2238;--sp-luke:#2F4E82;--sp-leon:#4F5B68;--sp-other:#94503F;--sp-x:#9AA49F}
 :root[data-theme="dark"]{--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}}
@@ -329,7 +329,7 @@ em .nm{font-style:italic}
 .scene p.say[data-act~="line"].seen{animation:lineIn .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 
-/* năng lực nhân vật chính kích hoạt: đoạn chữ liên quan loé lên rồi giữ vạch màu */
+ 
 :root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224}
 :root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}}
@@ -439,7 +439,7 @@ em .nm{font-style:italic}
 .tg-msg{margin:2.6em 0 0}
 
 
-/* Bộ sưu tập thẻ: thẻ nhỏ bay vào biểu tượng album ở góc dưới phải */
+ 
 .bst-fly{position:fixed;z-index:60;width:58px;aspect-ratio:856/540;border-radius:5px;pointer-events:none;
   background:linear-gradient(135deg,#2c3436,#101518);border:1px solid #56636a;box-shadow:0 0 18px color-mix(in srgb,var(--ice) 60%,transparent);
   transition:transform .85s cubic-bezier(.5,0,.2,1),opacity .85s ease}
@@ -457,7 +457,7 @@ em .nm{font-style:italic}
 @media (prefers-reduced-motion: reduce){.bst-fly{transition:none}.bst-pill{transition:none}.bst-pill.hit svg{animation:none}}
 
 
-/* Nhật ký hệ thống: một dòng xanh băng thoáng hiện dưới thanh đầu trang */
+ 
 .nk-line{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));z-index:57;transform:translate(-50%,-8px);opacity:0;pointer-events:none;
   max-width:calc(100vw - 32px);padding:.45em .9em;border-radius:3px;background:rgba(8,16,20,.9);border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);
   color:#8FD3E0;font-size:13.5px;line-height:1.4;letter-spacing:.01em;text-align:center;box-shadow:0 0 18px -4px color-mix(in srgb,var(--ice) 45%,transparent);
@@ -608,10 +608,9 @@ article p.pen-flash{animation:penflash .8s ease-out}
 
 </style>
 <style>
-/* Giao diện chính trang đọc (Clair chốt 24/11): "Đêm Artos dịu + Trang sách" và thoại G (ngoặc màu người nói, sáng lên khi đọc tới).
-   theme.js luôn gắn data-ui="b c soft" và data-say="g" lên <html>. */
+ 
 
-/* ================= GIAO DIỆN B: ĐÊM ARTOS ================= */
+ 
 @property --tint{syntax:"<color>";inherits:true;initial-value:transparent}
 html[data-ui~="b"]{--tint:transparent;transition:--tint 2.4s ease}
 html[data-ui~="b"] .ui-amb{position:fixed;inset:-10vh 0;z-index:0;pointer-events:none;
@@ -638,7 +637,7 @@ html[data-ui~="b"] .scene .plate canvas{-webkit-mask-image:radial-gradient(ellip
 html[data-ui~="b"] .end{border-top:0;position:relative}
 html[data-ui~="b"] .end::before{content:"";position:absolute;top:0;left:15%;right:15%;border-top:1px solid var(--ice);opacity:.4;box-shadow:0 0 12px var(--ice)}
 html[data-ui~="b"] .end .mark{font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ice)}
-/* trang chủ */
+ 
 html[data-ui~="b"] .toc-hero{position:relative;text-align:center;padding-top:calc(90px + env(safe-area-inset-top))}
 html[data-ui~="b"] .toc-hero .plate{display:none}
 html[data-ui~="b"] .toc-hero .ui-rings{top:120px}
@@ -652,7 +651,7 @@ html[data-ui~="b"] .toc .n{color:var(--ice);font-size:1.25em;font-weight:300;fle
 html[data-ui~="b"] .toc li.read{opacity:.7}
 @media (prefers-reduced-motion: reduce){html[data-ui~="b"] .ui-rings g,html[data-ui~="b"] .break::before{animation:none}}
 
-/* ================= GIAO DIỆN C: TRANG SÁCH ================= */
+ 
 html[data-ui~="c"]{--disp:"Literata",Georgia,serif}
 html[data-ui~="c"]:not([data-theme="dark"]){--bg:#EDEFF0;--veil:#E1E4E7;--ink:#1D2126;--soft:#626A72;--line:#C8CDD2}
 @media (prefers-color-scheme: dark){html[data-ui~="c"]:not([data-theme="light"]){--bg:#111315;--veil:#1A1D21;--ink:#DCDEE0;--soft:#8A9097;--line:#2B3035}}
@@ -682,7 +681,7 @@ html[data-ui~="c"] .toc a::after{content:"";order:2;flex:1;border-bottom:1px dot
 
 @keyframes uiHeard{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 .55em color-mix(in srgb,var(--sp) 70%,transparent)}100%{text-shadow:0 0 0 transparent}}
 
-/* ================= B DỊU (?giao=d) và B + C (?giao=e): thêm lớp "soft" ================= */
+ 
 html[data-ui~="soft"] .ui-rings{width:min(78vw,380px);opacity:.22}
 html[data-ui~="soft"] .ui-rings g{animation-duration:160s}
 html[data-ui~="soft"] .chapno{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--ice);-webkit-text-stroke:0;margin:0 0 1em;opacity:.85}
@@ -694,7 +693,7 @@ html[data-ui~="soft"] .toc li{border:0;border-bottom:1px solid var(--line);borde
 html[data-ui~="soft"] .toc li:hover{box-shadow:none}
 html[data-ui~="soft"] .toc a{padding:.85em 0}
 html[data-ui~="soft"] .toc .n{font-size:1em}
-/* B + C: chữ và nền của trang sách, vòng tròn và nhuốm màu của đêm Artos, đổi sang màu đồng */
+ 
 
 html[data-ui~="c"][data-ui~="b"] .chapno{color:var(--lamp);font-variant:normal;text-transform:uppercase;font-size:13px;letter-spacing:.38em}
 html[data-ui~="c"][data-ui~="b"] .chapno::before,html[data-ui~="c"][data-ui~="b"] .chapno::after{content:none}
@@ -703,7 +702,7 @@ html[data-ui~="c"][data-ui~="b"] .end::before{box-shadow:none}
 html[data-ui~="c"][data-ui~="b"] .end .mark{color:var(--soft);letter-spacing:0;text-transform:none;font-size:24px}
 html[data-ui~="c"][data-ui~="b"] .toc .n{color:var(--lamp)}
 
-/* ================= THOẠI G: ngoặc màu + sáng lên (D gộp F) ================= */
+ 
 html[data-say="g"] .scene p.say{border-left:0;margin:.6em 0;padding-left:0;text-indent:0}
 html[data-say="g"] .say .q{transition:color 1.6s ease,text-shadow 2.4s ease;color:var(--ink)}
 html[data-say="g"] .say .qm,html[data-say="g"] .say .qe{color:var(--sp);opacity:.35;transition:opacity 1.2s}
@@ -713,9 +712,7 @@ html[data-say="g"] .say.heard .q{animation:uiHeard 2.4s ease-out}
 html[data-say="g"] .say-x .qm,html[data-say="g"] .say-x .qe{color:var(--soft)}
 html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
-/* ================= BẢNG MÀU (Clair chốt 24/11, sửa 28/11): giao diện trang đọc chỉ đỏ, xanh nước biển của Artos, trắng đen; không vàng, cam, đồng.
-   Luật này CHỈ cho giao diện (nút, link, khung, nền, thanh). Chữ, màu riêng nhân vật, hiệu ứng, tranh: tự do mọi màu. =================
-   --lamp đổi ở <body> nên mọi chữ, nút, nhịp chạm, chữ cái đầu cảnh thành đỏ; tranh động vẫn đọc --lamp ở <html> nên ánh đèn trong tranh giữ nguyên. */
+ 
 html body{--lamp:#B3263A}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) body{--lamp:#E2566C}}
 html[data-theme="dark"] body{--lamp:#E2566C}
@@ -728,12 +725,12 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
 </style>
 <script>
-/* Giao diện chính (Clair chốt 24/11): Đêm Artos dịu + Trang sách, thoại G. CSS ở theme.css. */
+
 (function () {
   var root = document.documentElement;
   root.setAttribute('data-ui', 'b c soft');
   root.setAttribute('data-say', 'g');
-  // màu nhuốm nền theo tiếng nền của cảnh
+
   var TINT = { night: '#1d3a52', rivernight: '#1d3a52', nighttense: '#3a1d2a', chains: '#2b3440', void: '#101c26', cave: '#1b2a2a', mine: '#26282c', shaft: '#1e2a2c', anvil: '#262a2e', stillshaft: '#101c26', shuffle: '#2e1a20', dust: '#2a2626',
     hearth: '#5a1a24', hearthlow: '#40161e', hut: '#3a1e26', whet: '#2e2a30', dusk: '#40243a', dawn: '#40303c',
     day: '#2a3c48', noon: '#384650', farm: '#2a3c44', paddy: '#26404a', market: '#3a2a34', street: '#33393f', run: '#3f2a2a',
@@ -760,7 +757,6 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
     document.querySelectorAll('.scene[data-sound]').forEach(function (s) { io.observe(s); });
     addEventListener('a07-theme', paint);
 
-    // thoại: tách dấu ngoặc để tô màu người nói, sáng lên khi đọc tới
     document.querySelectorAll('.say .q').forEach(function (q) {
       var h = q.innerHTML; if (h.charAt(0) === '“') h = '<span class="qm">“</span>' + h.slice(1);
       if (h.slice(-1) === '”') h = h.slice(0, -1) + '<span class="qe">”</span>';
@@ -779,7 +775,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .bd-title{font-weight:300;font-variation-settings:"opsz" 72;font-size:clamp(38px,10vw,64px);line-height:1.05;letter-spacing:-.02em;margin:.1em 0 .3em}
 .bd-sub{color:var(--soft);font-size:15px;line-height:1.55;margin:0 0 .8em;max-width:36em}
 .bd-count{color:var(--ice);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1.6em}
-/* giấy + mực là đồ vật trong truyện: giữ tông giấy cũ, mực nâu; chỉ dấu khoanh là đỏ */
+ 
 .mbox{--paper:#eadcbc;--back:#d6c49c;--ink-m:#5a3a1e;--wash:rgba(110,150,165,.30);--circ:#b3263a;
   position:relative;aspect-ratio:4/3;perspective:1600px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;
   transition:transform .55s cubic-bezier(.3,.7,.2,1)}
@@ -807,14 +803,14 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .pl.upd .dot{opacity:.9;animation:mppulse 1.8s ease-in-out infinite}
 .pl:hover .pic path,.pl:focus .pic path{stroke-width:3}
 .pl.hidden{opacity:0}
-/* dấu vết Góc nhìn khác: mực đỏ */
+ 
 .ink .tr path{stroke:var(--circ);stroke-width:2.6}.ink .tr path.thin{stroke-width:1.6}
 .tr{pointer-events:none}.tr.inking path{stroke-dasharray:1;stroke-dashoffset:1;animation:mpdraw 1.6s ease-out forwards}.tr.inking{animation:mpdeep 2.6s ease-out}
 .tr.lit{opacity:1!important;filter:drop-shadow(0 0 6px rgba(179,38,58,.55))}
 .trail li.trv{border-left:2px solid #b3263a;padding-left:.9em;font-style:italic;color:#e7e2d6}
 .trail li.trv .c{color:#8FD3E0;font-style:normal}
 .mi .tr-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lamp);margin-left:.1em;vertical-align:middle}
-/* mực hiện: nét chạy theo ngòi bút, nhạt rồi đậm */
+ 
 .pl.inking .pic path,.zt.inking path:not(.road):not(.dash){stroke-dasharray:1;stroke-dashoffset:1;animation:mpdraw 1.3s ease-out forwards}
 .pl.inking{animation:mpdeep 2.6s ease-out}
 .pl.inking .lbl{animation:mpfade 1.6s .9s ease-out both}
@@ -823,7 +819,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 @keyframes mpdeep{0%{opacity:.25}55%{opacity:.45}100%{opacity:1}}
 @keyframes mpfade{from{opacity:0}to{opacity:1}}
 @keyframes mppulse{0%,100%{opacity:.35}50%{opacity:1}}
-/* gấp tư: lúc đầu chỉ thấy một phần tư ở giữa khung; nếp dọc mở trước, nếp ngang mở sau */
+ 
 .mbox.f0{transform:translate(25%,25%)}
 .mbox.f0 .mw{clip-path:inset(0 50% 50% 0)}
 .mbox.f1{transform:translate(0,25%)}
@@ -847,7 +843,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .mhint{text-align:center;font-size:13px;color:var(--soft);letter-spacing:.06em;margin:1.1em 0 0;min-height:1.4em}
 .mbox.f0 + .mhint{margin-top:-18%}
 .bd-empty{color:var(--soft);font-style:italic;text-align:center}
-/* danh sách theo khu */
+ 
 .mlist{margin-top:2.6em}
 .mz h2{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin:2em 0 .8em;padding-bottom:.6em;border-bottom:1px solid color-mix(in srgb,var(--ice) 35%,transparent)}
 .mz ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:8px}
@@ -855,7 +851,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .mi .n{font-size:16px}.mi .c{font-size:12px;color:var(--soft)}
 .mi .tag{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--lamp);border-radius:999px;padding:.15em .6em}
 .mi:hover,.mi:focus-visible{border-color:var(--lamp)}
-/* tấm giấy ghi chuyện */
+ 
 .sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
 .sh-shade{position:absolute;inset:0;background:rgba(4,8,10,.7);opacity:0;transition:opacity .3s}
@@ -1053,7 +1049,6 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
   var RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* tiến độ: chương đã đọc HẾT (a07-done), như Sổ tay và Bộ sưu tập thẻ */
   var dn=get('a07-done');if(dn===null)dn=get('a07-max');dn=+dn||0;
   var seen=jget('a07-map-seen')||{};
   var places=D.places.filter(function(q){return q.ch<=dn}),zones=D.zones.filter(function(z){return z.ch<=dn});
@@ -1062,7 +1057,6 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
   function isUpd(q){return (q.id in seen)&&seen[q.id]<lastCh(q)}
   function markSeen(q){seen[q.id]=lastCh(q);store('a07-map-seen',JSON.stringify(seen))}
 
-  /* tiếng (theo nút Tiếng ở trang chương). Giấy sột soạt, nếp gấp bật, ngòi bút sột trên giấy. Không tiếng trầm. */
   var SF=get('a07-sfx')!=='off',ac=null,out=null,nb=null;addEventListener('a07-sfx',function(e){SF=e.detail});
   function ctx(){if(!SF)return null;if(!ac){var AC=window.AudioContext||window.webkitAudioContext;if(!AC){SF=false;return null}
     ac=new AC();out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);var d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -1081,22 +1075,20 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
 
   var box=document.getElementById('mbox'),svg=box.querySelector('svg'),hint=document.getElementById('mhint');
   var els={};[].forEach.call(svg.querySelectorAll('.pl'),function(g){els[g.getAttribute('data-p')]=g});
-  /* chỗ chưa tới: giấu hẳn (xoá khỏi trang để không lộ tên) */
+
   [].forEach.call(svg.querySelectorAll('.pl'),function(g){if(+g.getAttribute('data-ch')>dn)g.remove()});
   [].forEach.call(svg.querySelectorAll('.zt'),function(g){if(+g.getAttribute('data-ch')>dn)g.remove()});
   if(dn<D.zones[0].ch)[].forEach.call(svg.querySelectorAll('.wash,.bline'),function(g){g.remove()});
   var newZones=zones.filter(function(z){return !seen['z:'+z.id]});
-  /* dấu vết Góc nhìn khác: chỉ hiện khi đã đọc bài đó (a07-pov-seen) và chỗ đó đã hiện */
+
   var pov=jget('a07-pov-seen')||[];
   var traces=(D.traces||[]).filter(function(t){return pov.indexOf(t.pov)>=0&&t.ch<=dn&&places.some(function(q){return q.id===t.place})});
   [].forEach.call(svg.querySelectorAll('.tr'),function(g){if(!traces.some(function(t){return t.pov===g.getAttribute('data-pov')}))g.remove()});
   function trOf(id){return traces.filter(function(t){return t.place===id})}
 
-  /* nhãn tên chỉ hiện khi bản đồ đủ rộng; màn hẹp xem tên ở danh sách bên dưới */
   function fit(){box.classList.toggle('narrow',box.getBoundingClientRect().width<560)}
   fit();addEventListener('resize',fit);
 
-  /* đếm + danh sách theo khu */
   var cnt=document.getElementById('mcount'),list=document.getElementById('mlist');
   cnt.textContent=places.length?places.length+' nơi Clevia đã tới':'';
   list.innerHTML=zones.map(function(z){var ps=places.filter(function(q){return q.zone===z.id});
@@ -1104,7 +1096,6 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
       return '<li><button type="button" class="mi" data-p="'+q.id+'"><span class="n">'+esc(q.name)+'</span><span class="c">chương '+q.ch+(lastCh(q)>q.ch?' – '+lastCh(q):'')+'</span>'+(trOf(q.id).length?'<span class="tr-dot" title="Có dấu vết từ Góc nhìn khác"></span>':'')+(nw?'<span class="tag">'+(isNew(q)?'Mới':'Thêm chuyện')+'</span>':'')+'</button></li>'}).join('')+'</ul></section>'}).join('');
   if(!places.length)document.getElementById('mempty').hidden=false;
 
-  /* gấp tư: mở bằng một lần chạm (hoặc vuốt ngang); mở rồi thì chạm vào từng chỗ */
   var state=0,opened=false;
   function setOpen(now){opened=true;box.className=box.className.replace(/\bf[0-2]\b/g,'')+' f2 open';hint.textContent=places.length?'chạm vào một chỗ để xem chuyện đã xảy ra ở đó':'';
     try{sessionStorage.setItem('a07-map-open','1')}catch(e){}
@@ -1135,7 +1126,6 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
   var was=false;try{was=sessionStorage.getItem('a07-map-open')==='1'}catch(e){}
   if(was&&places.length)setOpen(true);
 
-  /* tấm giấy ghi chuyện của từng chỗ */
   var sh=document.getElementById('sheet'),info=document.getElementById('info'),lastFocus=null,cur=null;
   function chHref(n){return 'ch'+(n<10?'0':'')+n+'.html'}
   function chTitle(n){var c=CH.filter(function(c){return +c.n===n})[0];return c?c.title:''}
@@ -1153,7 +1143,6 @@ var D={"traces":[{"pov":"ch05-mabel","place":"ruong","t":"Trong cỏ ven ruộng
   sh.addEventListener('click',function(e){if(e.target.closest('[data-close]'))closeSheet()});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
 
-  /* nút quay lại chương đang đọc */
   var last=(get('a07-last')||'').match(/^ch(\d+)\.html$/),bk=document.getElementById('back');
   if(last&&CH.some(function(c){return +c.n===+last[1]})){bk.href=last[0];bk.textContent='Quay lại chương '+(+last[1])}
   else if(CH.length){bk.href=chHref(+CH[0].n)}

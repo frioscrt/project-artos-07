@@ -45,7 +45,7 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background-color .4s, color .4s;
 }
-/* sương mờ phía trên và dưới màn hình */
+ 
 body::before,body::after{content:"";position:fixed;left:0;right:0;height:9vh;pointer-events:none;z-index:2}
 body::before{top:0;background:linear-gradient(var(--bg) 20%,transparent)}
 body::after{bottom:0;background:linear-gradient(transparent,var(--bg) 80%)}
@@ -161,7 +161,7 @@ h1 .w{display:inline-block;animation:surface 2.6s cubic-bezier(.2,.6,.2,1) both}
 .fx-shade{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;
   background:radial-gradient(ellipse 75% 65% at 50% 55%,rgba(5,7,8,.55),rgba(5,7,8,.97))}
 .fx-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-/* tên riêng: người màu ấm, thẻ và hệ xanh băng, vật phẩm màu đồng; lần đầu trong chương loé sáng một nhịp */
+ 
 :root{--nm-person:#94503F;--nm-item:#7D6528}
 :root[data-theme="dark"]{--nm-person:#E2A894;--nm-item:#D2B470}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nm-person:#E2A894;--nm-item:#D2B470}}
@@ -175,7 +175,7 @@ em .nm{font-style:italic}
 @keyframes nmlit{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .7em currentColor,0 0 .2em currentColor}100%{text-shadow:0 0 0 transparent}}
 @keyframes nmlitice{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .9em currentColor,0 0 .25em currentColor}100%{text-shadow:0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.nm.first.lit{animation:none}}
-/* chỗ chạm được: nhịp tròn màu đèn đập liên tục tới khi người đọc chạm, chữ gợi ý màu đèn; tranh động không có dấu này */
+ 
 .tap-host{position:relative}
 .tapdot{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none;z-index:2}
 .tapdot::before,.tapdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lamp);opacity:0;animation:tapring 2.4s ease-out infinite}
@@ -195,7 +195,7 @@ em .nm{font-style:italic}
 .act-rub{position:relative;margin:2.4em -16px}
 .act-rub canvas{display:block;width:100%;height:min(44vh,320px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
 @media (min-width:720px){.act-rub{margin-left:-4em;margin-right:-4em}}
-/* tin nhắn Luke và Clevia ở ch03: bong bóng như trên màn hình điện thoại */
+ 
 .scene p.msg{text-indent:0;max-width:78%;margin:.55em 0;padding:.5em .85em;border-radius:1.1em;font-size:.93em;line-height:1.5;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .scene p.msg.in{background:var(--veil);border-bottom-left-radius:.35em}
 .scene p.msg.out{margin-left:auto;background:color-mix(in srgb,var(--ice) 22%,var(--bg));border-bottom-right-radius:.35em}
@@ -241,7 +241,7 @@ em .nm{font-style:italic}
 .dust.gone{opacity:0;pointer-events:none}
 .protect-hint{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;text-align:center;font-size:13px;letter-spacing:.08em;color:var(--lamp);opacity:0;transition:opacity .6s;pointer-events:none}
 .protect-hint.on{opacity:1}
-/* tương tác người đọc */
+ 
 .act{margin:2.4em auto;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .act-hint{display:block;margin-top:.5em;font-size:13px;color:var(--soft);font-style:italic;letter-spacing:.03em;transition:opacity 1.2s}
 .act.done .act-hint,.act.holding .act-hint{opacity:0}
@@ -314,7 +314,7 @@ em .nm{font-style:italic}
 
 
 
-/* lời thoại: vạch màu theo người nói, câu đắt đóng khung riêng */
+ 
 :root{--sp-clevia:#8E2238;--sp-luke:#2F4E82;--sp-leon:#4F5B68;--sp-other:#94503F;--sp-x:#9AA49F}
 :root[data-theme="dark"]{--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}}
@@ -329,7 +329,7 @@ em .nm{font-style:italic}
 .scene p.say[data-act~="line"].seen{animation:lineIn .9s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 
-/* năng lực nhân vật chính kích hoạt: đoạn chữ liên quan loé lên rồi giữ vạch màu */
+ 
 :root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224}
 :root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8}}
@@ -439,7 +439,7 @@ em .nm{font-style:italic}
 .tg-msg{margin:2.6em 0 0}
 
 
-/* Bộ sưu tập thẻ: thẻ nhỏ bay vào biểu tượng album ở góc dưới phải */
+ 
 .bst-fly{position:fixed;z-index:60;width:58px;aspect-ratio:856/540;border-radius:5px;pointer-events:none;
   background:linear-gradient(135deg,#2c3436,#101518);border:1px solid #56636a;box-shadow:0 0 18px color-mix(in srgb,var(--ice) 60%,transparent);
   transition:transform .85s cubic-bezier(.5,0,.2,1),opacity .85s ease}
@@ -457,7 +457,7 @@ em .nm{font-style:italic}
 @media (prefers-reduced-motion: reduce){.bst-fly{transition:none}.bst-pill{transition:none}.bst-pill.hit svg{animation:none}}
 
 
-/* Nhật ký hệ thống: một dòng xanh băng thoáng hiện dưới thanh đầu trang */
+ 
 .nk-line{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));z-index:57;transform:translate(-50%,-8px);opacity:0;pointer-events:none;
   max-width:calc(100vw - 32px);padding:.45em .9em;border-radius:3px;background:rgba(8,16,20,.9);border:1px solid color-mix(in srgb,var(--ice) 40%,transparent);
   color:#8FD3E0;font-size:13.5px;line-height:1.4;letter-spacing:.01em;text-align:center;box-shadow:0 0 18px -4px color-mix(in srgb,var(--ice) 45%,transparent);
@@ -608,10 +608,9 @@ article p.pen-flash{animation:penflash .8s ease-out}
 
 </style>
 <style>
-/* Giao diện chính trang đọc (Clair chốt 24/11): "Đêm Artos dịu + Trang sách" và thoại G (ngoặc màu người nói, sáng lên khi đọc tới).
-   theme.js luôn gắn data-ui="b c soft" và data-say="g" lên <html>. */
+ 
 
-/* ================= GIAO DIỆN B: ĐÊM ARTOS ================= */
+ 
 @property --tint{syntax:"<color>";inherits:true;initial-value:transparent}
 html[data-ui~="b"]{--tint:transparent;transition:--tint 2.4s ease}
 html[data-ui~="b"] .ui-amb{position:fixed;inset:-10vh 0;z-index:0;pointer-events:none;
@@ -638,7 +637,7 @@ html[data-ui~="b"] .scene .plate canvas{-webkit-mask-image:radial-gradient(ellip
 html[data-ui~="b"] .end{border-top:0;position:relative}
 html[data-ui~="b"] .end::before{content:"";position:absolute;top:0;left:15%;right:15%;border-top:1px solid var(--ice);opacity:.4;box-shadow:0 0 12px var(--ice)}
 html[data-ui~="b"] .end .mark{font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ice)}
-/* trang chủ */
+ 
 html[data-ui~="b"] .toc-hero{position:relative;text-align:center;padding-top:calc(90px + env(safe-area-inset-top))}
 html[data-ui~="b"] .toc-hero .plate{display:none}
 html[data-ui~="b"] .toc-hero .ui-rings{top:120px}
@@ -652,7 +651,7 @@ html[data-ui~="b"] .toc .n{color:var(--ice);font-size:1.25em;font-weight:300;fle
 html[data-ui~="b"] .toc li.read{opacity:.7}
 @media (prefers-reduced-motion: reduce){html[data-ui~="b"] .ui-rings g,html[data-ui~="b"] .break::before{animation:none}}
 
-/* ================= GIAO DIỆN C: TRANG SÁCH ================= */
+ 
 html[data-ui~="c"]{--disp:"Literata",Georgia,serif}
 html[data-ui~="c"]:not([data-theme="dark"]){--bg:#EDEFF0;--veil:#E1E4E7;--ink:#1D2126;--soft:#626A72;--line:#C8CDD2}
 @media (prefers-color-scheme: dark){html[data-ui~="c"]:not([data-theme="light"]){--bg:#111315;--veil:#1A1D21;--ink:#DCDEE0;--soft:#8A9097;--line:#2B3035}}
@@ -682,7 +681,7 @@ html[data-ui~="c"] .toc a::after{content:"";order:2;flex:1;border-bottom:1px dot
 
 @keyframes uiHeard{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 .55em color-mix(in srgb,var(--sp) 70%,transparent)}100%{text-shadow:0 0 0 transparent}}
 
-/* ================= B DỊU (?giao=d) và B + C (?giao=e): thêm lớp "soft" ================= */
+ 
 html[data-ui~="soft"] .ui-rings{width:min(78vw,380px);opacity:.22}
 html[data-ui~="soft"] .ui-rings g{animation-duration:160s}
 html[data-ui~="soft"] .chapno{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--ice);-webkit-text-stroke:0;margin:0 0 1em;opacity:.85}
@@ -694,7 +693,7 @@ html[data-ui~="soft"] .toc li{border:0;border-bottom:1px solid var(--line);borde
 html[data-ui~="soft"] .toc li:hover{box-shadow:none}
 html[data-ui~="soft"] .toc a{padding:.85em 0}
 html[data-ui~="soft"] .toc .n{font-size:1em}
-/* B + C: chữ và nền của trang sách, vòng tròn và nhuốm màu của đêm Artos, đổi sang màu đồng */
+ 
 
 html[data-ui~="c"][data-ui~="b"] .chapno{color:var(--lamp);font-variant:normal;text-transform:uppercase;font-size:13px;letter-spacing:.38em}
 html[data-ui~="c"][data-ui~="b"] .chapno::before,html[data-ui~="c"][data-ui~="b"] .chapno::after{content:none}
@@ -703,7 +702,7 @@ html[data-ui~="c"][data-ui~="b"] .end::before{box-shadow:none}
 html[data-ui~="c"][data-ui~="b"] .end .mark{color:var(--soft);letter-spacing:0;text-transform:none;font-size:24px}
 html[data-ui~="c"][data-ui~="b"] .toc .n{color:var(--lamp)}
 
-/* ================= THOẠI G: ngoặc màu + sáng lên (D gộp F) ================= */
+ 
 html[data-say="g"] .scene p.say{border-left:0;margin:.6em 0;padding-left:0;text-indent:0}
 html[data-say="g"] .say .q{transition:color 1.6s ease,text-shadow 2.4s ease;color:var(--ink)}
 html[data-say="g"] .say .qm,html[data-say="g"] .say .qe{color:var(--sp);opacity:.35;transition:opacity 1.2s}
@@ -713,9 +712,7 @@ html[data-say="g"] .say.heard .q{animation:uiHeard 2.4s ease-out}
 html[data-say="g"] .say-x .qm,html[data-say="g"] .say-x .qe{color:var(--soft)}
 html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
-/* ================= BẢNG MÀU (Clair chốt 24/11, sửa 28/11): giao diện trang đọc chỉ đỏ, xanh nước biển của Artos, trắng đen; không vàng, cam, đồng.
-   Luật này CHỈ cho giao diện (nút, link, khung, nền, thanh). Chữ, màu riêng nhân vật, hiệu ứng, tranh: tự do mọi màu. =================
-   --lamp đổi ở <body> nên mọi chữ, nút, nhịp chạm, chữ cái đầu cảnh thành đỏ; tranh động vẫn đọc --lamp ở <html> nên ánh đèn trong tranh giữ nguyên. */
+ 
 html body{--lamp:#B3263A}
 @media (prefers-color-scheme: dark){html:not([data-theme="light"]) body{--lamp:#E2566C}}
 html[data-theme="dark"] body{--lamp:#E2566C}
@@ -728,12 +725,12 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
 </style>
 <script>
-/* Giao diện chính (Clair chốt 24/11): Đêm Artos dịu + Trang sách, thoại G. CSS ở theme.css. */
+
 (function () {
   var root = document.documentElement;
   root.setAttribute('data-ui', 'b c soft');
   root.setAttribute('data-say', 'g');
-  // màu nhuốm nền theo tiếng nền của cảnh
+
   var TINT = { night: '#1d3a52', rivernight: '#1d3a52', nighttense: '#3a1d2a', chains: '#2b3440', void: '#101c26', cave: '#1b2a2a', mine: '#26282c', shaft: '#1e2a2c', anvil: '#262a2e', stillshaft: '#101c26', shuffle: '#2e1a20', dust: '#2a2626',
     hearth: '#5a1a24', hearthlow: '#40161e', hut: '#3a1e26', whet: '#2e2a30', dusk: '#40243a', dawn: '#40303c',
     day: '#2a3c48', noon: '#384650', farm: '#2a3c44', paddy: '#26404a', market: '#3a2a34', street: '#33393f', run: '#3f2a2a',
@@ -760,7 +757,6 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
     document.querySelectorAll('.scene[data-sound]').forEach(function (s) { io.observe(s); });
     addEventListener('a07-theme', paint);
 
-    // thoại: tách dấu ngoặc để tô màu người nói, sáng lên khi đọc tới
     document.querySelectorAll('.say .q').forEach(function (q) {
       var h = q.innerHTML; if (h.charAt(0) === '“') h = '<span class="qm">“</span>' + h.slice(1);
       if (h.slice(-1) === '”') h = h.slice(0, -1) + '<span class="qe">”</span>';
@@ -783,7 +779,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .st-pick b{color:var(--ink);font-weight:600}
 .st h2{font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:2.8em 0 1em;padding-bottom:.6em;border-bottom:1px solid var(--line)}
 .st-empty{color:var(--soft);font-style:italic}
-/* bảng tier */
+ 
 .tiers{display:grid;gap:8px}
 .trow{display:grid;grid-template-columns:3.2rem 1fr;gap:10px;align-items:stretch}
 .tl{display:flex;align-items:center;justify-content:center;font-style:italic;font-size:30px;font-weight:300;color:var(--lamp);background:var(--veil);border-radius:2px}
@@ -793,7 +789,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .chip svg{width:36px;height:36px;flex:0 0 36px}
 .chip.gone{opacity:.42;filter:grayscale(1)}
 .trow .none{color:var(--soft);font-size:14px;font-style:italic;opacity:.6}
-/* ghi chép từng người */
+ 
 .notes{display:grid;gap:14px}
 .note{background:#1a2023;color:#c9cfc6;border:1px solid #3c4649;border-radius:14px;padding:14px 16px 16px;line-height:1.55;font-size:16px;scroll-margin-top:80px}
 .note.gone{opacity:.5;filter:grayscale(1)}
@@ -810,14 +806,14 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .note .aside{margin:.5em 0 0;font-size:14px;color:#9aa5a3}
 .note .gone-t{margin:.6em 0 0;font-size:13px;color:#7c8786;font-style:italic}
 .note .left-t{color:#8FD3E0;letter-spacing:.02em}
-/* bảy hệ */
+ 
 .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .ty{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
 .ty svg{width:46px;flex:0 0 46px;border-radius:6px}
 .ty b{display:block;font-weight:600}
 .ty i{display:block;color:var(--soft);font-size:13px}
 .ty p{margin:.3em 0 0}
-/* màu theo hạng (Clair chọn 24/11: ghép kiểu "mỗi hạng một màu" với "phát sáng kiểu Artos") */
+ 
 [data-tier="S"]{--tc:#c4473c}[data-tier="A"]{--tc:#d68f3c}[data-tier="B"]{--tc:#cdb44c}[data-tier="C"]{--tc:#72a165}[data-tier="D"]{--tc:#5296ae}[data-tier="?"]{--tc:#857e99}
 .tl{background:var(--tc)!important;color:#11171a!important;font-weight:600!important;font-style:normal!important;box-shadow:0 0 18px color-mix(in srgb,var(--tc) 55%,transparent)}
 .trow{background:color-mix(in srgb,var(--tc) 10%,transparent);border:1px solid color-mix(in srgb,var(--tc) 28%,transparent);border-radius:4px;padding-right:8px}
@@ -839,7 +835,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .st-go a{flex:1 1 9em;text-align:center;padding:.8em .6em;border:1px solid var(--line);border-radius:3px;color:var(--lamp);text-decoration:none;line-height:1.3;font-size:16px}
 .st-go a.st-cur{background:var(--veil);border-color:var(--lamp)}
 .st-go a[hidden]{display:none}
-/* Sổ tay: Đoán cùng Luke + Trang mới tự hiện chữ (Clair chọn 24/11). Màu: đỏ, xanh Artos, đen trắng. */
+ 
 .gs-help{color:var(--soft);font-size:15px;line-height:1.5;margin:-.2em 0 1em}
 button.chip{font:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip{position:relative;transition:transform .18s,box-shadow .18s}
@@ -859,7 +855,7 @@ button.chip{font:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-col
 .gs-skip,.gs-redo{font:inherit;font-size:14px;background:none;border:0;padding:.4em 0;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .gs-again{margin:.8em 0 0;text-align:right}
 .st-face{color:var(--soft);font-style:italic;padding:1.2em 1em;border:1px dashed var(--line);border-radius:10px;text-align:center}
-/* lật thẻ: mặt sau là vòng Artos */
+ 
 .tiers.lk .chip{perspective:400px}
 .chip.back{color:transparent!important}
 .chip.back>*{visibility:hidden}
@@ -868,7 +864,7 @@ button.chip{font:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-col
 @keyframes stFlip{0%{transform:rotateY(90deg) scale(.9)}100%{transform:none}}
 .chip .mine{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:11px;line-height:1;padding:3px 6px;border-radius:999px;background:#0e1517;color:var(--tc);border:1px solid var(--tc);box-shadow:0 0 8px color-mix(in srgb,var(--tc) 50%,transparent)}
 .chip.diff{outline:1px dashed rgba(226,86,108,.6);outline-offset:3px}
-/* chỗ lệch: lời Luke chữ xanh băng, lời người khác chữ thường */
+ 
 .diffs{display:grid;gap:10px;margin:1.4em 0 0}
 .diffs.wait{display:none}
 .diffs .hold{opacity:0;transform:translateY(8px)}
@@ -886,7 +882,7 @@ button.chip{font:inherit;font-size:15px;cursor:pointer;-webkit-tap-highlight-col
 .oq{margin:.5em 0 0;padding:0 0 0 .8em;border-left:2px solid #3c4649;font-style:italic;color:#c9cfc6;line-height:1.5}
 .df .who{display:block;font-style:normal;font-size:13px;color:#7c8786;margin-top:.2em;text-shadow:none}
 blockquote.df.lq{background:rgba(14,22,25,.92);border-radius:10px;padding:10px 14px;border:1px solid rgba(143,211,224,.4);border-left:3px solid #8fd3e0}
-/* trang mới tự hiện chữ */
+ 
 .note.fresh{position:relative;cursor:pointer;animation:stFresh 2.2s ease-in-out infinite}
 @keyframes stFresh{0%,100%{box-shadow:0 -2px 0 0 #E2566C,0 0 16px rgba(226,86,108,.15)}50%{box-shadow:0 -2px 0 0 #E2566C,0 0 30px rgba(226,86,108,.4)}}
 .note.writing{animation:none;box-shadow:0 -2px 0 0 #8fd3e0,0 0 26px rgba(143,211,224,.3)}
@@ -988,10 +984,7 @@ body > main{position:relative;z-index:1}
 </main>
 <script>
 var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"Một món vũ khí nào đó đi theo chủ nhân vĩnh viễn, có lẽ chỉ cần chờ chủ nhân của nó gọi ra và sử dụng.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M270 170 V560\" stroke-width=\"10\"/>\u003cpath d=\"M200 560 H340\" stroke-width=\"12\"/>\u003cpath d=\"M270 560 V660\" stroke-width=\"16\"/>\u003cpath d=\"M270 150 l-20 46 h40 z\" fill=\"#c9cfc6\" stroke-width=\"4\"/>\u003c/g>\u003c/svg>"},{"id":"element","en":"Element","vi":"Nguyên tố","line":"Điều khiển được nước, đất, gió… nhưng có lẽ phải là thứ có sẵn quanh mình.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg stroke-width=\"8\">\u003cpath d=\"M140 360 q32 -36 65 0 t65 0 t65 0 t65 0\"/>\u003cpath d=\"M140 450 q32 -36 65 0 t65 0 t65 0 t65 0\"/>\u003cpath d=\"M140 540 q32 -36 65 0 t65 0 t65 0 t65 0\"/>\u003c/g>\u003cpath d=\"M270 200 c44 44 44 80 0 92 c-44 -12 -44 -48 0 -92z\" stroke-width=\"6\"/>\u003c/g>\u003c/svg>"},{"id":"enhance","en":"Enhance","vi":"Tăng cường","line":"Khoẻ hơn, nhanh hơn, mắt tinh tai thính hơn. Nhưng rơi vào người yếu thì cũng chỉ hơn người thường được một chút.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M110 420 Q270 270 430 420 Q270 570 110 420 Z\" stroke-width=\"8\"/>\u003ccircle cx=\"270\" cy=\"420\" r=\"46\" stroke-width=\"8\"/>\u003ccircle cx=\"270\" cy=\"420\" r=\"13\" fill=\"#c9cfc6\"/>\u003cg stroke-width=\"5\" opacity=\".6\">\u003cpath d=\"M270 230 V280 M160 270 l24 34 M380 270 l-24 34 M270 610 V560\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"id":"psyche","en":"Psyche","vi":"Linh cảm","line":"Đọc được người ta đang nghĩ gì, đang thấy gì trong lòng, có khi làm người ta thấy thế này thế kia. Nhưng không bắt ai làm gì được đâu.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003ccircle cx=\"270\" cy=\"420\" r=\"16\" fill=\"#c9cfc6\"/>\u003cg stroke-width=\"6\">\u003ccircle class=\"pulse p1\" cx=\"270\" cy=\"420\" r=\"60\" opacity=\".85\"/>\u003ccircle class=\"pulse p2\" cx=\"270\" cy=\"420\" r=\"110\" opacity=\".55\"/>\u003ccircle class=\"pulse p3\" cx=\"270\" cy=\"420\" r=\"160\" opacity=\".3\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"id":"shift","en":"Shift","vi":"Chuyển hoá","line":"Đổi hình dạng, ẩn đi, hoặc dịch chuyển như cậu Felix.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg stroke-width=\"7\">\u003ccircle cx=\"225\" cy=\"320\" r=\"40\"/>\u003cpath d=\"M150 570 C150 420 300 420 300 570\"/>\u003c/g>\u003cg class=\"ghost\" stroke-width=\"5\" stroke-dasharray=\"14 12\" opacity=\".6\">\u003ccircle cx=\"320\" cy=\"300\" r=\"40\"/>\u003cpath d=\"M245 550 C245 400 395 400 395 550\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"id":"bond","en":"Bond","vi":"Khế ước","line":"Có lẽ là năng lực trói buộc với linh vật nào đó, hoặc người nào đó. Anh chưa thật sự thấy năng lực này nhiều để có thể hiểu rõ.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cg stroke-width=\"7\">\u003ccircle cx=\"220\" cy=\"420\" r=\"82\"/>\u003ccircle cx=\"320\" cy=\"420\" r=\"82\"/>\u003c/g>\u003c/g>\u003c/svg>"},{"id":"rule","en":"Rule","vi":"Quy tắc","line":"Chưa rõ. Anh chưa gặp ai cả.","svg":"\u003csvg viewBox=\"0 0 540 856\" aria-hidden=\"true\">\u003crect width=\"540\" height=\"856\" rx=\"34\" fill=\"#1a2023\"/>\u003crect x=\"6\" y=\"6\" width=\"528\" height=\"844\" rx=\"30\" fill=\"none\" stroke=\"#3c4649\" stroke-width=\"2\"/>\u003cg fill=\"none\" stroke=\"#c9cfc6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath class=\"glitch\" d=\"M190 420 H350\" stroke-width=\"3\"/>\u003c/g>\u003c/svg>"}],"people":[{"name":"Leon","mark":"chain","steps":[{"ch":6,"tier":"S","he":"?","who":"Ông ở giếng","quote":"Tệ thật. Lại một tên vuốt nhọn."},{"ch":7,"tier":"S","he":"Vũ trang","who":"Luke","quote":"Anh từng gặp qua vài kẻ sở hữu năng lực hệ Vũ trang rồi, nhưng cái xích kiểu đấy thì chưa thấy ai có. Có lẽ Leon đã thuần thục nó đến mức tối đa rồi nên mới mạnh đến vậy."},{"ch":13,"tier":"S","he":"Vũ trang","who":"Leon","quote":"Bỏ kiếm chứ có bỏ mắt đâu.","aside":"Sợi xích tách làm đôi, rồi làm ba, mỗi nhánh tự tìm lấy một người."},{"ch":15,"tier":"S","he":"Vũ trang","who":"Leon","quote":"Cô muốn nói gì thì nói đi. Cứ nhìn tôi mãi thế thì khó chịu lắm.","aside":"Luke không nói câu nào về Jasper. Chỉ nheo mắt lại một chút, như vừa ghi nhớ một con số vào một cuốn sổ nào đó mà không ai được xem."},{"ch":17,"tier":"S","he":"Vũ trang","who":"Leon","quote":"Thì lúc cậu im là tôi biết."}]},{"name":"Gã da cứng như đá","mark":"crack","steps":[{"ch":10,"tier":"S","he":"Tăng cường","who":"Luke","quote":"Anh từng nghĩ Tăng cường chỉ mạnh khi rơi vào người vốn khoẻ sẵn. Hôm nay anh mới thấy, nếu nó rơi vào một người như hắn thì nó còn đáng sợ hơn cả Vũ trang."}]},{"name":"Ông ở giếng","mark":"well","steps":[{"ch":5,"tier":"?","he":"?","who":"Luke","quote":"Đi một mình giữa lúc này mà không bị gì, thì hoặc là ông ta biết điều gì đó mình chưa biết, hoặc năng lực của ông ta hợp với việc đi một mình."},{"ch":7,"tier":"A","he":"Tăng cường?","who":"Luke","quote":"Khoẻ như trâu, ừ. Mà đêm qua ông ta đi giữa cả đám quỷ, chẳng con nào đụng tới. Liệu đó là năng lực đặc biệt gì sao, hay nó thuộc hệ khác? Thú thật anh không đoán ra."},{"ch":16,"tier":"A","he":"Tăng cường?","who":"Luke","quote":"Có lẽ ông ta cũng có một tấm Teleport như chúng ta, hoặc một tấm thẻ gì đó tương tự.","aside":"Ông ta núp sau sạp mũ nồi từ trước cả lúc Gideon tới. Luke biết mà không nói."}],"dead":16},{"name":"Jasper","mark":"mask","steps":[{"ch":9,"tier":"B","he":"Chuyển hoá","who":"Luke","quote":"Có lẽ hắn chỉ mượn được cái vỏ của ai đó thôi. Chứ sức thì vẫn là sức của hắn."},{"ch":9,"tier":"A","he":"Chuyển hoá","who":"Luke","quote":"Không, có vẻ hắn mượn được sức mạnh khi biến thành người nào đó, chỉ là không sử dụng được năng lực mà thôi."},{"ch":10,"tier":"A","he":"Chuyển hoá","who":"Luke","quote":"Anh đoán là phải gặp tận mặt, hay phải có điều kiện gì đó, thì mới mượn được dáng người ta. Anh không chắc nữa."}],"dead":15},{"name":"Felix","mark":"dash","steps":[{"ch":7,"tier":"B","he":"Chuyển hoá","who":"Luke","quote":"Dịch chuyển, chắc thế. Mỗi lần được một quãng."}]},{"name":"Luke","mark":"eye","steps":[{"ch":7,"tier":"C","he":"Tăng cường","who":"Luke","quote":"Tăng cường, đối với anh không phải một hệ mạnh về chiến đấu.","aside":"Clevia cãi: “Đánh với anh xong, chắc ông ta cũng chẳng dám bảo anh mềm đâu.”"},{"ch":13,"tier":"C","he":"Tăng cường","who":"Leon","quote":"Tay trái để cao quá. Lúc nãy ngoài kia, cậu chém xong cứ phải kéo về mất nửa nhịp."},{"ch":16,"tier":"C","he":"Tăng cường","who":"Leon","quote":"Thế mà ngày xưa cậu cứ chê tôi.","aside":"Lần này anh không nói gì cả."},{"ch":17,"tier":"C","he":"Tăng cường","who":"Leon","quote":"Lúc nào cô ta bung ô thì hô lên.","aside":"Anh nhìn tấm lưng Leon một lúc rất ngắn. “…Ừ.”"}]},{"name":"Clevia","mark":"lock","steps":[{"ch":2,"tier":"?","he":"?","who":"Luke","quote":"Theo những gì anh thấy thì chắc là mở khoá. Anh đoán người ta sẽ gọi nó là Unlock, hoặc cái gì đó na ná vậy."},{"ch":7,"tier":"D","he":"Tăng cường?","who":"Luke","quote":"Có lẽ nó nằm ở việc em cường hoá khả năng cảm nhận cơ chế thông qua đầu ngón tay chăng? Anh chỉ đoán vậy thôi.","aside":"Clevia tự nói: “Chả có nanh vuốt gì.”"},{"ch":12,"tier":"?","he":"Hai hệ?","who":"Luke","quote":"Có lẽ… năng lực của em không chỉ có một hệ chăng? Anh từng nghe nói có người mang hai hệ cùng lúc, nhưng anh chưa tận mắt thấy ai bao giờ. Anh không chắc nữa…"}]},{"name":"Bà Mabel","mark":"hat","dead":7,"steps":[{"ch":7,"tier":"D","he":"Linh cảm?","who":"Luke","quote":"Thế thì có khi là Linh cảm. Loại năng lực đấy trông có vẻ khá vô hại."}]},{"name":"Chú Oscar","mark":"water","steps":[{"ch":8,"tier":"?","he":"?","who":"Luke","quote":"Cháu thấy nước trong thùng của chú cứ gợn lên mãi. Cháu đoán là chú làm được gì đó với nước, phải không chú?"},{"ch":15,"tier":"A","he":"Nguyên tố?","who":"Chú Oscar","quote":"Đi đi. Chỗ này có nước. Chú ở lại được."}],"dead":15},{"name":"Ruby","mark":"paw","dead":10,"steps":[{"ch":9,"tier":"?","he":"?","who":"Luke","quote":"Protect…","aside":"Vòm sáng và làn khói là từ thẻ, không phải năng lực của cô ta."},{"ch":10,"tier":"?","he":"?","who":"","quote":"","aside":"Một con mèo đen móc túi, cắn không thủng da gã kia, rồi tan thành khói. Luke chưa nói gì về nó."}]},{"name":"Gã đeo kính","mark":"glasses","steps":[{"ch":11,"tier":"?","he":"?","who":"Leon","quote":"Đứng nhìn cái ổ khoá của cô cả buổi, nhìn chăm chăm như muốn nhìn xuyên qua nó, xong rồi bỏ đi."},{"ch":13,"tier":"B","he":"Tăng cường?","who":"Luke","quote":"Có lẽ ông ta là kiểu người tăng cường đôi mắt như anh. Nhưng của anh là nhìn những thứ thay đổi quanh mình, còn của ông ta thì có vẻ là nhìn vào bên trong đồ vật… Anh không chắc nữa.","aside":"Leon gọi ông ta là Joel: “Chắc là nhìn xuyên được vào trong đồ vật. Thấy được bên trong nó dựng lên thế nào, chỗ nào yếu, đại loại thế.”"},{"ch":14,"tier":"B","he":"Tăng cường?","who":"Luke","quote":"Thật đấy, anh không biết ông ta vừa làm gì."}],"rename":{"ch":13,"name":"Joel"},"left":14},{"name":"Cô gái trên cây gạo","mark":"leaf","steps":[{"ch":15,"tier":"?","he":"?","who":"Luke","quote":"Không thấy gì cả. Đấy mới là vấn đề. Cô ấy ngồi ngay đấy mà tớ… tớ chẳng thấy gì hết."},{"ch":16,"tier":"S","he":"Vũ trang?","who":"Luke","quote":"Cô ấy… mạnh lắm.","aside":"Luke chỉ cảm thấy cô từ lúc chiếc ô bung ra."},{"ch":17,"tier":"S","he":"Vũ trang?","who":"Luke","quote":"Lúc cô ấy gập ô lại là tớ không thấy gì nữa. Y như lúc ở trên cây gạo. Bung ra thì tớ lại thấy.","aside":"Clevia thấy cái ô tự xoay ra đỡ, trước cả khi cô ta nhìn."}],"rename":{"ch":17,"name":"Riina"}},{"name":"Gideon","mark":"watch","dead":16,"steps":[{"ch":16,"tier":"C","he":"Linh cảm?","who":"Luke","quote":"Linh cảm. Có lẽ ông ta nhìn mắt người ta là biết người ta có nói thật hay không… Tớ đoán thế.","aside":"Ông ta tự nói: “Năng lực của tôi không moi được điều người ta không nói ra.”"}]},{"name":"Hana","mark":"shield","steps":[{"ch":16,"tier":"?","he":"?","who":"","quote":"","aside":"Trên cẳng tay cô ấy có một vành khiên mờ như thuỷ tinh đục, lúc hiện lúc không. Luke chưa nói gì về nó."},{"ch":17,"tier":"?","he":"?","who":"","quote":"","aside":"Tấm khiên tan đi như vệt hơi thở trên mặt kính. Luke không kịp nói gì về nó."}],"dead":17}],"max":18,"marks":{"chain":"\u003cg stroke-width=\"5\">\u003crect x=\"14\" y=\"38\" width=\"30\" height=\"20\" rx=\"10\" transform=\"rotate(-20 29 48)\"/>\u003crect x=\"36\" y=\"42\" width=\"30\" height=\"20\" rx=\"10\" transform=\"rotate(20 51 52)\"/>\u003crect x=\"58\" y=\"34\" width=\"30\" height=\"20\" rx=\"10\" transform=\"rotate(-20 73 44)\"/>\u003c/g>","crack":"\u003crect x=\"18\" y=\"22\" width=\"64\" height=\"56\" rx=\"4\" stroke-width=\"4\" opacity=\".55\"/>\u003cpath d=\"M50 22 L44 40 L56 50 L46 64 L52 78\" stroke-width=\"5\"/>\u003cpath d=\"M56 50 L70 56\" stroke-width=\"3\"/>","well":"\u003cg stroke-width=\"5\">\u003cellipse cx=\"50\" cy=\"40\" rx=\"30\" ry=\"9\"/>\u003cpath d=\"M20 40 V70 Q50 82 80 70 V40\"/>\u003cpath d=\"M50 12 V36\" stroke-width=\"3\"/>\u003c/g>","mask":"\u003cg stroke-width=\"5\">\u003cpath d=\"M30 26 Q50 18 70 26 Q74 56 50 78 Q26 56 30 26 Z\"/>\u003c/g>\u003cg stroke-width=\"4\" stroke-dasharray=\"7 6\" opacity=\".6\">\u003cpath d=\"M42 20 Q62 12 82 20 Q86 50 62 72\"/>\u003c/g>","dash":"\u003cg stroke-width=\"5\">\u003cellipse cx=\"26\" cy=\"64\" rx=\"7\" ry=\"12\"/>\u003c/g>\u003cg stroke-width=\"4\" stroke-dasharray=\"5 6\" opacity=\".45\">\u003cpath d=\"M36 62 Q52 40 66 40\"/>\u003c/g>\u003cg stroke-width=\"5\">\u003cellipse cx=\"74\" cy=\"36\" rx=\"7\" ry=\"12\"/>\u003c/g>","eye":"\u003cpath d=\"M14 50 Q50 18 86 50 Q50 82 14 50 Z\" stroke-width=\"5\"/>\u003ccircle cx=\"50\" cy=\"50\" r=\"12\" stroke-width=\"5\"/>\u003ccircle cx=\"50\" cy=\"50\" r=\"3.5\" fill=\"currentColor\"/>","lock":"\u003cpath d=\"M36 46 V34 a14 14 0 0 1 28 0\" stroke-width=\"5\"/>\u003crect x=\"26\" y=\"46\" width=\"48\" height=\"36\" rx=\"5\" stroke-width=\"5\"/>","hat":"\u003cpath d=\"M12 64 L50 24 L88 64 Z\" stroke-width=\"5\"/>\u003cpath d=\"M30 64 Q50 74 70 64\" stroke-width=\"3\" opacity=\".6\"/>","water":"\u003cg stroke-width=\"4\">\u003cellipse cx=\"50\" cy=\"56\" rx=\"10\" ry=\"3\"/>\u003cellipse cx=\"50\" cy=\"56\" rx=\"24\" ry=\"8\" opacity=\".7\"/>\u003cellipse cx=\"50\" cy=\"56\" rx=\"38\" ry=\"13\" opacity=\".4\"/>\u003c/g>","paw":"\u003cg stroke-width=\"5\">\u003cpath d=\"M30 20 L46 80\"/>\u003cpath d=\"M44 18 L58 78\"/>\u003cpath d=\"M58 20 L70 76\"/>\u003c/g>","glasses":"\u003cg stroke-width=\"5\">\u003crect x=\"14\" y=\"40\" width=\"28\" height=\"22\" rx=\"3\"/>\u003crect x=\"58\" y=\"40\" width=\"28\" height=\"22\" rx=\"3\"/>\u003cpath d=\"M42 48 Q50 42 58 48\"/>\u003c/g>\u003cpath d=\"M20 44 L28 52\" stroke-width=\"3\" opacity=\".7\"/>","leaf":"\u003cpath d=\"M30 30 Q60 18 72 46 Q50 60 30 30 Z\" stroke-width=\"5\" transform=\"rotate(18 50 40)\"/>\u003cpath d=\"M34 34 L66 48\" stroke-width=\"3\" opacity=\".6\" transform=\"rotate(18 50 40)\"/>\u003cg stroke-width=\"3\" stroke-dasharray=\"4 6\" opacity=\".45\">\u003cpath d=\"M56 62 Q40 72 52 84\"/>\u003c/g>","watch":"\u003cg stroke-width=\"5\">\u003ccircle cx=\"50\" cy=\"50\" r=\"22\"/>\u003cpath d=\"M42 28 L44 12 H56 L58 28\"/>\u003cpath d=\"M42 72 L44 88 H56 L58 72\"/>\u003c/g>\u003cpath d=\"M50 50 V36 M50 50 L60 56\" stroke-width=\"3\"/>\u003cpath d=\"M62 32 L68 42 L60 44\" stroke-width=\"3\" opacity=\".7\"/>","shield":"\u003ccircle cx=\"50\" cy=\"50\" r=\"30\" stroke-width=\"5\" stroke-dasharray=\"30 10\"/>\u003ccircle cx=\"50\" cy=\"50\" r=\"18\" stroke-width=\"3\" opacity=\".45\"/>"}}, CH=[{"n":"01","title":"Thứ gì đó đã bị bỏ quên"},{"n":"02","title":"Bảy ngày"},{"n":"03","title":"Bữa Tiệc Đầu Tiên"},{"n":"04","title":"Hai mươi cái tên"},{"n":"05","title":"Lửa bếp"},{"n":"06","title":"Xích"},{"n":"07","title":"Việc làng"},{"n":"08","title":"Chỗ thứ ba"},{"n":"09","title":"Con số trên bảng"},{"n":"10","title":"Chợ trưa"},{"n":"11","title":"Cổng hầm"},{"n":"12","title":"Bên trong hầm tối"},{"n":"13","title":"Chưa hề mở"},{"n":"14","title":"Tiếng chuông cuối ngày"},{"n":"15","title":"Nước giếng"},{"n":"16","title":"Kẻ thực dụng"},{"n":"17","title":"Hẹn gặp lại"},{"n":"18","title":"Chỗ trống trên giá kiếm"}];
-// Mã chạy trên trang Sổ tay của Luke (sotay.js chèn vào, kèm biến D và CH).
-// Tương tác (Clair chọn 24/11):
-//  1) Đoán cùng Luke: người đọc tự xếp từng người vào S–D (hoặc "?"), lật xem Luke xếp; chỗ lệch thì lật ra câu Luke từng nói về người đó trong truyện.
-//  2) Trang mới tự hiện chữ: đọc hết chương, mở sổ thấy Luke đang viết dở; suy đoán cũ bị gạch ngay trước mắt, có tiếng bút.
+
 (function(){
   var root=document.documentElement, tb=document.getElementById('theme');
   function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -1005,11 +998,10 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
   function mark(id){return '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+(D.marks[id]||'')+'</g></svg>'}
   var RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- tiến độ: sổ mở tới chương người đọc đã đọc HẾT (a07-done, ghi khi cuộn tới cuối chương) ---------- */
   var opened=+(get('a07-max')||0), last=(get('a07-last')||'').match(/^ch(\d+)\.html$/);
   if(last) opened=Math.max(opened,+last[1]);
-  var dn=get('a07-done'); if(dn===null){dn=+(get('a07-max')||0); if(dn) store('a07-done',dn)} dn=+dn||0; // người đọc cũ: giữ như trước
-  var q=location.hash.match(/^#ch(\d+)$/); if(q && +q[1]<=opened && +q[1]>dn){dn=+q[1]; store('a07-done',dn)} // bấm từ cuối chương
+  var dn=get('a07-done'); if(dn===null){dn=+(get('a07-max')||0); if(dn) store('a07-done',dn)} dn=+dn||0;
+  var q=location.hash.match(/^#ch(\d+)$/); if(q && +q[1]<=opened && +q[1]>dn){dn=+q[1]; store('a07-done',dn)}
   var seen=Math.min(dn,D.max), up=document.getElementById('upto');
   if(seen){
     var reading=Math.max(opened,last?+last[1]:0);
@@ -1024,7 +1016,6 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
   else if(CH.length){bk.href=href(+CH[0].n)}
   if(curN&&has(curN+1)){nx.hidden=false;nx.href=href(curN+1);nx.textContent='Sang chương '+(curN+1)+': '+title(curN+1)}
 
-  /* ---------- tiếng (theo nút "tiếng hiệu ứng" ở trang chương: a07-sfx). Không trống, không tiếng trầm. ---------- */
   var SF=get('a07-sfx')!=='off', ac=null, out=null, nb=null; addEventListener('a07-sfx',function(e){SF=e.detail});
   function ctx(){
     if(!SF) return null;
@@ -1043,24 +1034,22 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
     flip:function(){if(!ctx())return;var t=ac.currentTime;noise(t,.13,2200,1.2,.16,5600);tone(t+.11,1980,.07,.04,'sine')},
     pop:function(){if(!ctx())return;var t=ac.currentTime;tone(t,880,.12,.06);tone(t+.07,1318.5,.16,.06)},
     strike:function(){if(!ctx())return;var t=ac.currentTime;noise(t,.28,2600,1.4,.22,4800);noise(t+.05,.2,5200,4,.06)},
-    pen:function(){ // tiếng ngòi bút sột soạt, chạy tới khi gọi hàm trả về
+    pen:function(){
       if(!ctx()) return function(){};
       var alive=true;(function stroke(){if(!alive)return;var t=ac.currentTime,d=.05+Math.random()*.11;noise(t,d,3000+Math.random()*1800,1.6,.05+Math.random()*.06);setTimeout(stroke,(d*1000)+20+Math.random()*60)})();
       return function(){alive=false};
     }
   };
 
-  /* ---------- dữ liệu người đã mở tới chương đã đọc ---------- */
   var TIERS=['S','A','B','C','D'], ROWS=TIERS.concat(['?']);
   var ppl=D.people.map(function(p,i){if(p.rename&&seen>=p.rename.ch)p=Object.assign({},p,{name:p.rename.name});var st=p.steps.filter(function(s){return s.ch<=seen});return st.length?{p:p,i:i,st:st,cur:st[st.length-1],gone:p.dead&&p.dead<=seen,left:p.left&&p.left<=seen}:null}).filter(Boolean);
-  // ván đoán: mỗi mức chương một ván; mở chương mới thì giữ chỗ đã xếp cũ để người đọc chỉnh tiếp
+
   var G=jget('a07-st-guess'); if(!G||G.lvl!==seen) G={lvl:seen,g:(G&&G.g)||{},rev:false};
   ppl.forEach(function(x){if(G.g[x.i]&&ROWS.indexOf(G.g[x.i])<0) delete G.g[x.i]});
-  // chữ mới: bước nào có chương lớn hơn lần cuối người đọc xem Luke viết cho người đó
+
   var W=jget('a07-st-w'); if(!W){W={base:seen-1,p:{}};jset('a07-st-w',W)}
   function fresh(x){var b=(x.i in W.p)?W.p[x.i]:W.base;return x.st.filter(function(s){return s.ch>b})}
 
-  /* ---------- chỗ lệch: lật ra lời thật của Luke (hoặc người nói) trong truyện, không bịa thêm câu (Clair chốt 24/11) ---------- */
   function why(x){
     for(var k=x.st.length-1;k>=0;k--){var s=x.st[k]; if(s.quote&&s.who==='Luke') return s}
     for(k=x.st.length-1;k>=0;k--){if(x.st[k].quote||x.st[k].aside) return x.st[k]}
@@ -1072,7 +1061,6 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
     return '<p class="oq">'+esc(s.aside)+'<span class="who">Chương '+s.ch+'</span></p>';
   }
 
-  /* ---------- vẽ ---------- */
   var OUT=document.getElementById('out');
   function chipBtn(x){return '<button type="button" class="chip pick'+(x.gone?' gone':'')+'" data-i="'+x.i+'">'+mark(x.p.mark)+esc(x.p.name)+'</button>'}
   function guessHtml(){
@@ -1109,7 +1097,7 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
   function noteHtml(x){
     var p=x.p, st=x.st, fr=G.rev?fresh(x):[], frSet=fr.map(function(s){return st.indexOf(s)});
     var isF=fr.length>0;
-    // hạng và hệ: chuỗi đổi ý; lần đổi do bước mới gây ra thì gạch ngay trước mắt
+
     var tiers=[], hes=[];
     st.forEach(function(s,k){var nw=frSet.indexOf(k)>=0;
       if(!tiers.length||tiers[tiers.length-1].v!==s.tier)tiers.push({v:s.tier,k:k,nw:nw});
@@ -1142,7 +1130,6 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
     if(anim) reveal();
   }
 
-  /* ---------- 1) Đoán cùng Luke ---------- */
   var sel=null;
   OUT.addEventListener('click',function(e){
     var c=e.target.closest('.chip.pick');
@@ -1167,8 +1154,7 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
       [].forEach.call(df.querySelectorAll('.df-sum,.df'),function(n,k){n.classList.add('hold');setTimeout(function(){n.classList.remove('hold');n.classList.add('in');if(k)SND.pop()},k*520)})},t0)}
   }
 
-  /* ---------- 2) Trang mới tự hiện chữ ---------- */
-  function split(el){ // tách chữ thành từng ký tự để hiện dần như đang viết
+  function split(el){
     var tx=el.querySelector('.tx'); if(!tx||tx._s) return []; tx._s=1;
     var s=tx.textContent, h=''; for(var i=0;i<s.length;i++) h+='<span class="ch">'+(s[i]===' '?' ':esc(s[i]))+'</span>';
     tx.innerHTML=h; return [].slice.call(tx.querySelectorAll('.ch'));
@@ -1187,7 +1173,7 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
     if(RED){finish();return}
     var q=inks.slice(), stop=null;
     function nextInk(){
-      if(!q.length){ // viết xong: gạch đoán cũ, rồi ghi hạng mới
+      if(!q.length){
         if(stop){stop();stop=null}
         if(strikes.length){SND.strike(); strikes.forEach(function(s){s.classList.add('struck')})}
         setTimeout(function(){if(tiersNew.length){SND.pop();tiersNew.forEach(function(s){s.classList.add('shown')})} setTimeout(finish,300)},strikes.length?420:0);
@@ -1206,7 +1192,7 @@ var D={"typesFrom":7,"types":[{"id":"arms","en":"Arms","vi":"Vũ trang","line":"
   }
 
   render(false);
-  // vào sổ đúng lúc đã lật rồi mà có trang mới: cuộn tới chỗ Luke viết thêm, chờ người đọc chạm
+
   if(G.rev){var f=OUT.querySelector('.note.fresh'); if(f&&!location.hash.match(/^#p-/)) setTimeout(function(){f.scrollIntoView({behavior:RED?'auto':'smooth',block:'center'})},500)}
 })();
 
