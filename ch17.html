@@ -1040,7 +1040,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="173">Rồi, ngay trước mắt cô, giữa vệt nắng trên mặt bàn, những dòng chữ hiện ra, mảnh, mờ, như được viết bằng ánh sáng, y hệt những dòng chữ cô đã thấy giữa ruộng lúa đêm đầu.</p>
 <p data-pi="174" class="sys" data-log="ben-kia-buc-tuong:32"><em>[Ảo cảnh: Bên Kia Bức Tường. Đã kết thúc.]</em></p>
 <p data-pi="175" class="sys" data-log="ben-kia-buc-tuong:33"><em>[Sống sót: 6/20.]</em></p>
-<p data-pi="176" class="sys" data-log="ben-kia-buc-tuong:34"><em>[Phần thưởng cho người sống sót: Security.]</em></p>
+<p data-pi="176" class="sys" data-collect="security" data-log="ben-kia-buc-tuong:34"><em>[Phần thưởng cho người sống sót: Security.]</em></p>
 <p data-pi="177">Chỉ có thế. Không có dòng nào nói <span class="nm nm-card first">Security</span> là gì, dùng để làm gì. Những dòng chữ đứng yên giữa vệt nắng một lúc, đủ lâu để cô đọc đi đọc lại tới ba lần, rồi mờ dần, mờ dần, như hơi thở tan trên mặt kính.</p>
 <p data-pi="178"><span class="nm nm-card">Security</span>. <span class="nm nm-person">Clevia</span> biết chữ ấy, an ninh, an toàn, cái chữ in trên lưng áo mấy anh bảo vệ đầu hẻm. Cô nghĩ tới lời nói dối về mấy cái ổ khoá thường, tới con mắt xám dán sát khe phên hỏi cô có phải mở khoá không. Cô đã giấu suốt từ lúc ở trong hầm, vậy mà vẫn có người biết.</p>
 <p data-pi="179">Sáu người.</p>
@@ -1183,7 +1183,7 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
     btn.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();if(ready())done()}});
   })
 })();
-(function(){var N={"key":"Tấm thẻ trong hẻm","bamboo-sword":"Bamboo-Sword","leon-unknown":"Một tấm thẻ chưa rõ mặt","teleport":"Teleport","bandage":"Bandage","smoke-veil":"Smoke Veil","protect":"Protect","remedy":"Remedy","guard":"Guard","t:arms":"Thẻ hệ Vũ trang","t:element":"Thẻ hệ Nguyên tố","t:enhance":"Thẻ hệ Tăng cường","t:psyche":"Thẻ hệ Linh cảm","t:shift":"Thẻ hệ Chuyển hoá","t:bond":"Thẻ hệ Khế ước","t:rule":"Thẻ hệ Quy tắc"};
+(function(){var N={"key":"Tấm thẻ trong hẻm","bamboo-sword":"Bamboo-Sword","leon-unknown":"Một tấm thẻ chưa rõ mặt","teleport":"Teleport","bandage":"Bandage","smoke-veil":"Smoke Veil","protect":"Protect","remedy":"Remedy","guard":"Guard","security":"Security","t:arms":"Thẻ hệ Vũ trang","t:element":"Thẻ hệ Nguyên tố","t:enhance":"Thẻ hệ Tăng cường","t:psyche":"Thẻ hệ Linh cảm","t:shift":"Thẻ hệ Chuyển hoá","t:bond":"Thẻ hệ Khế ước","t:rule":"Thẻ hệ Quy tắc"};
 function get(){try{return JSON.parse(localStorage.getItem('a07-cards')||'[]')}catch(e){return []}}
 function put(a){try{localStorage.setItem('a07-cards',JSON.stringify(a))}catch(e){}}
 var els=[].slice.call(document.querySelectorAll('[data-collect]'));if(!els.length||!('IntersectionObserver' in window))return;
