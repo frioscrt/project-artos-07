@@ -773,6 +773,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 </script>
 <script>(function(){var ok=false;try{ok=!!localStorage.getItem('a07-pen')&&(localStorage.getItem('a07-pen-role')||'tg')==='tg'}catch(e){}document.documentElement.classList.add(ok?'lab-ok':'lab-no');if(ok)document.title='Skill Lab'})()</script>
 <style>
+:root{--pw-bong:#3E3566}:root[data-theme="dark"]{--pw-bong:#A49ACC}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-bong:#A49ACC}}.pw-bong{--pw:var(--pw-bong)}
 .lab-no .labwrap,.lab-no .panel{display:none!important}
 .lab-ok .lab-gate,.lab-ok .lab-out,.lab-no .lab-in{display:none!important}
 .lab-gate{max-width:26rem;margin:0 auto;padding:calc(120px + env(safe-area-inset-top)) 16px 80px;text-align:center}
@@ -856,7 +857,7 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .lab-ok:not([data-theme="dark"]) .scr .lb{color:#E8EEF5}
 @media (prefers-color-scheme: dark){.lab-ok:not([data-theme="light"]) .scr .lb{color:var(--c)}}
  
-.m2idle .cr,.m2idle .lk,.m2idle .rib,.m2idle .stri{transform-box:fill-box;transform-origin:center;animation:labspin 26s linear infinite}
+.m2idle .cr,.m2idle .lk,.m2idle .rib,.m2idle .stri,.m2idle .bra{transform-box:fill-box;transform-origin:center;animation:labspin 26s linear infinite}
 .m2idle .e1 .cr,.m2idle .e1 .lk,.m2idle .e1 .rib,.m2idle .e1 .stri{animation-direction:reverse}
 .m2idle .sp{animation:labdrift 9s linear infinite}
 .m2idle .sp:nth-child(3n){animation-duration:13s}.m2idle .sp:nth-child(3n+1){animation-duration:7s;animation-delay:-3s}
@@ -937,7 +938,7 @@ body.sim-reduce .rm-note{display:block}
       <p class="lead">Chiêu của từng nhân vật. Bật Tiếng ở góc trên để nghe.</p>
     </div>
   </section>
-  <nav class="tabs" role="tablist" aria-label="Nhân vật"><button type="button" class="tab" role="tab" data-tab="luke" style="--c:var(--pw-luke)"><span class="tn">Luke</span><span class="ta">Anomaly Sense · Protect</span><span class="n">4 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="leon" style="--c:var(--pw-leon)"><span class="tn">Leon</span><span class="ta">Xích</span><span class="n">8 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="clevia" style="--c:var(--pw-clevia)"><span class="tn">Clevia</span><span class="ta">Unlock</span><span class="n">5 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="riina" style="--c:var(--pw-riina)"><span class="tn">Riina</span><span class="ta">Parasol (Vũ trang, S+)</span><span class="n">6 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="chung" style="--c:var(--lab-sys)"><span class="tn">Chung</span><span class="ta">Không khí</span><span class="n"><b id="nchung"></b> hiệu ứng</span></button><span class="tab soon" title="Nhân vật chính mới sẽ có ngăn riêng">+ Nhân vật sau</span></nav>
+  <nav class="tabs" role="tablist" aria-label="Nhân vật"><button type="button" class="tab" role="tab" data-tab="luke" style="--c:var(--pw-luke)"><span class="tn">Luke</span><span class="ta">Anomaly Sense · Protect</span><span class="n">4 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="leon" style="--c:var(--pw-leon)"><span class="tn">Leon</span><span class="ta">Xích</span><span class="n">8 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="clevia" style="--c:var(--pw-clevia)"><span class="tn">Clevia</span><span class="ta">Unlock</span><span class="n">5 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="riina" style="--c:var(--pw-riina)"><span class="tn">Riina</span><span class="ta">Parasol (Vũ trang, S+)</span><span class="n">6 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="bong" style="--c:var(--pw-bong)"><span class="tn">Gerald</span><span class="ta">The Shadow (Chuyển hoá, ẩn thân)</span><span class="n">5 hiệu ứng</span></button><button type="button" class="tab" role="tab" data-tab="chung" style="--c:var(--lab-sys)"><span class="tn">Chung</span><span class="ta">Không khí</span><span class="n"><b id="nchung"></b> hiệu ứng</span></button><span class="tab soon" title="Nhân vật chính mới sẽ có ngăn riêng">+ Nhân vật sau</span></nav>
 
   <div class="pane" role="tabpanel" data-pane="luke" style="--c:var(--pw-luke)" hidden>
     <div class="who">
@@ -1152,6 +1153,54 @@ body.sim-reduce .rm-note{display:block}
     <p class="gnote">Hiệu ứng nhỏ của Riina đang chạy trong chương, xếp theo chương.</p>
     <div class="grid old" data-who="riina"></div>
   </div>
+  <div class="pane" role="tabpanel" data-pane="bong" style="--c:var(--pw-bong)" hidden>
+    <div class="who">
+      <div class="scr" data-eye="bong" aria-hidden="true"><div class="sv"></div><i class="scan"></i><i class="cn"></i><span class="lb">GERALD · Hai mắt sau kính</span></div>
+      <p class="eyebrow">Hồ sơ năng lực</p>
+      <h2>Gerald</h2>
+      <p class="abil">The Shadow (Chuyển hoá, ẩn thân) <span>·</span> Cận cảnh: Hai mắt sau kính</p>
+      <ul class="rules"><li>Chưa lộ mặt trong truyện: mã trang dùng tên tạm, chưa gắn chương. Màu chàm tím (Clair chốt 29/11).</li><li>Hai mắt (29/11): lúc loé mắt không sáng lên mà tối lại; vệt sáng lướt trên mặt kính che mất mắt.</li><li>Năng lực cần ánh sáng: chiêu nào cũng có một nguồn sáng trước rồi mới có bóng. Băng tên chiêu hiện "???", đổi thành THE SHADOW khi truyện lộ tên.</li></ul>
+    </div>
+    <h4 class="gh"><span>Cận cảnh</span><b>1</b></h4>
+      <section class="kit" data-kind="bong-eye2">
+        <div class="kh"><h3>Hai mắt Gerald</h3><span class="tg">SVG</span></div>
+        <p class="use wait"><span class="pill wait">Đã duyệt, chưa gắn vào chương</span></p>
+        <div class="dw"><p class="demo" id="demo23">Thầy đẩy gọng kính lên. Ánh đèn trượt qua mặt kính, và trong một khắc không ai thấy mắt thầy.</p></div>
+        <div class="row"><button type="button" class="run" data-kind="bong-eye2" data-demo="demo23" data-ten="0"><i class="pl"></i>Chạy</button><button type="button" class="run alt" data-kind="bong-eye2" data-demo="demo23" data-cast="1" data-ten="0">Kèm vòng kích hoạt</button></div>
+        <details class="beats"><summary>Từng nhịp</summary><ol><li>Dải tối cắt ngang trang, zoom vào hai mắt sau cặp kính chữ nhật bo góc: mắt dài, mí nặng, nhìn hờ hững; tóc mái nét chàm tím.</li><li>Loé: mắt không sáng lên mà tối lại. Một vệt sáng lướt ngang hai mặt kính từ trái sang phải, mặt kính loá trắng che mất mắt một nhịp.</li><li>Loá tan: đồng tử đã nở đen nuốt gần hết mống mắt, mất chấm sáng, mặt kính hơi tối; mí híp lại một chút, dải khép.</li></ol></details>
+      </section><h4 class="gh"><span>Chiêu</span><b>2</b></h4>
+      <section class="kit" data-kind="bong-split">
+        <div class="kh"><h3>Gerald · Bóng tách</h3><span class="tg">Theo dõi</span></div>
+        <p class="use wait"><span class="pill wait">Đã duyệt, chưa gắn vào chương</span></p>
+        <div class="dw"><p class="demo" id="demo26">Dưới chân thầy, cái bóng dài ra một chút, rồi không còn ở đó nữa.</p></div>
+        <div class="row"><button type="button" class="run" data-kind="bong-split" data-demo="demo26"><i class="pl"></i>Chạy</button><button type="button" class="run alt" data-kind="bong-split" data-demo="demo26" data-cast="1">Kèm vòng kích hoạt</button></div>
+        <details class="beats"><summary>Từng nhịp</summary><ol><li>Báo hiệu: viền trang tối dần, một vệt sáng xiên từ góc trên trái (có sáng mới có bóng), băng tên chiêu "???".</li><li>Bung: mực loang thành dải thấp ở đáy trang, một vệt bóng đổ dài dáng người nằm dẹt trên sàn kéo về phía phải, rồi dựng dậy quanh gốc chân thành bóng người đứng (bóng đen đặc, không viền, thỉnh thoảng vài sọc ngang xô lệch như màn hình nhiễu); một tia sáng mảnh loé ngang ở một bên mắt kính rồi tắt. Tách: khựng hình, một vạch tím mảnh cắt ngang chân, giọt mực bắn, bóng rời vũng.</li><li>Dư âm: bóng trượt sang phải, kéo giãn rồi khuất khỏi trang; vũng rút xuống, trang sáng lại.</li></ol></details>
+      </section>
+      <section class="kit" data-kind="bong-merge">
+        <div class="kh"><h3>Gerald · Hoà vào bóng</h3><span class="tg">Combat</span></div>
+        <p class="use wait"><span class="pill wait">Đã duyệt, chưa gắn vào chương</span></p>
+        <div class="dw"><p class="demo" id="demo27">Ngọn đèn cuối hành lang tắt. Khi nó sáng lại, chỗ cậu ta vừa đứng chỉ còn một vệt tối dài trên sàn.</p></div>
+        <div class="row"><button type="button" class="run" data-kind="bong-merge" data-demo="demo27"><i class="pl"></i>Chạy</button><button type="button" class="run alt" data-kind="bong-merge" data-demo="demo27" data-cast="1">Kèm vòng kích hoạt</button></div>
+        <details class="beats"><summary>Từng nhịp</summary><ol><li>Báo hiệu: trang tối sập, chỉ còn một vệt sáng chéo giữa trang, bụi bay trong vệt sáng, băng tên chiêu "???".</li><li>Bung: hai dải bóng viền tím bò vào từ hai mép, gặm hẹp dần vệt sáng; ánh sáng chập chờn rồi tắt hẳn: tối đen, khựng hình. Một nhát chém tím mảnh loé ra từ chỗ vệt sáng vừa tắt, rung trang.</li><li>Dư âm: nhát chém tan, bóng rút về mép, trang sáng lại.</li></ol></details>
+      </section><h4 class="gh"><span>Cận cảnh nối vào chiêu</span><b>2</b></h4>
+      <section class="kit" data-kind="bong-eye2-split">
+        <div class="kh"><h3>Hai mắt Gerald nối vào Bóng tách</h3><span class="tg">SVG + chiêu</span></div>
+        <p class="use wait"><span class="pill wait">Đã duyệt, chưa gắn vào chương</span></p>
+        <div class="dw"><p class="demo" id="demo24">Thầy đẩy gọng kính lên. Dưới chân thầy, cái bóng dài ra một chút, rồi không còn ở đó nữa.</p></div>
+        <div class="row"><button type="button" class="run" data-kind="bong-eye2-split" data-demo="demo24"><i class="pl"></i>Chạy</button><button type="button" class="run alt" data-kind="bong-eye2-split" data-demo="demo24" data-cast="1">Kèm vòng kích hoạt</button></div>
+        <details class="beats"><summary>Từng nhịp</summary><ol><li>Hai mắt Gerald.</li><li>Dải vừa khép thì nối vào Bóng tách.</li></ol></details>
+      </section>
+      <section class="kit" data-kind="bong-eye2-merge">
+        <div class="kh"><h3>Hai mắt Gerald nối vào Hoà vào bóng</h3><span class="tg">SVG + chiêu</span></div>
+        <p class="use wait"><span class="pill wait">Đã duyệt, chưa gắn vào chương</span></p>
+        <div class="dw"><p class="demo" id="demo25">Thầy đẩy gọng kính lên. Ngọn đèn cuối hành lang tắt.</p></div>
+        <div class="row"><button type="button" class="run" data-kind="bong-eye2-merge" data-demo="demo25"><i class="pl"></i>Chạy</button><button type="button" class="run alt" data-kind="bong-eye2-merge" data-demo="demo25" data-cast="1">Kèm vòng kích hoạt</button></div>
+        <details class="beats"><summary>Từng nhịp</summary><ol><li>Hai mắt Gerald.</li><li>Dải vừa khép thì nối vào Hoà vào bóng.</li></ol></details>
+      </section>
+    <h4 class="gh"><span>Khoảnh khắc khác trong chương</span></h4>
+    <p class="gnote">Hiệu ứng nhỏ của Gerald đang chạy trong chương, xếp theo chương.</p>
+    <div class="grid old" data-who="bong"></div>
+  </div>
   <div class="pane" role="tabpanel" data-pane="chung" style="--c:var(--lab-sys)" hidden>
     <div class="who">
       <p class="eyebrow">Hiệu ứng chung</p>
@@ -1237,7 +1286,7 @@ body.sim-reduce .rm-note{display:block}
   len.oninput=function(){document.getElementById('lenv').textContent=len.value};
   rm.onchange=function(){document.body.classList.toggle('sim-reduce',rm.checked)};
   function opts(b){return{pow:+pow.value,len:+len.value,ten:ten.checked&&b.dataset.ten!=='0',cast:!!b.dataset.cast}}
-  function reset(p){if(!p)return;p.classList.remove('pw','pw-on','pw-flash','pw-leon','pw-luke','pw-clevia','pw-riina')}
+  function reset(p){if(!p)return;p.classList.remove('pw','pw-on','pw-flash','pw-leon','pw-luke','pw-clevia','pw-riina','pw-bong')}
   [].forEach.call(document.querySelectorAll('button.run'),function(b){b.addEventListener('click',function(){
     var p=document.getElementById(b.dataset.demo),o=opts(b);reset(p);o.p=p;
     if(rm.checked){if(window.a07power)window.a07power(p,(window.a07fxWho||{})[b.dataset.kind]);return}
@@ -1246,7 +1295,7 @@ body.sim-reduce .rm-note{display:block}
 
   function fill(){
     if(!window.a07fxKinds){setTimeout(fill,100);return}
-    var kits=["leon-strike","leon-rescue","leon-eye2","leon-eye2-strike","leon-eye2-chains","leon-eye2-yank","leon-eye2-bristle","leon-eye2-rescue","luke-sense","luke-eye2","luke-eye2-sense","luke-protect","clevia-lock","clevia-lock-unlock","clevia-eye2","clevia-eye2-unlock","clevia-unlock","riina-parasol","riina-eye2","riina-eye2-strike","riina-strike","riina-guard","riina-parasol-strike"],use={"luke-eye2-sense":["ch06","ch10","ch16","Góc nhìn"],"luke-protect":["ch10"],"scratch":["ch08","ch10","Góc nhìn"],"heat":["ch10","ch12"],"teleport":["ch09","ch10","ch14","Góc nhìn"],"tally":["ch11"],"clevia-lock-unlock":["ch11"],"creep":["ch11","Góc nhìn"],"leon-eye2-strike":["ch12","ch15"],"hush":["ch04","ch07","ch12","ch13","ch14","ch15","ch16","ch17","Góc nhìn"],"remedy":["ch12","Góc nhìn"],"leon-rescue":["ch12"],"rescuehold":["ch12","Góc nhìn"],"rescuedrop":["ch12","Góc nhìn"],"leon-eye2-rescue":["ch12"],"cavein":["ch12","Góc nhìn"],"rescue":["ch12"],"clevia-lock":["ch12"],"stoneopen":["ch12"],"chains":["ch13","Góc nhìn"],"ink":["ch13"],"seek":["ch13"],"glint":["ch13","ch14","Góc nhìn"],"stepin":["ch13"],"ashwind":["ch13"],"darkend":["ch02","ch13","ch14","ch15","ch16","Góc nhìn"],"leon-eye2":["ch14"],"bellwave":["ch14","Góc nhìn"],"eyesout":["ch14"],"lampout":["ch14","Góc nhìn"],"manyeyes":["ch14"],"eyesfollow":["ch15"],"bind15":["ch15"],"slip":["ch15"],"leon-eye2-yank":["ch15"],"rush":["ch15"],"guardbreak":["ch15"],"waterhand":["ch15"],"splash":["ch15"],"crackfar":["ch15","Góc nhìn"],"leon-eye2-bristle":["ch15"],"leaf":["ch15","ch16"],"verdict16":["ch16"],"tinkle16":["ch16","ch17","Góc nhìn"],"hem16":["ch16"],"snap16":["ch16","Góc nhìn"],"watch16":["ch16","Góc nhìn"],"riina-parasol":["ch16","ch17"],"riina-strike":["ch16","ch17","Góc nhìn"],"flick16":["ch16"],"riina-eye2":["ch16","ch17"],"leon-eye2-coil":["ch16"],"keng17":["ch17"],"fold17":["ch17"],"tear17":["ch17"],"link17":["ch17"],"luke-eye2-call":["ch17"],"clevia-eye2":["ch17"],"nick17":["ch17"],"leon-eye2-ring":["ch17"],"riina-guard":["ch17"],"cut17":["ch17"],"bleach17":["ch17"],"buzz17":["ch17","ch18"],"heal18":["ch18"],"few18":["ch18"],"blink18":["ch18"],"dawn":["ch06","ch18","Góc nhìn"],"slot18":["ch18"],"gap18":["ch18"],"three18":["ch18"],"name18":["ch18"],"tap18":["ch18"],"gone18":["ch18"],"seam18":["ch18"],"screen18":["ch18"],"watched18":["ch18"],"turn18":["ch18"],"water":["ch01"],"dapple":["ch01"],"shake":["ch01","Góc nhìn"],"keyburst":["ch01","ch02","ch05"],"rain":["ch02"],"typing":["ch03","Góc nhìn"],"whiteout":["ch03"],"ripple":["ch03","ch08","Góc nhìn"],"flicker":["ch05"],"flare":["ch05"],"leon-eye2-chains":["ch06"],"door":["ch07"],"wind":["ch07"],"smoke":["ch09","Góc nhìn"],"heal":["ch09","Góc nhìn"],"thud":["ch09","Góc nhìn"],"anomaly":["Góc nhìn"],"soothe":["Góc nhìn"],"blink":["Góc nhìn"],"dome":["Góc nhìn"],"vein":["Góc nhìn"],"keysense":["Góc nhìn"],"unlock":["Góc nhìn"],"leon-strike":["trong combo ch12","ch15"],"luke-sense":["trong combo ch06","ch10","ch16","Góc nhìn"],"clevia-unlock":["trong combo ch11"],"luke-eye2":["trong combo ch06","ch10","ch16","Góc nhìn"],"yank":["trong combo ch15"],"bristle":["trong combo ch15"]},who=window.a07fxWho||{},boxes={},n=0;
+    var kits=["leon-strike","leon-rescue","leon-eye2","leon-eye2-strike","leon-eye2-chains","leon-eye2-yank","leon-eye2-bristle","leon-eye2-rescue","luke-sense","luke-eye2","luke-eye2-sense","luke-protect","clevia-lock","clevia-lock-unlock","clevia-eye2","clevia-eye2-unlock","clevia-unlock","riina-parasol","riina-eye2","riina-eye2-strike","riina-strike","riina-guard","riina-parasol-strike","bong-eye2","bong-eye2-split","bong-eye2-merge","bong-split","bong-merge"],use={"luke-eye2-sense":["ch06","ch10","ch16","Góc nhìn"],"luke-protect":["ch10"],"scratch":["ch08","ch10","Góc nhìn"],"heat":["ch10","ch12"],"teleport":["ch09","ch10","ch14","Góc nhìn"],"tally":["ch11"],"clevia-lock-unlock":["ch11"],"creep":["ch11","Góc nhìn"],"leon-eye2-strike":["ch12","ch15"],"hush":["ch04","ch07","ch12","ch13","ch14","ch15","ch16","ch17","Góc nhìn"],"remedy":["ch12","Góc nhìn"],"leon-rescue":["ch12"],"rescuehold":["ch12","Góc nhìn"],"rescuedrop":["ch12","Góc nhìn"],"leon-eye2-rescue":["ch12"],"cavein":["ch12","Góc nhìn"],"rescue":["ch12"],"clevia-lock":["ch12"],"stoneopen":["ch12"],"chains":["ch13","Góc nhìn"],"ink":["ch13"],"seek":["ch13"],"glint":["ch13","ch14","Góc nhìn"],"stepin":["ch13"],"ashwind":["ch13"],"darkend":["ch02","ch13","ch14","ch15","ch16","Góc nhìn"],"leon-eye2":["ch14"],"bellwave":["ch14","Góc nhìn"],"eyesout":["ch14"],"lampout":["ch14","Góc nhìn"],"manyeyes":["ch14"],"eyesfollow":["ch15"],"bind15":["ch15"],"slip":["ch15"],"leon-eye2-yank":["ch15"],"rush":["ch15"],"guardbreak":["ch15"],"waterhand":["ch15"],"splash":["ch15"],"crackfar":["ch15","Góc nhìn"],"leon-eye2-bristle":["ch15"],"leaf":["ch15","ch16"],"verdict16":["ch16"],"tinkle16":["ch16","ch17","Góc nhìn"],"hem16":["ch16"],"snap16":["ch16","Góc nhìn"],"watch16":["ch16","Góc nhìn"],"riina-parasol":["ch16","ch17"],"riina-strike":["ch16","ch17","Góc nhìn"],"flick16":["ch16"],"riina-eye2":["ch16","ch17"],"leon-eye2-coil":["ch16"],"keng17":["ch17"],"fold17":["ch17"],"tear17":["ch17"],"link17":["ch17"],"luke-eye2-call":["ch17"],"clevia-eye2":["ch17"],"nick17":["ch17"],"leon-eye2-ring":["ch17"],"riina-guard":["ch17"],"cut17":["ch17"],"bleach17":["ch17"],"buzz17":["ch17","ch18"],"heal18":["ch18"],"few18":["ch18"],"blink18":["ch18"],"dawn":["ch06","ch18","Góc nhìn"],"slot18":["ch18"],"gap18":["ch18"],"three18":["ch18"],"name18":["ch18"],"tap18":["ch18"],"gone18":["ch18"],"seam18":["ch18"],"screen18":["ch18"],"watched18":["ch18"],"turn18":["ch18"],"water":["ch01"],"dapple":["ch01"],"shake":["ch01","Góc nhìn"],"keyburst":["ch01","ch02","ch05"],"rain":["ch02"],"typing":["ch03","Góc nhìn"],"whiteout":["ch03"],"ripple":["ch03","ch08","Góc nhìn"],"flicker":["ch05"],"flare":["ch05"],"leon-eye2-chains":["ch06"],"door":["ch07"],"wind":["ch07"],"smoke":["ch09","Góc nhìn"],"heal":["ch09","Góc nhìn"],"thud":["ch09","Góc nhìn"],"anomaly":["Góc nhìn"],"soothe":["Góc nhìn"],"blink":["Góc nhìn"],"dome":["Góc nhìn"],"vein":["Góc nhìn"],"keysense":["Góc nhìn"],"unlock":["Góc nhìn"],"leon-strike":["trong combo ch12","ch15"],"luke-sense":["trong combo ch06","ch10","ch16","Góc nhìn"],"clevia-unlock":["trong combo ch11"],"luke-eye2":["trong combo ch06","ch10","ch16","Góc nhìn"],"yank":["trong combo ch15"],"bristle":["trong combo ch15"]},who=window.a07fxWho||{},boxes={},n=0;
     [].forEach.call(document.querySelectorAll('.old'),function(b){boxes[b.dataset.who]=b});
     function first(k){var w=(use[k][0]||'').replace('trong combo ','');return w[0]==='G'?'zz':w}
     window.a07fxKinds.filter(function(k){return kits.indexOf(k)<0&&use[k]&&use[k].length}).sort(function(a,b){return first(a)<first(b)?-1:first(a)>first(b)?1:a<b?-1:1}).forEach(function(k){
@@ -1259,6 +1308,6 @@ body.sim-reduce .rm-note{display:block}
   fill();
 })();
 </script>
-<script src="mat2-toc-lab-4de20d06aa.js"></script><script src="fx-806993966c.js"></script>
+<script src="mat2-toc-lab-6ac4817659.js"></script><script src="fx-7377e8034d.js"></script>
 </body>
 </html>
