@@ -170,6 +170,8 @@ em .nm{font-style:italic}
 .nm-person{color:var(--nm-person)}
 .nm-card{color:var(--ice);letter-spacing:.015em}
 .nm-item{color:var(--nm-item);font-weight:600}
+.nm-person.nm-gerald{color:#574A8C}:root[data-theme="dark"] .nm-person.nm-gerald{color:#A49ACC}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nm-person.nm-gerald{color:#A49ACC}}
+.nm-person.nm-nipharie{color:#B85A12}:root[data-theme="dark"] .nm-person.nm-nipharie{color:#F2A55A}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nm-person.nm-nipharie{color:#F2A55A}}
 .nm.first.lit{animation:nmlit 2.2s ease-out both}
 .nm-card.first.lit{animation-name:nmlitice}
 @keyframes nmlit{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .7em currentColor,0 0 .2em currentColor}100%{text-shadow:0 0 0 transparent}}
@@ -200,6 +202,7 @@ em .nm{font-style:italic}
 .scene p.msg.in{background:var(--veil);border-bottom-left-radius:.35em}
 .scene p.msg.out{margin-left:auto;background:color-mix(in srgb,var(--ice) 22%,var(--bg));border-bottom-right-radius:.35em}
 .scene p.msg.show{opacity:1;transform:none}
+.scene .msg-seen{display:block;text-align:right;font-size:.72em;color:var(--soft);margin:-.35em .3em .6em 0;opacity:0;transition:opacity .5s}.scene .msg-seen.show{opacity:1}
 .scene p.msg-note{text-indent:0;margin:.5em auto;max-width:85%;text-align:center;font-size:.82em;font-style:italic;color:var(--soft);line-height:1.45}
 .scene p.msg-note::first-letter{text-transform:uppercase}
 .scene p.msg + p:not(.msg){text-indent:0;margin-top:.8em}
@@ -832,25 +835,27 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
     <p class="hint">Cuộn xuống để đọc</p>
   </div>
   <article>
-<section class="scene">
+<section class="scene" data-sound="call19">
+<figure class="plate"><canvas class="art" data-art="call19" role="img" aria-label="Tối Chủ nhật trong phòng trọ: chiếc điện thoại nằm trên mép chăn, màn hình tối dần rồi tắt; đèn bàn vẫn sáng ở góc; khe cửa hắt ánh tivi xanh rất xa"></canvas></figure>
 <p data-pi="0">Tối Chủ nhật, bố mẹ gọi điện từ quê, đúng tám giờ như mọi tuần.</p>
 <p data-pi="1"><span class="nm nm-person first">Clevia</span> ngồi trên mép giường nghe mẹ hỏi điểm giữa kỳ đã có chưa, rồi nghe bố nói chen vào từ đâu đó phía sau, tiếng bố nhỏ và xa, lẫn với tiếng bản tin thời sự. Cô bảo vẫn chưa có điểm, chắc tuần sau mới có. Đó là câu thật. Mẹ dặn cô ăn uống cho tử tế, đừng ăn mì nhiều, rồi im một lúc, cái im quen thuộc mà cả nhà vẫn để tiếng tivi lấp vào. Mẹ không hỏi cuối tuần cô làm gì. Mẹ chưa bao giờ hỏi câu ấy, và tối nay, lần đầu tiên, cô thấy biết ơn vì mẹ không hỏi.</p>
-<p data-pi="2">Cúp máy xong, cô ngồi thêm một lúc, điện thoại vẫn nằm trong tay, màn hình tối dần rồi tắt hẳn.</p>
+<p data-pi="2" data-fx="off19">Cúp máy xong, cô ngồi thêm một lúc, điện thoại vẫn nằm trong tay, màn hình tối dần rồi tắt hẳn.</p>
 <p data-pi="3">Cô nghĩ tới cái ô trống trên giá kiếm. Nghĩ tới bàn tay <span class="nm nm-person first">Luke</span> khum lại trên vai một khoảng không trong ảnh, tới mấy đứa năm hai nhìn anh như thể anh vừa hỏi một câu bằng tiếng nước ngoài. Rồi cô nghĩ tới bà <span class="nm nm-person first">Mabel</span>, và chẳng hiểu sao lần này cô không khóc, chỉ thấy mệt, cái mệt nằm sâu trong xương, mệt đến mức hai mí mắt cứ tự sụp xuống dù trong đầu vẫn còn bao nhiêu thứ chưa nghĩ xong.</p>
 <p data-pi="4">Đêm qua cô đã thức trắng. Đêm nay cô không còn sức để thức nữa.</p>
 <p data-pi="5">Cô không tắt đèn bàn. Cô nằm xuống, kéo chăn lên, định bụng chỉ nằm một lát cho đỡ mỏi lưng thôi. Cô không nhớ mình đã thiếp đi lúc nào.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="bridge19">
+<figure class="plate"><canvas class="art" data-art="bridge19" role="img" aria-label="Cây cầu trong giấc mơ, gió không thổi: những nhịp cầu kéo vào bóng tối ở cả hai phía, mặt sông phẳng như tấm kính đen; một giọt nước rơi xuống mà mặt sông không gợn"></canvas></figure>
 <p data-pi="6">Cây cầu vẫn ở đó.</p>
 <p data-pi="7">Gió không thổi. Lần đầu tiên, gió trên cầu không thổi, và <span class="nm nm-person">Clevia</span> đứng giữa những nhịp cầu kéo dài vào bóng tối ở cả hai phía, nghe thấy được cả tiếng chính mình thở. Dưới chân cầu, mặt sông phẳng lì, tối và bóng như một tấm kính, không gợn lấy một vòng sóng nào.</p>
 <p data-pi="8"><span class="nm nm-person first">Renie</span> đứng ở đầu kia.</p>
 <p data-pi="9">Gần hơn mọi lần, gần đến mức <span class="nm nm-person">Clevia</span> không cần phải nheo mắt. Cô ấy đứng thẳng, hai tay buông xuôi, mái tóc dài xõa trên vai, và dưới thứ ánh sáng chẳng biết từ đâu tới của giấc mơ, mái tóc ấy ánh lên một màu bạc nhạt, nhạt đến mức gần như trắng. Lần này gương mặt <span class="nm nm-person">Renie</span> không còn là vài nét phác nữa. <span class="nm nm-person">Clevia</span> thấy được hàng lông mày, thấy được sống mũi, thấy được khoé miệng, và đôi mắt, đôi mắt mà cô có cảm giác mình đã nhìn thấy rất nhiều lần rồi, chỉ là không nhớ ra đã thấy ở đâu.</p>
-<p data-pi="10"><span class="nm nm-person">Renie</span> đang mỉm cười.</p>
+<p data-pi="10"><span class="nm nm-person">Renie</span> đang mỉm cười.</p><div class="renie-lk" data-duong="minh-hoa-renie/lot-khung/svg/" data-alt="Renie mỉm cười, nhìn lâu quá"></div>
 <p data-pi="11">Không phải nụ cười dịu dàng của những đêm rất xa trước đây. Cũng không phải gương mặt sợ hãi của đêm cô ấy chỉ tay ra sau lưng <span class="nm nm-person">Clevia</span>, hay cái nhìn chăm chú qua vai cô của đêm cô ngủ thiếp đi trong căn nhà bên ruộng. <span class="nm nm-person">Renie</span> chỉ đứng đó, bình thản, khoé môi cong lên một chút, và nhìn cô.</p>
 <p data-pi="12"><span class="nm nm-person">Clevia</span> đợi.</p>
 <p data-pi="13">Cô đợi <span class="nm nm-person">Renie</span> giơ tay lên chỉ về phía sau lưng mình như lần trước. Cô đợi môi <span class="nm nm-person">Renie</span> mấp máy. Cô đợi ánh mắt ấy trượt qua vai cô, nhìn về phía cái thứ bóng tối đặc quánh ở tận cùng cây cầu. Nhưng <span class="nm nm-person">Renie</span> không chỉ tay, không mấp máy môi, cũng không nhìn đi đâu khác. Cô ấy chỉ nhìn <span class="nm nm-person">Clevia</span>, và mỉm cười, và tiếp tục nhìn.</p>
-<p data-pi="14">Cô ấy cứ nhìn như thế một lúc, rồi thêm một lúc nữa.</p>
+<p data-pi="14" data-fx="still19">Cô ấy cứ nhìn như thế một lúc, rồi thêm một lúc nữa.</p>
 <p data-pi="15">Lâu tới mức <span class="nm nm-person">Clevia</span> bắt đầu thấy khó chịu, cái khó chịu của người bị ai đó nhìn mà không chịu rời mắt, cứ như đang đợi mình làm một việc gì đó, hoặc đã biết trước mình sắp làm gì. Nụ cười trên gương mặt <span class="nm nm-person">Renie</span> không nhạt đi chút nào, cũng không rộng thêm chút nào. Nó cứ giữ y nguyên như thế, đều đặn, kiên nhẫn, như thể <span class="nm nm-person">Renie</span> có cả đêm, cả một đời để đứng đó mà nhìn cô.</p>
 <p data-pi="16"><span class="nm nm-person">Clevia</span> muốn hỏi <span class="nm nm-person">Renie</span> đang nhìn gì. Cô mở miệng, nhưng chẳng có tiếng nào thoát ra cả, và trên cây cầu không gió ấy, sự im lặng dày lên quanh hai người, dày tới mức cô nghe được cả tiếng một giọt nước rơi đâu đó rất xa bên dưới, rơi xuống mặt sông phẳng lì mà không làm nó gợn lên.</p>
 <p data-pi="17"><span class="nm nm-person">Renie</span> khẽ nghiêng đầu, rất khẽ thôi, như người ta nghiêng đầu khi thấy một điều gì đó dễ thương.</p>
@@ -865,22 +870,26 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="23">Chuông báo thức reo. <span class="nm nm-person">Clevia</span> tắt nó đi, ngồi dậy, rồi mới với tay tắt đèn bàn.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="alley19">
+<figure class="plate"><canvas class="art" data-art="alley19" role="img" aria-label="Sáng thứ Hai ở đầu hẻm: nồi xôi bốc hơi dưới tấm bạt xanh, ghế nhựa đỏ, nắng loang lổ qua tán bàng; ngoài phố xe chạy ngang"></canvas></figure>
 <p data-pi="24">Sáng thứ Hai, con hẻm đông như mọi sáng thứ Hai.</p>
 <p data-pi="25">Bà bán xôi đầu hẻm đã dọn hàng từ sớm, nồi xôi bốc hơi nghi ngút dưới tấm bạt xanh. <span class="nm nm-person">Clevia</span> gật đầu chào bà, và bà gật đầu lại, tay vẫn xới xôi cho một chú xe ôm đứng chờ, y như mọi sáng. Một đứa nhỏ đạp xe đi học len qua, chuông xe kêu leng keng, cô nép vào lề nhường đường. Cô ngạc nhiên thấy mình làm được tất cả những việc ấy dễ dàng đến thế, chào hỏi, nhường đường, đi đúng bên phải, như cơ thể cô vẫn nhớ đường đi trong khi đầu óc thì còn đang ở đâu đó rất xa.</p>
 <p data-pi="26">Ra tới phố lớn, nắng đã lên.</p>
 <p data-pi="27">Nắng sáng thứ Hai đổ xuống con đường dẫn vào trường, rọi qua những tán bàng còn lơ thơ lá, in xuống mặt đường từng mảng sáng tối loang lổ. Sinh viên đi thành từng tốp, tiếng nói cười, tiếng xe máy bấm còi xin đường, tiếng loa của quán trà sữa nào đó đang mở nhạc rất to. <span class="nm nm-person">Clevia</span> đi giữa tất cả những âm thanh ấy, và vừa qua khỏi cổng trường được chừng chục bước thì cô thấy nó.</p>
-<p data-pi="28">Cái cảm giác ấy. Cái cảm giác của sáng Chủ nhật.</p>
+<p data-pi="28" data-fx="watched18">Cái cảm giác ấy. Cái cảm giác của sáng Chủ nhật.</p>
 <p data-pi="29">Nó không đến từ phía nào cả. Không phải sau lưng, không phải trên đầu, cũng chẳng phải từ một ô cửa sổ nào mà cô có thể quay lại mà nhìn. Nó chỉ ở đó, rõ ràng, lặng lẽ, giống như khi ta đang đọc sách mà biết có người đứng sau vai mình đọc cùng. <span class="nm nm-person">Clevia</span> không dừng lại. Cô không quay đầu. Cô siết quai cặp, đi tiếp, đếm từng viên gạch lát dưới chân cho tới khi tới được bậc thềm của dãy giảng đường lớn.</p>
 <p data-pi="30">Giảng đường lớn nằm ở tầng một, cửa vào hướng ra sân. Trong đó mát hơn ngoài sân nhiều, mấy cái quạt trần đã quay vù vù từ sớm, mùi phấn với mùi gỗ bàn cũ lẫn vào nhau. <span class="nm nm-person">Clevia</span> bước qua ngưỡng cửa, đi xuống mấy bậc thang dọc lối đi, tìm chỗ ngồi ở dãy giữa như mọi tuần.</p>
-<p data-pi="31">Ngồi xuống được một lúc, cô mới nhận ra là nó đã đi mất rồi.</p>
+<p data-pi="31" data-fx="lift19">Ngồi xuống được một lúc, cô mới nhận ra là nó đã đi mất rồi.</p>
 <p data-pi="32">Cô ngồi im, chờ xem nó có quay lại không, như người ta nín thở chờ xem cái răng đau có nhói lên lần nữa không. Nhưng không có gì cả. Chỉ có tiếng quạt trần, tiếng ghế xô, tiếng đứa con trai dãy sau đang kể chuyện trận bóng tối qua, và cái mùi phấn quen thuộc. <span class="nm nm-person">Clevia</span> thở ra một hơi dài, dài hơn cô định. Chắc tại đông người, cô nghĩ. Hai trăm con người chen chúc trong một cái giảng đường thì có nhìn cô cũng chẳng ai nhìn ra cô được.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="class19">
+<figure class="plate"><canvas class="art" data-art="class19" role="img" aria-label="Giảng đường lớn: khung cửa sổ lớn ở góc bục giảng ngược sáng loá trắng, màn chiếu một sơ đồ chữ nhoè, cái cặp da cũ trên bàn giảng; mấy cái quạt trần quay, cái thứ ba quay lạch xạch"></canvas></figure>
 <p data-pi="33">Lớp Triết học đại cương sáng thứ Hai bao giờ cũng đông, mà cũng bao giờ cũng là lớp ít người nghe nhất.</p>
-<p data-pi="34">Đó là môn bắt buộc, cả khoá phải học chung, nên giảng đường lúc nào cũng kín chỗ, kín đến mức có đứa đến muộn phải ngồi bệt trên bậc thang lối đi. Mấy dãy cuối cúi gằm vào điện thoại. Mấy dãy giữa mở sẵn vở mà chẳng ai ghi. Nipharie, cô bạn ngồi bên phải <span class="nm nm-person">Clevia</span>, người duy nhất trong lớp hay bắt chuyện với cô, đã gục mặt xuống cánh tay từ lúc thầy mới bật máy chiếu, tóc xoã ra che kín cả nửa trang giáo trình.</p>
-<p data-pi="35">Thầy Gerald đứng ở góc bục giảng, cạnh khung cửa sổ lớn, như mọi tuần. Nắng buổi sáng rọi vào từ phía sau lưng thầy, nên từ chỗ <span class="nm nm-person">Clevia</span> ngồi chỉ thấy được cái dáng người không cao không thấp, chiếc áo len xám, ánh sáng lấp lánh trên gọng kính, còn khuôn mặt thì lúc nào cũng hơi tối. Trên bàn giảng có một cái cặp da cũ, mép đã sờn bạc. Thầy giảng bằng một giọng nhỏ và đều, không lên cũng không xuống, không bao giờ to tiếng với ai, kể cả với đám con trai dãy cuối đang cười rúc rích. <span class="nm nm-person">Clevia</span> đã học lớp này gần nửa học kỳ, và nếu bây giờ có ai hỏi cô thầy Gerald trông thế nào, có lẽ ngoài cái tên ra, cô chỉ nói được rằng thầy hay đứng cạnh cửa sổ.</p>
+<p data-pi="34">Đó là môn bắt buộc, cả khoá phải học chung, nên giảng đường lúc nào cũng kín chỗ, kín đến mức có đứa đến muộn phải ngồi bệt trên bậc thang lối đi. Mấy dãy cuối cúi gằm vào điện thoại. Mấy dãy giữa mở sẵn vở mà chẳng ai ghi. <span class="nm nm-person nm-nipharie first">Nipharie</span>, cô bạn ngồi bên phải <span class="nm nm-person">Clevia</span>, người duy nhất trong lớp hay bắt chuyện với cô, đã gục mặt xuống cánh tay từ lúc thầy mới bật máy chiếu, tóc xoã ra che kín cả nửa trang giáo trình.</p>
+<p data-pi="35">Thầy <span class="nm nm-person nm-gerald first">Gerald</span> đứng ở góc bục giảng, cạnh khung cửa sổ lớn, như mọi tuần. Nắng buổi sáng rọi vào từ phía sau lưng thầy, nên từ chỗ <span class="nm nm-person">Clevia</span> ngồi chỉ thấy được cái dáng người không cao không thấp, chiếc áo len xám, ánh sáng lấp lánh trên gọng kính, còn khuôn mặt thì lúc nào cũng hơi tối. Trên bàn giảng có một cái cặp da cũ, mép đã sờn bạc. Thầy giảng bằng một giọng nhỏ và đều, không lên cũng không xuống, không bao giờ to tiếng với ai, kể cả với đám con trai dãy cuối đang cười rúc rích. <span class="nm nm-person">Clevia</span> đã học lớp này gần nửa học kỳ, và nếu bây giờ có ai hỏi cô thầy <span class="nm nm-person nm-gerald">Gerald</span> trông thế nào, có lẽ ngoài cái tên ra, cô chỉ nói được rằng thầy hay đứng cạnh cửa sổ.</p><figure class="pc-wrap" data-pc><button type="button" class="pc" style="--pc:#A49ACC;--pcd:#3E3566" aria-label="Lật thẻ chân dung Gerald" aria-pressed="false">
+<span class="pc-in"><span class="pc-f pc-front"><img src="chan-dung/gerald-truoc.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="pc-gl" aria-hidden="true"></span></span>
+<span class="pc-f pc-back"><img src="chan-dung/gerald-sau.webp" alt="Chân dung phác của Gerald" width="600" height="800" loading="lazy" decoding="async"><span class="pc-name">Gerald</span></span></span></button><figcaption class="pc-hint">chạm để lật</figcaption></figure>
 <p data-pi="36">Hôm nay thầy giảng về cái riêng và cái chung. Trên màn chiếu là một sơ đồ có mấy ô chữ nối với nhau bằng mũi tên, chữ nhỏ đến mức từ dãy giữa nhìn lên chỉ thấy những vệt đen nhoè nhoè.</p>
 <p data-pi="37" class="say say-x"><span class="q">“…cái chung không tồn tại tách rời,”</span> giọng thầy đều đều vang lên, <span class="q">“mà chỉ tồn tại trong cái riêng, thông qua cái riêng…”</span></p>
 <p data-pi="38"><span class="nm nm-person">Clevia</span> chép lại câu ấy vào vở, chép cho có, rồi ngồi nhìn dòng chữ của chính mình.</p>
@@ -889,11 +898,12 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="41"><span class="nm nm-person">Clevia</span> nhìn quanh những gương mặt đang ngái ngủ, đang lướt điện thoại, đang chống cằm nhìn ra cửa sổ. Trong hai trăm con người này, liệu có ai khác cũng vừa trở ra từ một nơi như thế không, ai đó cũng đang ngồi chép bài mà trong đầu toàn bùn ruộng với tiếng chuông? Hay chỉ có mình cô thôi? Mà nếu có thật, thì làm sao cô nhận ra được họ cơ chứ, khi chính cô ngồi đây cũng chẳng khác gì mọi người?</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
-<p data-pi="42">Giờ giải lao, Nipharie mới tỉnh dậy, ngẩng lên với vết hằn của tay áo in đỏ trên má.</p>
-<p data-pi="43" class="say say-x"><span class="q">“Ơ, hết tiết một rồi à?”</span> Nipharie dụi mắt, nhìn sang vở của <span class="nm nm-person">Clevia</span>. <span class="q">“Cậu chép được gì chưa, lát cho tớ chụp với nhé. Mà công nhận thầy Gerald giảng ru ngủ thật đấy, tớ còn chẳng nhớ ông ấy vào lớp lúc nào.”</span></p>
+<section class="scene" data-sound="desk19">
+<figure class="plate"><canvas class="art" data-art="desk19" role="img" aria-label="Mặt bàn giờ giải lao: vết mực hình con cá, quyển vở chép dở, cây bút, thỏi son dưỡng; thỉnh thoảng một cái loé như ai đó chụp ảnh"></canvas></figure>
+<p data-pi="42">Giờ giải lao, <span class="nm nm-person nm-nipharie">Nipharie</span> mới tỉnh dậy, ngẩng lên với vết hằn của tay áo in đỏ trên má.</p>
+<p data-pi="43" class="say say-other" data-name="Nipharie"><span class="q">“Ơ, hết tiết một rồi à?”</span> <span class="nm nm-person nm-nipharie">Nipharie</span> dụi mắt, nhìn sang vở của <span class="nm nm-person">Clevia</span>. <span class="q">“Cậu chép được gì chưa, lát cho tớ chụp với nhé. Mà công nhận thầy <span class="nm nm-person nm-gerald">Gerald</span> giảng ru ngủ thật đấy, tớ còn chẳng nhớ ông ấy vào lớp lúc nào.”</span></p>
 <p data-pi="44" class="say say-x"><span class="q">“Ừ, cậu cứ chụp đi.”</span></p>
-<p data-pi="45">Nipharie kéo quyển vở sang, chụp lia lịa hai trang, rồi trả lại. <span class="nm nm-person">Clevia</span> tưởng thế là xong, nhưng cô bạn vẫn chống cằm nhìn cô, nhìn lâu hơn bình thường một chút.</p>
+<p data-pi="45"><span class="nm nm-person nm-nipharie">Nipharie</span> kéo quyển vở sang, chụp lia lịa hai trang, rồi trả lại. <span class="nm nm-person">Clevia</span> tưởng thế là xong, nhưng cô bạn vẫn chống cằm nhìn cô, nhìn lâu hơn bình thường một chút.</p>
 <p data-pi="46" class="say say-x"><span class="q">“Mà này, cuối tuần cậu làm gì thế?”</span></p>
 <p data-pi="47"><span class="nm nm-person">Clevia</span> đang gập vở lại, tay khựng giữa chừng.</p>
 <p data-pi="48" class="say say-x"><span class="q">“Sao cơ?”</span></p>
@@ -902,30 +912,32 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="51" class="say say-clevia" data-name="Clevia"><span class="q">“Không, tớ…”</span> Cô nghe thấy giọng mình bình thường đến lạ. <span class="q">“Tớ ngủ suốt ấy mà. Dạo này hơi mệt, cuối tuần cứ nằm lì một chỗ, chẳng buồn cầm điện thoại.”</span></p>
 <p data-pi="52" class="say say-clevia" data-name="Clevia"><span class="q">“Ôi, giống tớ. Tớ cũng định thế đấy, mà bị lôi đi ăn lẩu.”</span> Cô bạn ngáp một cái thật dài. <span class="q">“Thế lần sau đi nhé, quán đấy ngon lắm, rẻ nữa.”</span></p>
 <p data-pi="53" class="say say-x"><span class="q">“Ừ, lần sau.”</span></p>
-<p data-pi="54">Nipharie quay sang nói chuyện với đứa ngồi bàn trên. <span class="nm nm-person">Clevia</span> cất vở vào cặp, chậm rãi, cẩn thận, đặt thẳng mép vở với mép cặp như thể việc ấy quan trọng lắm.</p>
+<p data-pi="54"><span class="nm nm-person nm-nipharie">Nipharie</span> quay sang nói chuyện với đứa ngồi bàn trên. <span class="nm nm-person">Clevia</span> cất vở vào cặp, chậm rãi, cẩn thận, đặt thẳng mép vở với mép cặp như thể việc ấy quan trọng lắm.</p>
 <p data-pi="55">Cô vừa nói dối.</p>
 <p data-pi="56">Không phải kiểu nói dối như ở trong làng, khi cô nói với Gideon rằng mình chỉ mở được ổ khoá thường, khi tim cô đập loạn lên và mỗi chữ thốt ra đều có thể giết chết cô. Lời nói dối này nhẹ tênh, trơn tru, chẳng tốn chút sức nào. Cô bạn tin ngay, quay đi ngay, và câu chuyện cũng kết thúc ngay ở đó. Vậy mà <span class="nm nm-person">Clevia</span> ngồi nhìn cái lưng áo của cô bạn, nghĩ rằng từ nay về sau, có lẽ cô sẽ phải nói những câu như thế rất nhiều lần nữa. Với cô bạn này, với mẹ, với bất cứ ai hỏi cô cuối tuần làm gì, tối qua đi đâu, sao trông mệt thế.</p>
 <p data-pi="57">Mà nói thật thì có ích gì đâu chứ? Ai mà tin được một cái làng có tường trong suốt, có những cái bóng ngoẹo đầu đứng ở rìa ruộng, có một người đàn bà mặc áo len màu be mà giờ đây chẳng ai trên đời còn nhớ là đã từng tồn tại?</p>
-<p data-pi="58">Nipharie bỗng quay lại, như vừa nhớ ra điều gì. “À mà cậu có son dưỡng không, cho tớ mượn tí, môi tớ nẻ hết cả rồi.”</p>
+<p data-pi="58"><span class="nm nm-person nm-nipharie">Nipharie</span> bỗng quay lại, như vừa nhớ ra điều gì. “À mà cậu có son dưỡng không, cho tớ mượn tí, môi tớ nẻ hết cả rồi.”</p>
 <p data-pi="59"><span class="nm nm-person">Clevia</span> lục cặp, đưa cho cô bạn thỏi son dưỡng. Cô bạn bôi, mím môi mấy cái, trả lại, rồi cảm ơn rối rít. Chuông vào tiết hai reo.</p>
 <p data-pi="60">Cái chuông điện của trường kêu một hồi dài, rè rè, chói tai như mọi khi. Chẳng ai để ý tới nó cả.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="yard19">
+<figure class="plate"><canvas class="art" data-art="yard19" role="img" aria-label="Sân gạch nắng trưa: nắng gắt đổ thẳng, hai gốc bàng có bóng đen tròn dưới chân, những ô cửa sổ dãy nhà đối diện loá trắng, vài bóng người lướt qua trên gạch"></canvas></figure>
 <p data-pi="61">Tiết hai trôi qua còn chậm hơn tiết một. Thầy giảng tiếp về cái riêng và cái chung, rồi sang cái tất nhiên và cái ngẫu nhiên, giọng vẫn đều đều như cũ, đứng mãi một chỗ ở cạnh khung cửa sổ, chỉ thỉnh thoảng bước tới bàn để bấm chuyển slide rồi lại lùi về đúng chỗ ấy. Cô bạn bên cạnh lại gục xuống. Dãy cuối có đứa ngáy khe khẽ. <span class="nm nm-person">Clevia</span> chép được nửa trang, rồi cứ ngồi nhìn cánh quạt thứ ba quay lạch xạch, đếm mãi tiếng lạch xạch của nó mà quên cả việc đang nghe giảng.</p>
 <p data-pi="62">Suốt hai tiết học, cái cảm giác ấy không quay lại lần nào.</p>
 <p data-pi="63">Hết giờ, cả giảng đường ồn lên như vỡ chợ, tiếng ghế xô, tiếng khoá cặp, tiếng gọi nhau đi ăn trưa. <span class="nm nm-person">Clevia</span> đứng dậy, đi theo dòng người lên mấy bậc thang dọc lối đi. Thầy dạy Triết đang thu dọn đồ trên bàn, xếp mấy tờ giấy vào chiếc cặp da cũ, và không có sinh viên nào dừng lại chào thầy cả. <span class="nm nm-person">Clevia</span> cũng không. Cô ra tới cửa, bước qua ngưỡng cửa, bước ra dưới mái hiên, rồi bước tiếp xuống bậc thềm.</p>
-<p data-pi="64">Nắng trưa rọi thẳng xuống vai cô.</p>
+<p data-pi="64" data-fx="glare19">Nắng trưa rọi thẳng xuống vai cô.</p>
 <p data-pi="65">Và nó quay lại.</p>
 <p data-pi="66">Rõ như cái lúc cô biết có con quỷ nhiều mắt đang đứng ngay sau tấm phên của sạp thuốc. Ngay khi nắng vừa chạm vào người cô, ngay giữa cái sân gạch đông đúc người qua lại, tiếng cười nói, tiếng gọi nhau í ới. Ai đó đang nhìn cô. Không phải cái nhìn vô tình của người qua đường. Là cái nhìn của một người đang chăm chú quan sát, kiên nhẫn, không vội vàng, như cái cách người ta ngồi xem một con kiến bò qua mép bàn.</p>
 <p data-pi="67"><span class="nm nm-person">Clevia</span> đứng sững lại giữa sân. Có đứa đi sau suýt đâm sầm vào lưng cô, lẩm bẩm câu gì đó rồi vòng qua. Cô đưa mắt nhìn quanh một vòng, nhìn từng gương mặt đang đi qua, nhìn những ô cửa sổ của dãy nhà đối diện, nhìn cả dưới mấy gốc bàng nơi có vài đứa đang ngồi ăn bánh mì. Không ai nhìn cô. Ai cũng đang bận việc của người nấy.</p>
 <p data-pi="68">Cô rút điện thoại ra, ngón tay hơi run.</p>
-<p data-pi="69"><em>Anh ơi, trưa nay anh có ở trường không ạ?</em></p>
+<p data-pi="69" data-act="msg-out" data-seen="1"><em>Anh ơi, trưa nay anh có ở trường không ạ?</em></p>
 <p data-pi="70">Tin nhắn vừa gửi đi thì đã thấy chữ “Đã xem”. Rồi ba dấu chấm nhấp nháy.</p>
-<p data-pi="71"><em>Anh đang ở phòng câu lạc bộ. Em lên đi.</em></p>
+<p data-pi="71" data-act="msg-in"><em>Anh đang ở phòng câu lạc bộ. Em lên đi.</em></p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="club19">
+<figure class="plate"><canvas class="art" data-art="club19" role="img" aria-label="Phòng tập buổi trưa: hộp cơm ăn dở với đôi đũa, hộp sữa có ống hút bị cắn dẹt, thanh kiếm tre nằm ngang quấn dở băng dính; ô nắng vàng trên sàn gỗ"></canvas></figure>
 <p data-pi="72">Trưa thứ Hai, phòng tập vẫn vắng. <span class="nm nm-person">Luke</span> bảo buổi trưa chẳng ai lên, tụi nó chỉ tập vào buổi tối, giờ này đứa thì ăn cơm, đứa thì về phòng ngủ. Anh đang ngồi xếp bằng giữa sàn gỗ, trước mặt là hộp cơm đã ăn được một nửa, và một thanh kiếm tre gác ngang đùi, đầu kiếm quấn dở một vòng băng dính mới.</p>
 <p data-pi="73" class="say say-luke" data-name="Luke"><span class="q">“Em ăn gì chưa?”</span> anh hỏi, rồi nhìn mặt cô, và không đợi cô trả lời. <span class="q">“Chưa ăn rồi. Ngồi đi, anh còn một hộp sữa đây.”</span></p>
 <p data-pi="74"><span class="nm nm-person">Clevia</span> ngồi xuống đối diện anh. Cô cầm lấy hộp sữa anh đưa, cắm ống hút vào, uống một ngụm, rồi cứ ngồi cầm như thế. Nắng trưa rọi vào qua cửa sổ, thành những ô vàng nhạt trên sàn gỗ, giống hệt hôm qua. Cái ô trống trên giá kiếm vẫn ở chỗ cũ, sạch sẽ. Ở trong căn phòng này, cái cảm giác ấy lại không còn nữa.</p>
@@ -966,7 +978,8 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="109"><span class="nm nm-person">Clevia</span> định nói gì đó, nhưng rồi cô chỉ gật đầu, cắn lại cái ống hút đã dẹt lép, uống nốt hộp sữa.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="street19">
+<figure class="plate"><canvas class="art" data-art="street19" role="img" aria-label="Phố chiều: nắng vàng xiên, hai cái bóng người cao lêu nghêu đổ dài trên mặt đường đi trước bước chân; bóng cột điện kéo dài; vỉa hè có chảo bánh rán bốc khói, ghế nhựa, bàn cờ"></canvas></figure>
 <p data-pi="110">Bốn giờ rưỡi chiều, <span class="nm nm-person">Luke</span> đã đứng đợi ở cổng trường, lưng dựa vào bức tường rào, một tay đút túi quần, tay kia cầm điện thoại nhưng không nhìn vào nó. Anh không mang theo kiếm. Thấy cô đi ra, anh đứng thẳng dậy, gật đầu một cái, rồi đi bên cạnh cô, phía ngoài lòng đường, như thể việc ấy là lẽ đương nhiên.</p>
 <p data-pi="111">Hai người đi bộ. Trời đã ngả về chiều, nắng không còn gắt nữa mà vàng ươm, xiên xiên, kéo bóng của mọi thứ dài ra trên mặt đường, bóng cột điện, bóng hàng cây, bóng của hai người đổ dài về phía trước, chạy lướt trên mặt đường trước cả bước chân họ. Dọc phố, mấy hàng nước đã bày ghế nhựa ra vỉa hè, có ông cụ ngồi đánh cờ tướng với một thằng bé, có bà bán bánh rán đang thả mẻ bánh đầu tiên vào chảo mỡ, tiếng xèo xèo nghe thơm cả một khúc đường.</p>
 <p data-pi="112"><span class="nm nm-person">Clevia</span> đợi cái cảm giác ấy quay lại.</p>
@@ -977,7 +990,8 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="117">Cô nghĩ, có lẽ vì có <span class="nm nm-person">Luke</span> đi cùng. Ai mà theo dõi cô thật, thì hẳn cũng chẳng dám tới gần khi cô đang đi với một người như anh. Nghĩ thế, cô thấy nhẹ người hơn một chút, nhẹ đến mức cô còn để ý được mùi bánh rán, để ý được tiếng chuông xe đạp leng keng của đám học sinh vừa tan trường, để ý được cái bóng dài của mình lướt trên mặt đường, cao lêu nghêu, chân dài như đi cà kheo, đi trước cô vài bước, cứ như đang dẫn đường cho cô vậy.</p>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
-<section class="scene">
+<section class="scene" data-sound="gate19">
+<figure class="plate"><canvas class="art" data-art="gate19" role="img" aria-label="Cuối hẻm: cánh cổng sắt khu trọ, bậc xi măng trống với vài sợi lông vàng, vệt nắng xiên trên bức tường vôi bong tróc đang nhạt dần; trong sân thấp thoáng góc bể nước"></canvas></figure>
 <p data-pi="118">Đầu hẻm, bà bán xôi đã dọn hàng từ lâu, chỉ còn cái ghế nhựa úp ngược trên vỉa hè.</p>
 <p data-pi="119" class="say say-clevia" data-name="Clevia"><span class="q">“Nhà em ở trong này ạ.”</span> <span class="nm nm-person">Clevia</span> dừng lại. <span class="q">“Đi thêm chừng năm chục mét nữa là tới khu trọ. Anh về đi, không cần vào tận nơi đâu.”</span></p>
 <p data-pi="120" class="say say-luke" data-name="Luke"><span class="q">“Anh đưa em vào tới cổng.”</span> <span class="nm nm-person">Luke</span> nói. <span class="q">“Đằng nào cũng tới đây rồi.”</span></p>
@@ -986,7 +1000,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="123">Nó là một con chó già, lông vàng đã bạc đi quanh mõm, đi đứng chậm chạp, lười tới mức trộm vào nhà chắc nó cũng chỉ mở một mắt ra nhìn. Ngày nào <span class="nm nm-person">Clevia</span> đi học về nó cũng nằm ở đó, và ngày nào thấy cô nó cũng chỉ đập cái đuôi xuống nền xi măng mấy cái, bộp, bộp, rồi lại nhắm mắt ngủ tiếp. Nó chưa sủa ai bao giờ, kể cả người lạ. Mấy đứa trong khu trọ hay đùa là nuôi nó để làm cảnh thì đúng hơn.</p>
 <p data-pi="124">Hôm nay, khi <span class="nm nm-person">Clevia</span> còn cách cổng chừng chục bước, con chó ngẩng đầu lên.</p>
 <p data-pi="125">Rồi nó đứng dậy.</p>
-<p data-pi="126">Nó đứng dậy nhanh đến mức <span class="nm nm-person">Clevia</span> không ngờ một con chó già như nó lại có thể làm thế. Bốn chân nó chống xuống bậc xi măng, lưng hơi cong lên, và lông trên gáy nó dựng đứng thành một vệt. Từ sâu trong cổ họng nó vang lên một tiếng gầm gừ, trầm và khàn, kéo dài, cái âm thanh mà <span class="nm nm-person">Clevia</span> chưa từng nghe nó phát ra lần nào.</p>
+<p data-pi="126" data-fx="growl19">Nó đứng dậy nhanh đến mức <span class="nm nm-person">Clevia</span> không ngờ một con chó già như nó lại có thể làm thế. Bốn chân nó chống xuống bậc xi măng, lưng hơi cong lên, và lông trên gáy nó dựng đứng thành một vệt. Từ sâu trong cổ họng nó vang lên một tiếng gầm gừ, trầm và khàn, kéo dài, cái âm thanh mà <span class="nm nm-person">Clevia</span> chưa từng nghe nó phát ra lần nào.</p>
 <p data-pi="127"><span class="nm nm-person">Clevia</span> dừng lại. <span class="nm nm-person">Luke</span> cũng dừng lại, ngay bên cạnh cô.</p>
 <p data-pi="128">Con chó không nhìn <span class="nm nm-person">Luke</span>. Cô tưởng nó gầm gừ với <span class="nm nm-person">Luke</span>, vì anh là người lạ, nhưng không phải. Nó cũng không nhìn cô. Đôi mắt đục của nó chăm chăm nhìn xuống mặt đất, xuống chỗ ngay dưới chân cô, nơi cái bóng của cô đổ dài trên nền xi măng xám.</p>
 <p data-pi="129">Nó lùi lại một bước. Rồi thêm một bước nữa, lùi tới mức hai chân sau chạm vào cánh cổng sắt, làm cánh cổng kêu lạch cạch. Tiếng gầm gừ trong cổ nó vẫn chưa dứt.</p>
@@ -1008,7 +1022,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="142">Con hẻm trống không.</p>
 <p data-pi="143">Dưới sân, con chó vàng đã bò ra khỏi chỗ núp sau bể nước. Nó không quay lại nằm trên bậc xi măng như mọi buổi chiều. Nó ngồi giữa sân, ngồi thẳng lưng, im lặng, không gầm gừ nữa, và ngẩng đầu lên nhìn về phía cửa sổ phòng cô.</p>
 <p data-pi="144"><span class="nm nm-person">Clevia</span> buông góc rèm xuống.</p>
-<p data-pi="145">Trời đã sập tối, trong phòng tối om. Cô với tay bật đèn bàn lên.</p>
+<p data-pi="145" data-fx="lamp19">Trời đã sập tối, trong phòng tối om. Cô với tay bật đèn bàn lên.</p>
 </section>
   </article>
   <footer class="end">
@@ -1508,6 +1522,105 @@ els.forEach(function(el){io.observe(el)});})();
   if (was) on(true); else { load(); }
 })("https://script.google.com/macros/s/AKfycbzb6LuML7Rwsq6OhoYN52ZLsMO0tR7ENJvvnOjk5SQRPxBBz_iAIY4PSKOvv5oY1hwu/exec");
 </script>
-<script src="fx-98b475bfe2.js"></script>
+<style>
+.pc-wrap{position:relative;z-index:3;margin:2.4em auto 2.6em;display:flex;flex-direction:column;align-items:center;gap:.7em;opacity:0;transform:translateY(18px) scale(.97);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pc-wrap.in,.no-io .pc-wrap{opacity:1;transform:none}
+.pc{all:unset;box-sizing:border-box;display:block;width:min(70vw,290px);aspect-ratio:3/4;perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
+.pc.pc-big{width:min(78vw,320px)}
+.pc:focus-visible{outline:2px solid var(--pc);outline-offset:4px}
+.pc-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.pc.flipped .pc-in{transform:rotateY(180deg)}
+.pc-f{position:absolute;inset:0;border-radius:14px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pc-f img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-nhoe .pc-f img{filter:blur(var(--nb,.5px))}
+.pc-nhoe .pc-f img.pc-mo{position:absolute;inset:0;pointer-events:none;opacity:var(--no,.4);filter:blur(var(--nb2,1.5px));transform:translate(var(--nx,3px),var(--ny,-2px)) rotate(var(--nr,.4deg)) scale(var(--ns,1.01));mix-blend-mode:screen}
+.pc-nhoe .pc-back img.pc-mo{mix-blend-mode:multiply}
+.pc-front{background:#0D1214;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 28px -4px color-mix(in srgb,var(--pc) 45%,transparent),0 22px 44px -22px rgba(0,0,0,.9);animation:pcglow 4.5s ease-in-out infinite}
+.pc-gl{position:absolute;inset:0;pointer-events:none;border-radius:14px;box-shadow:inset 0 0 0 5px #0D1214,inset 0 0 0 6px color-mix(in srgb,var(--pc) 30%,transparent);
+  background:radial-gradient(120% 70% at 50% 110%,color-mix(in srgb,var(--pc) 16%,transparent),transparent 60%)}
+@keyframes pcglow{50%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 40px 0 color-mix(in srgb,var(--pc) 55%,transparent),0 22px 44px -22px rgba(0,0,0,.9)}}
+.pc-back{transform:rotateY(180deg);background:#F3EFE7;border:1px solid color-mix(in srgb,var(--pcd) 40%,#d9d2c4);box-shadow:0 22px 44px -22px rgba(0,0,0,.7)}
+.pc-back::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,#F3EFE7 62%);pointer-events:none}
+.pc-name{position:absolute;left:0;right:0;bottom:6%;z-index:1;text-align:center;font-family:"Literata",Georgia,serif;font-style:italic;font-weight:400;
+  color:var(--pcd);font-size:clamp(22px,7vw,30px);line-height:1.15;padding:0 .6em;letter-spacing:.4em;opacity:0;filter:blur(4px);transition:opacity 1.4s ease .2s,letter-spacing 1.8s ease .2s,filter 1.4s ease .2s}
+.pc.flipped .pc-name{opacity:1;letter-spacing:.06em;filter:none;transition-delay:.75s}
+.pc-hint{font-size:13px;letter-spacing:.14em;color:var(--soft);font-style:italic;transition:opacity .5s}
+.pc-wrap.seen .pc-hint{opacity:0}
+.pc-wrap.bb-ch{width:100%;max-width:40rem;transition:opacity 2.8s ease,transform 2.8s cubic-bezier(.2,.7,.2,1)}
+.bb-ch img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 24px 48px -24px rgba(0,0,0,.9)}
+@media (prefers-reduced-motion: reduce){.pc-wrap{transition:opacity .4s;transform:none}.pc-front{animation:none}
+  .pc-in{transition:none;transform:none!important}.pc-back{transform:none;opacity:0;transition:opacity .5s}.pc.flipped .pc-back{opacity:1}.pc.flipped .pc-front{opacity:0}.pc-name{transition:opacity .6s .3s;letter-spacing:.06em;filter:none}}
+</style>
+<script>(function(){
+
+  try{var dn=+(localStorage.getItem('a07-done')||0);[].forEach.call(document.querySelectorAll('.bb-ch img[data-du]'),function(im){var du=+im.getAttribute('data-du');if(du&&dn>=du&&im.src.indexOf('-xoa.webp')>0){im.src=im.src.replace('-xoa.webp','.webp');im.alt='Silas, Luke và Leon, khi trước'}})}catch(e){}
+
+  [].forEach.call(document.querySelectorAll('.pc-nhoe'),function(b){function r(a,c){return (a+Math.random()*(c-a)).toFixed(2)}var sx=Math.random()<.5?-1:1,sy=Math.random()<.5?-1:1;
+    b.style.setProperty('--nb',r(.2,.9)+'px');b.style.setProperty('--nb2',r(.8,2.6)+'px');b.style.setProperty('--no',r(.28,.6));
+    b.style.setProperty('--nx',(sx*r(2,7))+'px');b.style.setProperty('--ny',(sy*r(1,5))+'px');b.style.setProperty('--nr',(sx*r(.1,.9))+'deg');b.style.setProperty('--ns',r(1,1.025))});
+  function flip(b){var on=!b.classList.contains('flipped');b.classList.toggle('flipped',on);b.setAttribute('aria-pressed',on);
+    var w=b.closest('[data-pc]');if(w)w.classList.add('seen');if(window.a07sfx)try{a07sfx('flip')}catch(e){}
+    try{b.dispatchEvent(new CustomEvent('pc-flip',{bubbles:true,detail:on}))}catch(e){}}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pc');if(b&&!b.disabled)flip(b)});
+  var ws=document.querySelectorAll('.pc-wrap');if(!ws.length)return;
+  if(!('IntersectionObserver' in window)){document.documentElement.classList.add('no-io');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  [].forEach.call(ws,function(w){io.observe(w)});
+})();</script>
+<script>
+
+(function () {
+  var W = 1001, H = 1570, SO = 6;
+  var CSS = '.renie-lk{position:relative;width:min(100%,360px);max-width:100%;aspect-ratio:1001/1570;margin:2em auto;overflow:hidden;border-radius:3px;background:#0D1214}' +
+    '.renie-lk img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}' +
+    '.renie-lk img.o{visibility:hidden}.renie-lk img.o.hien{visibility:visible}' +
+    '.renie-lk::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px 18px #0D1214}';
+  var giam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function napAnh(im) {
+    return new Promise(function (ok) {
+      function xong() { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }
+      if (im.complete && im.naturalWidth) xong(); else { im.onload = xong; im.onerror = ok; }
+    });
+  }
+
+  function gan(el) {
+    if (el._rlk) return el._rlk.api;
+    if (!document.getElementById('renie-lk-css')) { var s = document.createElement('style'); s.id = 'renie-lk-css'; s.textContent = CSS; document.head.appendChild(s); }
+    var duong = el.getAttribute('data-duong') || '';
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.getAttribute('data-alt') || 'Renie mỉm cười, nhìn lâu quá');
+    function lop(ten, cls) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = duong + ten; if (cls) im.className = cls; el.appendChild(im); return im; }
+    lop('than.svg'); lop('mat-bc1.svg');
+    var st = el._rlk = { san: false, hen: 0, cuoi: -1, thay: false, o: [] };
+    if (!giam) {
+      for (var k = 2; k <= SO; k++) st.o.push(lop('mat-bc' + k + '.svg', 'o'));
+      Promise.all(st.o.map(napAnh)).then(function () { st.san = true; henLoe(); });
+    }
+    function henLoe() {
+      clearTimeout(st.hen);
+      if (!st.san || !st.thay || document.hidden) return;
+      st.hen = setTimeout(loe, 3500 + Math.random() * 4500);
+    }
+    function loe() {
+      clearTimeout(st.hen);
+      var k; do { k = Math.floor(Math.random() * st.o.length); } while (k === st.cuoi && st.o.length > 1);
+      st.cuoi = k;
+      var lau = 110 + Math.random() * 130;
+      st.o[k].classList.add('hien');
+      setTimeout(function () { st.o[k].classList.remove('hien'); henLoe(); }, lau);
+    }
+    document.addEventListener('visibilitychange', henLoe);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { st.thay = e[0].isIntersecting; henLoe(); }, { threshold: 0.5 }).observe(el);
+    else { st.thay = true; henLoe(); }
+    st.api = { loe: function () { if (st.san) loe(); } };
+    return st.api;
+  }
+  function ganHet() { return [].map.call(document.querySelectorAll('.renie-lk'), gan); }
+  window.RenieLotKhung = { gan: gan, ganHet: ganHet, W: W, H: H, SO: SO };
+})();
+
+RenieLotKhung.ganHet();</script>
+<script src="fx-5f5616ccdf.js"></script>
 </body>
 </html>
