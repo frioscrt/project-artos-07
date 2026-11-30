@@ -815,6 +815,10 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .gl-it:hover,.gl-it:focus-visible{box-shadow:0 0 0 1px color-mix(in srgb,var(--lamp) 60%,transparent),0 18px 36px -20px rgba(0,0,0,.9)}
 .gl-it img{display:block;width:100%;height:100%;object-fit:cover}
 .gl-it.card{border-radius:7%/5%}
+.gl-it{position:relative}.gl-it img.gl-m{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+.gl-it.loe img.gl-m,.gl-lb img.gl-m.loe{animation:gl-loe 2.4s ease-in-out both}
+.gl-lb .fr{position:relative}.gl-lb img.gl-m{position:absolute;opacity:0;pointer-events:none;box-shadow:none;max-width:none;max-height:none}
+@keyframes gl-loe{0%{opacity:0}25%{opacity:1}62%{opacity:1}100%{opacity:0}}
 .gl-lock{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;box-sizing:border-box;border-radius:6px;
   border:1.5px dashed rgba(156,170,166,.32);box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),inset 0 0 0 7px rgba(156,170,166,.08)}
 .gl-lock span{margin:0 0 10px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#6f7a78}
@@ -906,11 +910,11 @@ body > main{position:relative;z-index:1}
   <div id="panes"></div>
 </main>
 <div class="gl-lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem tranh">
-  <div class="fr" id="lbf"><img id="lbi" alt="" draggable="false"></div>
+  <div class="fr" id="lbf"><img id="lbi" alt="" draggable="false"><img class="gl-m" id="lbm" alt="" aria-hidden="true" draggable="false"></div>
   <div class="ft"><button type="button" id="lbp" aria-label="Tranh trước">‹</button><button type="button" id="lbl">Lật</button><button type="button" id="lbx">Đóng</button><button type="button" id="lbn" aria-label="Tranh sau">›</button></div>
 </div>
 <script>
-var G=[{"k":"tk","t":"Thiết kế","it":[{"src":"gallery/thiet-ke-bo-ba-mat.webp","mo":6,"w":3,"h":2,"dai":1},{"src":"gallery/thiet-ke-ba-mat.webp","mo":6,"w":4,"h":5,"dai":1}]},{"k":"mh","t":"Minh hoạ","it":[{"src":"chan-dung/clevia-truoc.webp","back":"chan-dung/clevia-sau.webp","mo":1,"w":3,"h":4},{"src":"chan-dung/luke-truoc.webp","back":"chan-dung/luke-sau.webp","mo":1,"w":3,"h":4},{"src":"chan-dung/leon-truoc.webp","back":"chan-dung/leon-sau.webp","mo":6,"w":3,"h":4},{"src":"chan-dung/riina-truoc.webp","back":"chan-dung/riina-sau.webp","mo":15,"w":3,"h":4},{"src":"chan-dung/gerald-truoc.webp","back":"chan-dung/gerald-sau.webp","mo":19,"w":3,"h":4}]},{"k":"canh","t":"Cảnh","it":[{"src":"chan-dung/bo-ba-hoi-do-xoa.webp","full":{"src":"chan-dung/bo-ba-hoi-do.webp","mo":18},"mo":13,"w":5,"h":4,"dai":1},{"src":"chan-dung/dt18-ro.webp","mo":18,"w":5,"h":4,"dai":1}]},{"k":"card","t":"Card","it":[{"card":"clevia","src":"the-bai/clevia-truoc.webp?v=2230b50d","back":"the-bai/clevia-lung.webp?v=2230b50d","mo":1,"nl":2,"he":0,"w":5,"h":7},{"card":"luke","src":"the-bai/luke-truoc.webp?v=2230b50d","back":"the-bai/luke-lung.webp?v=2230b50d","mo":1,"nl":0,"he":7,"w":5,"h":7},{"card":"leon","src":"the-bai/leon-truoc.webp?v=2230b50d","back":"the-bai/leon-lung.webp?v=2230b50d","mo":6,"nl":0,"he":7,"w":5,"h":7},{"card":"riina","src":"the-bai/riina-truoc.webp?v=2230b50d","back":"the-bai/riina-lung.webp?v=2230b50d","mo":17,"nl":0,"he":17,"w":5,"h":7},{"card":"gerald","src":"the-bai/gerald-truoc.webp?v=2230b50d","back":"the-bai/gerald-lung.webp?v=2230b50d","mo":19,"nl":0,"he":0,"w":5,"h":7},{"card":"silas","mo":0,"nl":0,"he":0,"w":5,"h":7}]},{"k":"renie","t":"Renie","it":[{"src":"gallery/renie-1.webp","mo":19,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621}]}],MAX=22;
+var G=[{"k":"tk","t":"Thiết kế","it":[{"src":"gallery/thiet-ke-bo-ba-mat.webp","mo":6,"w":3,"h":2,"dai":1},{"src":"gallery/thiet-ke-ba-mat.webp","mo":6,"w":4,"h":5,"dai":1}]},{"k":"mh","t":"Minh hoạ","it":[{"src":"chan-dung/clevia-truoc.webp","back":"chan-dung/clevia-sau.webp","mo":1,"w":3,"h":4},{"src":"chan-dung/luke-truoc.webp","back":"chan-dung/luke-sau.webp","mo":1,"w":3,"h":4},{"src":"chan-dung/leon-truoc.webp","back":"chan-dung/leon-sau.webp","mo":6,"w":3,"h":4},{"src":"chan-dung/riina-truoc.webp","back":"chan-dung/riina-sau.webp","mo":15,"w":3,"h":4},{"src":"chan-dung/gerald-truoc.webp","back":"chan-dung/gerald-sau.webp","mo":19,"w":3,"h":4}]},{"k":"canh","t":"Cảnh","it":[{"src":"chan-dung/bo-ba-hoi-do-xoa.webp","full":{"src":"chan-dung/bo-ba-hoi-do.webp","mo":18},"mo":13,"w":5,"h":4,"dai":1},{"src":"chan-dung/dt18-ro.webp","mo":18,"w":5,"h":4,"dai":1}]},{"k":"card","t":"Card","it":[{"card":"clevia","src":"the-bai/clevia-truoc.webp?v=6992047d","back":"the-bai/clevia-lung.webp?v=6992047d","mo":1,"nl":2,"he":0,"w":5,"h":7,"mat":1},{"card":"luke","src":"the-bai/luke-truoc.webp?v=6992047d","back":"the-bai/luke-lung.webp?v=6992047d","mo":1,"nl":0,"he":7,"w":5,"h":7,"mat":1},{"card":"leon","src":"the-bai/leon-truoc.webp?v=6992047d","back":"the-bai/leon-lung.webp?v=6992047d","mo":6,"nl":0,"he":7,"w":5,"h":7,"mat":1},{"card":"riina","src":"the-bai/riina-truoc.webp?v=6992047d","back":"the-bai/riina-lung.webp?v=6992047d","mo":17,"nl":0,"he":17,"w":5,"h":7,"mat":1},{"card":"gerald","src":"the-bai/gerald-truoc.webp?v=6992047d","back":"the-bai/gerald-lung.webp?v=6992047d","mo":19,"nl":24,"he":0,"w":5,"h":7,"mat":1},{"card":"silas","mo":0,"nl":0,"he":0,"w":5,"h":7,"mat":1}]},{"k":"renie","t":"Renie","it":[{"src":"gallery/renie-1.webp","mo":19,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621},{"mo":0,"w":396,"h":621}]}],MAX=22;
 (function(){
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -930,6 +934,8 @@ var G=[{"k":"tk","t":"Thiết kế","it":[{"src":"gallery/thiet-ke-bo-ba-mat.web
 
   function cardSrc(x){var v=x.nl&&x.nl<=dn?(x.he&&x.he<=dn?'-nlhe':''):x.he&&x.he<=dn?'-he':'-an';return x.src.replace('-truoc.webp','-truoc'+v+'.webp')}
   function srcOf(x){if(x.card)return cardSrc(x);if(x.full&&x.full.mo<=dn)return x.full.src;return x.src}
+  function matOf(x){return srcOf(x).replace('.webp','-mat.webp')}
+  function loe(el,d){setTimeout(function(){el.classList.remove('loe');void el.offsetWidth;el.classList.add('loe')},d)}
   var open=[];
   var tabs=document.getElementById('tabs'),panes=document.getElementById('panes'),th='',ph='';
   G.forEach(function(g,gi){
@@ -938,7 +944,7 @@ var G=[{"k":"tk","t":"Thiết kế","it":[{"src":"gallery/thiet-ke-bo-ba-mat.web
     ph+='<section class="gl-pane" role="tabpanel" id="p-'+g.k+'" aria-labelledby="t-'+g.k+'" hidden><div class="gl-grid">'+g.it.map(function(x){
       var ar='aspect-ratio:'+x.w+'/'+x.h,cl=(x.dai?' dai':'')+(x.card?' card':'');
       if(x.mo&&x.mo<=dn){var j=open[gi].push(x)-1;
-        return '<button type="button" class="gl-it'+cl+'" style="'+ar+'" data-g="'+gi+'" data-j="'+j+'" aria-label="Xem lớn"><img src="'+e(srcOf(x))+'" alt="" width="'+x.w+'" height="'+x.h+'" loading="lazy" decoding="async" draggable="false"></button>'}
+        return '<button type="button" class="gl-it'+cl+'" style="'+ar+'" data-g="'+gi+'" data-j="'+j+'" aria-label="Xem lớn"><img src="'+e(srcOf(x))+'" alt="" width="'+x.w+'" height="'+x.h+'" loading="lazy" decoding="async" draggable="false">'+(x.mat?'<img class="gl-m" src="'+e(matOf(x))+'" alt="" aria-hidden="true" width="'+x.w+'" height="'+x.h+'" loading="lazy" decoding="async" draggable="false">':'')+'</button>'}
       return '<div class="gl-lock'+cl+'" style="'+ar+'" role="img" aria-label="Tranh chưa mở"><span>'+(x.mo?'mở ở ch. '+x.mo:'Chưa mở')+'</span></div>'}).join('')+'</div></section>';
   });
   tabs.innerHTML=th;panes.innerHTML=ph;
@@ -947,10 +953,18 @@ var G=[{"k":"tk","t":"Thiết kế","it":[{"src":"gallery/thiet-ke-bo-ba-mat.web
   tabs.addEventListener('click',function(ev){var b=ev.target.closest('.gl-tab');if(b)pick(b.getAttribute('data-k'),1)});
   tabs.addEventListener('keydown',function(ev){var i=tbs.indexOf(document.activeElement);if(i<0)return;var d=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!d)return;
     var b=tbs[(i+d+tbs.length)%tbs.length];b.focus();pick(b.getAttribute('data-k'),1)});
+
+  var pc=document.getElementById('p-card'),pcDa=false;
+  function loeKe(){[].slice.call(pc.querySelectorAll('.gl-it.card')).filter(function(b){return b.querySelector('.gl-m')}).forEach(function(b,k){loe(b,300+k*450)})}
+  if(pc&&window.IntersectionObserver)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!pcDa){pcDa=true;loeKe()}else if(!en.isIntersecting)pcDa=false})},{threshold:.2}).observe(pc);
   var k0=get('a07-gl-tab');pick(G.some(function(g){return g.k===k0})?k0:G[0].k);
 
   var lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbl=document.getElementById('lbl'),lbp=document.getElementById('lbp'),lbn=document.getElementById('lbn'),cg=0,cj=0,bk=false,back=null;
-  function show(){var x=open[cg][cj];lbi.src=bk&&x.back?x.back:srcOf(x);lbl.hidden=!x.back;lbp.hidden=lbn.hidden=open[cg].length<2}
+  var lbm=document.getElementById('lbm');
+  function matKhop(){lbm.style.left=lbi.offsetLeft+'px';lbm.style.top=lbi.offsetTop+'px';lbm.style.width=lbi.offsetWidth+'px';lbm.style.height=lbi.offsetHeight+'px'}
+  lbi.addEventListener('load',matKhop);addEventListener('resize',matKhop);
+  function show(){var x=open[cg][cj];lbi.src=bk&&x.back?x.back:srcOf(x);lbl.hidden=!x.back;lbp.hidden=lbn.hidden=open[cg].length<2;
+    lbm.classList.remove('loe');if(x.mat&&!bk){lbm.hidden=false;lbm.src=matOf(x);loe(lbm,500)}else{lbm.hidden=true;lbm.removeAttribute('src')}}
   function lbOpen(g,j){cg=g;cj=j;bk=false;back=document.activeElement;show();lb.hidden=false;document.body.style.overflow='hidden';
     requestAnimationFrame(function(){requestAnimationFrame(function(){lb.classList.add('on')})});document.getElementById('lbx').focus({preventScroll:true})}
   function lbClose(){if(lb.hidden)return;lb.classList.remove('on');document.body.style.overflow='';setTimeout(function(){lb.hidden=true;lbi.removeAttribute('src')},300);if(back&&back.focus)try{back.focus({preventScroll:true})}catch(x){}}
