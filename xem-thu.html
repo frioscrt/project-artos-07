@@ -507,11 +507,6 @@ html.dc-wait main{opacity:0}
 
 
 .act canvas,.act .dust,.gact canvas,.gact [class$="-stage"]{touch-action:none}
-main.giu-cut{overflow:hidden;
-  -webkit-mask-image:linear-gradient(#000 calc(100% - var(--giu-fade,120px)),transparent);mask-image:linear-gradient(#000 calc(100% - var(--giu-fade,120px)),transparent)}
-.giu-pulse{animation:giu-pulse 1.1s ease-out}
-@keyframes giu-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ice) 50%,transparent)}100%{box-shadow:0 0 0 20px transparent}}
-@media (prefers-reduced-motion: reduce){.giu-pulse{animation:none;outline:2px solid color-mix(in srgb,var(--ice) 60%,transparent);outline-offset:4px}}
 
 
 .cv{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,24px);opacity:0;pointer-events:none;
