@@ -335,10 +335,10 @@ em .nm{font-style:italic}
 @keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 
  
-:root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224;--pw-lens:#A4471E}
-:root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A}}
-.pw-clevia{--pw:var(--pw-clevia)}.pw-luke{--pw:var(--pw-luke)}.pw-leon{--pw:var(--pw-leon)}.pw-riina{--pw:var(--pw-riina)}.pw-lens{--pw:var(--pw-lens)}
+:root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224;--pw-lens:#A4471E;--pw-bong:#3E3566}
+:root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}}
+.pw-clevia{--pw:var(--pw-clevia)}.pw-luke{--pw:var(--pw-luke)}.pw-leon{--pw:var(--pw-leon)}.pw-riina{--pw:var(--pw-riina)}.pw-lens{--pw:var(--pw-lens)}.pw-bong{--pw:var(--pw-bong)}
 .scene p.pw-on{position:relative;text-indent:0;margin:.7em -10px .7em -14px;padding:.35em 10px .35em 12px;border-left:3px solid var(--pw);border-radius:2px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--pw) 13%,transparent),color-mix(in srgb,var(--pw) 4%,transparent) 70%,transparent);
   background-size:100% 100%;background-repeat:no-repeat}
@@ -933,7 +933,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="56">Cô nghĩ, giá mà bây giờ <span class="nm nm-person">Luke</span> lên. Cô cũng chẳng biết sẽ nói gì với anh. Có lẽ cô sẽ hỏi anh bài kiểm tra có khó không. Có lẽ anh sẽ hỏi cô ăn gì chưa, rồi nhìn mặt cô, rồi không đợi cô trả lời.</p>
 <p data-pi="57" data-fx="ve20">Con ve ngoài cửa sổ thôi kêu.</p>
 <p data-pi="58"><span class="nm nm-person">Clevia</span> không để ý ngay. Cô chỉ thấy tự dưng căn phòng im hơn, im thêm một chút, như khi người ta tắt một cái quạt mà không biết là nó đang chạy. Cánh quạt trần vẫn quay. Nắng vẫn rọi xiên qua cửa sổ. Và trên mặt gỗ của cái giá kiếm, cái bóng của cô vẫn ngồi đó, bó gối, đầu hơi cúi.</p>
-<p data-pi="59" data-fx="rise20">Rồi cái bóng ngẩng đầu lên.</p>
+<p data-pi="59" data-fx="rise20" data-cast="1">Rồi cái bóng ngẩng đầu lên.</p>
 <p data-pi="60"><span class="nm nm-person">Clevia</span> nhìn nó.</p>
 <p data-pi="61">Cô không ngẩng đầu. Cô biết là mình không ngẩng đầu, vì đầu cô vẫn đang tựa vào tường, cái cảm giác lạnh của bức tường vẫn còn nguyên sau gáy. Vậy mà trên mặt gỗ ố vàng kia, cái bóng có hình dáng của cô đã ngẩng lên, chậm rãi, như người vừa nghe ai gọi tên mình.</p>
 <p data-pi="62">Không hẳn là cái bóng của cô.</p>
@@ -1401,6 +1401,6 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
   if (was) on(true); else { load(); }
 })("https://script.google.com/macros/s/AKfycbzb6LuML7Rwsq6OhoYN52ZLsMO0tR7ENJvvnOjk5SQRPxBBz_iAIY4PSKOvv5oY1hwu/exec");
 </script>
-<script src="fx-654214ebcd.js"></script>
+<script src="fx-d3113138b4.js"></script>
 </body>
 </html>

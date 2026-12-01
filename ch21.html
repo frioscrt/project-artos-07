@@ -335,10 +335,10 @@ em .nm{font-style:italic}
 @keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 
  
-:root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224;--pw-lens:#A4471E}
-:root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A}}
-.pw-clevia{--pw:var(--pw-clevia)}.pw-luke{--pw:var(--pw-luke)}.pw-leon{--pw:var(--pw-leon)}.pw-riina{--pw:var(--pw-riina)}.pw-lens{--pw:var(--pw-lens)}
+:root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224;--pw-lens:#A4471E;--pw-bong:#3E3566}
+:root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}}
+.pw-clevia{--pw:var(--pw-clevia)}.pw-luke{--pw:var(--pw-luke)}.pw-leon{--pw:var(--pw-leon)}.pw-riina{--pw:var(--pw-riina)}.pw-lens{--pw:var(--pw-lens)}.pw-bong{--pw:var(--pw-bong)}
 .scene p.pw-on{position:relative;text-indent:0;margin:.7em -10px .7em -14px;padding:.35em 10px .35em 12px;border-left:3px solid var(--pw);border-radius:2px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--pw) 13%,transparent),color-mix(in srgb,var(--pw) 4%,transparent) 70%,transparent);
   background-size:100% 100%;background-repeat:no-repeat}
@@ -867,14 +867,14 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="6">Cô hiểu ra thầy không sợ cô.</p>
 <p data-pi="7">Thầy vừa bị cô hất văng ra khỏi chỗ ẩn nấp, vừa ngã sóng soài giữa đống kiếm tre đổ ngổn ngang, vậy mà thầy không sợ. Mà có lẽ thầy cũng chẳng cần phải sợ thật. Cái tiếng <em>cạch</em> lúc nãy, cô còn chẳng biết nó từ đâu ra, chẳng biết mình đã làm gì để có nó, càng chẳng biết phải làm thế nào để nó vang lên thêm một lần nữa. Cô không biết đánh nhau. Cô chưa bao giờ đánh ai cả, kể cả trong làng, kể cả những lúc <span class="nm nm-person first">Leon</span> quất xích ngay trước mặt cô, kể cả lúc cô gái cầm ô ghé sát vào tấm phên của sạp thuốc mà hỏi chuyện cô. Những lúc ấy cô chỉ biết lùi lại, chỉ biết núp sau lưng ai đó. Và có lẽ thầy đọc ra được hết tất cả những điều ấy, chỉ bằng một cái nhìn lâu hơn bình thường một chút vào hai bàn tay cô.</p>
 <p data-pi="8">Thầy bước lên một bước.</p>
-<p data-pi="9" data-fx="creep21">Nắng chiều đang ở sau lưng thầy, và cái bóng của thầy đổ dài trên sàn gỗ, dài gấp đôi người, cái đầu bóng chạm tới gần sát mũi chân cô. <span class="nm nm-person">Clevia</span> rụt chân lại. Thầy không bước thêm nữa. Vậy mà cái bóng ấy vẫn dài ra, chầm chậm, từng chút một, trườn qua mấy vệt nước lau sàn chưa khô, trườn qua một cây bút bi văng ra từ cặp của cô, bò về phía mắt cá chân cô, trong khi người đàn ông đứng phía sau nó không nhúc nhích lấy một ngón tay.</p>
+<p data-pi="9" data-fx="creep21" data-cast="1" data-pwn="2">Nắng chiều đang ở sau lưng thầy, và cái bóng của thầy đổ dài trên sàn gỗ, dài gấp đôi người, cái đầu bóng chạm tới gần sát mũi chân cô. <span class="nm nm-person">Clevia</span> rụt chân lại. Thầy không bước thêm nữa. Vậy mà cái bóng ấy vẫn dài ra, chầm chậm, từng chút một, trườn qua mấy vệt nước lau sàn chưa khô, trườn qua một cây bút bi văng ra từ cặp của cô, bò về phía mắt cá chân cô, trong khi người đàn ông đứng phía sau nó không nhúc nhích lấy một ngón tay.</p>
 <p data-pi="10">Cô nín thở. Cô muốn lùi lại, nhưng sau lưng cô là bức tường rồi.</p>
 <p data-pi="11" class="say say-x"><span class="q">“Thầy ơi.”</span></p>
 <p data-pi="12">Giọng nói vang lên từ phía cửa.</p>
 <p data-pi="13">Đó là một giọng con gái, trong, nhẹ, hơi lười biếng, như giọng của một người vừa ngủ trưa dậy. <span class="nm nm-person">Clevia</span> nhận ra nó trước cả khi cô kịp quay đầu. Cô đã nghe cái giọng ấy vọng xuống từ trên ngọn cây gạo, giữa lúc cả ba người co ro dưới mái sạp thủng. Cô đã nghe nó thì thầm qua khe hở của tấm phên tre, sát bên tai cô như hai đứa con gái nói chuyện riêng trong lớp học. Cô đã nghe nó nói câu cuối cùng trước khi biến mất vào bóng tối của làng.</p>
 <p data-pi="14"><em>Hẹn gặp lại chị nhé.</em></p>
 <p data-pi="15" class="say say-x"><span class="q">“Thầy không tò mò năng lực của chị này hả thầy?”</span></p>
-<p data-pi="16" data-fx="stop21">Cái bóng dưới chân cô dừng lại, cách mũi chân cô chừng một gang tay.</p>
+<p data-pi="16" data-fx="stop21" data-pwn="1">Cái bóng dưới chân cô dừng lại, cách mũi chân cô chừng một gang tay.</p>
 <p data-pi="17">Thầy <span class="nm nm-person nm-gerald">Gerald</span> không quay lại ngay. Thầy đứng yên một nhịp, rồi mới xoay người về phía cửa, chậm rãi, như người đang giảng bài thì bị gọi tên từ cuối lớp.</p>
 <p data-pi="18"><span class="nm nm-person">Clevia</span> nhìn theo ánh mắt thầy.</p>
 <p data-pi="19">Cánh cửa khép hờ lúc nãy đã mở toang ra từ lúc nào. Ở ngưỡng cửa, một cô gái đang đứng tựa vai vào khung gỗ, hai tay chắp sau lưng. Cô ta mặc một chiếc váy liền màu kem, dài quá gối, trông chẳng khác gì mấy cô sinh viên năm nhất vẫn ngồi uống trà sữa ở căng tin. Dưới chân cô ta là một đôi giày vải trắng. Cô ta không tháo giày ra như mọi người. Mũi giày cô ta đã đặt lên sàn gỗ, ngay trên vệt nước lau chưa khô, in lại một dấu đế giày mờ mờ.</p>
@@ -889,7 +889,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="28">Có lẽ trong cái liếc nhìn ấy, thầy đã cân đo xong một chuyện gì đó. Một chuyện mà hoá ra cũng chẳng đáng để thầy phải đứng đây tranh giành với một đứa con gái thích đùa.</p>
 <p data-pi="29" class="say say-x"><span class="q">“Muốn gì thì tự làm đi,”</span> thầy nói. Giọng thầy vẫn nhỏ, vẫn đều, y như cái giọng đọc to một dòng trong giáo trình. <span class="q">“Thầy không xen vào nữa. Vừa lòng chứ?”</span></p>
 <p data-pi="30">Thầy hỏi mà chẳng đợi ai trả lời.</p>
-<p data-pi="31" data-fx="sink21">Thầy cúi xuống, kéo lại vạt áo len cho phẳng, rồi đi về phía góc phòng, chỗ tấm rèm thay đồ đổ một mảng bóng xuống sàn gỗ. Thầy không đi ra cửa. Thầy bước thẳng vào cái mảng bóng ấy, bình thản như bước xuống một bậc cầu thang, và <span class="nm nm-person">Clevia</span> nhìn thấy đôi giày da của thầy chìm xuống trước, rồi đến ống quần, rồi đến vạt áo len xám. Cả người thầy chìm dần vào mảng bóng đen ấy, không một tiếng động, như một giọt mực rơi vào lọ mực. Cái cuối cùng cô còn thấy được là ánh nắng loé lên trên gọng kính kim loại, rồi tắt.</p>
+<p data-pi="31" data-fx="sink21" data-cast="1">Thầy cúi xuống, kéo lại vạt áo len cho phẳng, rồi đi về phía góc phòng, chỗ tấm rèm thay đồ đổ một mảng bóng xuống sàn gỗ. Thầy không đi ra cửa. Thầy bước thẳng vào cái mảng bóng ấy, bình thản như bước xuống một bậc cầu thang, và <span class="nm nm-person">Clevia</span> nhìn thấy đôi giày da của thầy chìm xuống trước, rồi đến ống quần, rồi đến vạt áo len xám. Cả người thầy chìm dần vào mảng bóng đen ấy, không một tiếng động, như một giọt mực rơi vào lọ mực. Cái cuối cùng cô còn thấy được là ánh nắng loé lên trên gọng kính kim loại, rồi tắt.</p>
 <p data-pi="32">Mảng bóng dưới tấm rèm lại nằm yên, mỏng tang, đúng hình tấm rèm.</p>
 <p data-pi="33" data-fx="ve21">Ở ngoài cửa sổ, con ve lại bắt đầu kêu.</p>
 </section>
@@ -1405,6 +1405,6 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
   [].forEach.call(ws,function(w){io.observe(w)});
 })();</script>
-<script src="fx-654214ebcd.js"></script>
+<script src="fx-d3113138b4.js"></script>
 </body>
 </html>
