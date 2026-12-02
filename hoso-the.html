@@ -618,6 +618,36 @@ article p.pen-pt.pen-ok::after{background:var(--ice);opacity:1}
 article p.pen-flash{animation:penflash .8s ease-out}
 @media (prefers-reduced-motion: reduce){.pen-sheet,.pen-box,.pen-pill{transition:none}article p.pen-flash{animation:none}}
 
+
+.song{display:flex;align-items:center;gap:12px;max-width:26rem}
+.song-btn{all:unset;box-sizing:border-box;position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:8px;overflow:hidden;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:#0b0d10;box-shadow:0 0 0 1px color-mix(in srgb,var(--lamp) 45%,transparent),0 10px 22px -12px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent;transition:box-shadow .3s}
+.song-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease,filter .3s}
+.song-btn::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:color-mix(in srgb,var(--lamp) 82%,#000);box-shadow:0 0 14px rgba(0,0,0,.6)}
+.song-btn svg{position:relative;z-index:1;width:16px;height:16px;grid-area:1/1}
+.song-btn .i-pause{opacity:0}
+.song.on .song-btn{box-shadow:0 0 0 1.5px var(--lamp),0 0 22px color-mix(in srgb,var(--lamp) 50%,transparent)}
+.song.on .song-btn img{transform:scale(1.08)}
+.song.on .song-btn .i-play{opacity:0}.song.on .song-btn .i-pause{opacity:1}
+.song-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.song-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.song-top{display:flex;align-items:baseline;gap:.55em;min-width:0}
+.song-k{font-size:11px;letter-spacing:.24em;color:var(--ice);font-style:normal;flex:0 0 auto}
+.song-t{font-family:"Literata","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:16px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-l{font-size:12.5px;color:var(--soft);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--soft) 40%,transparent);flex:0 0 auto;margin-left:auto}
+.song-l:hover{color:var(--lamp)}
+.song-bar{position:relative;display:block;height:14px;cursor:pointer;touch-action:none}
+.song-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.song-bar i{position:absolute;left:0;top:6px;height:2px;width:0;border-radius:2px;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.song-time{flex:0 0 auto;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+ 
+.song-op{margin:-1.4em 0 2.6em}
+ 
+.song-ed{margin:1.6em auto 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ice) 28%,transparent);border-radius:999px;max-width:22rem;text-align:left}
+.song-ed{margin-bottom:2em;border-radius:14px;padding:10px 14px 10px 10px}
+.song-ed .song-btn{width:48px;height:48px}
+.song-ed .song-t{font-size:15px}
+
 </style>
 <style>
  
@@ -793,12 +823,13 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 
 @view-transition{navigation:auto}
 .ng-title{font-weight:300;font-variation-settings:"opsz" 72;font-size:clamp(38px,10vw,64px);line-height:1.05;letter-spacing:-.02em;margin:.1em 0 .35em}
-.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--veil)}
-.ng a{display:block;text-align:center;padding:8px 4px 7px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.ng{display:flex;gap:4px;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--veil)}
+.ng a{display:block;flex:1 1 auto;text-align:center;padding:8px 8px 7px;white-space:nowrap;border-radius:999px;color:var(--soft);text-decoration:none;font-size:14px;line-height:1.2;-webkit-tap-highlight-color:transparent}
 .ng a:hover{color:var(--ink)}
 .ng a[aria-current="page"]{color:#fff;background:var(--lamp);box-shadow:0 0 14px -4px color-mix(in srgb,var(--lamp) 60%,transparent)}
 .ng a:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
 .ng-sub{color:var(--soft);font-size:15px;line-height:1.55;margin:0 0 1.6em;max-width:34em}
+@media (max-width:380px){.ng a{font-size:13px;padding:8px 5px 7px}}
 
 .bs-title{font-weight:300;font-variation-settings:"opsz" 72;font-size:clamp(38px,10vw,64px);line-height:1.05;letter-spacing:-.02em;margin:.1em 0 .3em}
 .bs-sub{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 .8em}
@@ -941,7 +972,7 @@ body > main{position:relative;z-index:1}
 .drc-toc a[aria-current] .dots{border-color:var(--lamp)}</style>
 <main class="bs">
   <h1 class="ng-title">Hồ sơ</h1>
-  <nav class="ng" aria-label="Các ngăn của Hồ sơ"><a href="hoso.html">Nhân vật</a><a href="hoso-card.html">Card</a><a href="hoso-the.html" aria-current="page">Thẻ</a><a href="hoso-tranh.html">Tranh</a></nav>
+  <nav class="ng" aria-label="Các ngăn của Hồ sơ"><a href="hoso.html">Nhân vật</a><a href="hoso-card.html">Card</a><a href="hoso-the.html" aria-current="page">Thẻ</a><a href="hoso-tranh.html">Tranh</a><a href="hoso-nhac.html">Nhạc</a></nav>
   <p class="ng-sub">Những tấm thẻ Clevia đã thấy trong ảo cảnh. Đọc tới đâu, thẻ vào tới đó. Thẻ mới nằm úp, chạm để lật.</p>
   <p class="bs-count" id="count"></p>
   <p class="bs-empty" id="empty" hidden>Chưa có tấm thẻ nào. Tấm đầu tiên nằm đâu đó trong chương 1.</p>

@@ -618,6 +618,36 @@ article p.pen-pt.pen-ok::after{background:var(--ice);opacity:1}
 article p.pen-flash{animation:penflash .8s ease-out}
 @media (prefers-reduced-motion: reduce){.pen-sheet,.pen-box,.pen-pill{transition:none}article p.pen-flash{animation:none}}
 
+
+.song{display:flex;align-items:center;gap:12px;max-width:26rem}
+.song-btn{all:unset;box-sizing:border-box;position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:8px;overflow:hidden;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:#0b0d10;box-shadow:0 0 0 1px color-mix(in srgb,var(--lamp) 45%,transparent),0 10px 22px -12px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent;transition:box-shadow .3s}
+.song-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease,filter .3s}
+.song-btn::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:color-mix(in srgb,var(--lamp) 82%,#000);box-shadow:0 0 14px rgba(0,0,0,.6)}
+.song-btn svg{position:relative;z-index:1;width:16px;height:16px;grid-area:1/1}
+.song-btn .i-pause{opacity:0}
+.song.on .song-btn{box-shadow:0 0 0 1.5px var(--lamp),0 0 22px color-mix(in srgb,var(--lamp) 50%,transparent)}
+.song.on .song-btn img{transform:scale(1.08)}
+.song.on .song-btn .i-play{opacity:0}.song.on .song-btn .i-pause{opacity:1}
+.song-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.song-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.song-top{display:flex;align-items:baseline;gap:.55em;min-width:0}
+.song-k{font-size:11px;letter-spacing:.24em;color:var(--ice);font-style:normal;flex:0 0 auto}
+.song-t{font-family:"Literata","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:16px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-l{font-size:12.5px;color:var(--soft);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--soft) 40%,transparent);flex:0 0 auto;margin-left:auto}
+.song-l:hover{color:var(--lamp)}
+.song-bar{position:relative;display:block;height:14px;cursor:pointer;touch-action:none}
+.song-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.song-bar i{position:absolute;left:0;top:6px;height:2px;width:0;border-radius:2px;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.song-time{flex:0 0 auto;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+ 
+.song-op{margin:-1.4em 0 2.6em}
+ 
+.song-ed{margin:1.6em auto 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ice) 28%,transparent);border-radius:999px;max-width:22rem;text-align:left}
+.song-ed{margin-bottom:2em;border-radius:14px;padding:10px 14px 10px 10px}
+.song-ed .song-btn{width:48px;height:48px}
+.song-ed .song-t{font-size:15px}
+
 </style>
 <style>
  
@@ -846,6 +876,14 @@ body.warping main{transition:transform 1.4s cubic-bezier(.6,0,.3,1),filter 1.4s;
     <div class="act act-lock steel" data-hold="1.2"><button type="button" class="lockbtn" aria-label="Chạm và giữ để mở khoá"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="shackle" d="M36 70 V44 a24 24 0 0 1 48 0 V70" /><rect class="body" x="18" y="66" width="84" height="70" rx="9"/><path class="hole" d="M60 92 a7 7 0 1 1 0.1 0 M57 97 h6 l2 16 h-10z"/></svg><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span></button><span class="act-hint">giữ tay lên ổ khoá</span></div>
   </section>
     <a class="resume" id="resume" href="ch01.html">Bắt đầu đọc</a>
+    <div class="song song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" data-art="nhac/bia-op.jpg" aria-label="Nghe OP ただいまの鍵" aria-pressed="false"><img src="nhac/bia-op.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta">
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek="op" aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="op">1:30</span>
+  </div>
   </div>
   <ol class="toc">
 <li><a href="ch01.html"><span class="n">1</span><span class="t">Thứ gì đó đã bị bỏ quên</span></a></li>
@@ -885,7 +923,7 @@ body.warping main{transition:transform 1.4s cubic-bezier(.6,0,.3,1),filter 1.4s;
     <h2 id="ex-h">Tính năng phụ</h2>
     <div class="ex-grid">
       <a class="ex" href="tomtat.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h16l6 6v22H10z"/><path d="M26 6v6h6"/><path d="M15 17h2M20 17h7M15 23h2M20 23h7M15 29h2M20 29h5"/></g></svg><span><span class="t">Tóm tắt</span><span class="s">Lâu rồi mới quay lại? Xem nhanh từng chương đã đọc trước khi đọc tiếp.</span></span></a>
-      <a class="ex" href="hoso.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="18" height="24" rx="2.5" transform="rotate(-8 17 17)" opacity=".5"/><rect x="14" y="10" width="18" height="24" rx="2.5"/><circle cx="23" cy="19" r="3.6"/><path d="M17.5 30c1-3.6 3-5.4 5.5-5.4s4.5 1.8 5.5 5.4"/></g></svg><span><span class="t">Hồ sơ</span><span class="s">Nhân vật, card, những tấm thẻ và tranh của truyện. Đọc tới đâu, hồ sơ mở tới đó.</span></span></a>
+      <a class="ex" href="hoso.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="18" height="24" rx="2.5" transform="rotate(-8 17 17)" opacity=".5"/><rect x="14" y="10" width="18" height="24" rx="2.5"/><circle cx="23" cy="19" r="3.6"/><path d="M17.5 30c1-3.6 3-5.4 5.5-5.4s4.5 1.8 5.5 5.4"/></g></svg><span><span class="t">Hồ sơ</span><span class="s">Nhân vật, card, những tấm thẻ, tranh và nhạc của truyện. Đọc tới đâu, hồ sơ mở tới đó.</span></span></a>
       <a class="ex" href="gocnhin.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20s6-9 17-9 17 9 17 9-6 9-17 9S3 20 3 20z"/><circle cx="20" cy="20" r="5"/><path d="M27 6l4-3M13 6L9 3" opacity=".6"/></g></svg><span><span class="t">Góc nhìn khác</span><span class="s">Cùng một chuyện, kể qua mắt một người khác. Đọc hết chương thì mở.</span></span></a>
       <a class="ex" href="tacgia.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 6l7 7-17 17-9 2 2-9z"/><path d="M23 10l7 7"/><path d="M10 23l7 7" opacity=".5"/></g></svg><span><span class="t">Tác giả</span><span class="s">Đôi lời từ người viết, và cách đọc truyện này.</span></span></a>
     </div>
@@ -904,6 +942,36 @@ addEventListener('pageshow',function(e){if(e.persisted){[].forEach.call(document
 </script>
 <script>
 (function(){try{var l=localStorage.getItem('a07-last');if(l&&/^ch\d+\.html$/.test(l)){var a=document.getElementById('resume');a.href=l;a.textContent='Đọc tiếp chương '+(+l.match(/\d+/)[0]);}}catch(e){}})();
+</script>
+<script>
+(function(){
+  if(window.a07Nhac)return;window.a07Nhac=1;
+  var au=null,cur=null,ok={};
+  function q(s){return [].slice.call(document.querySelectorAll(s))}
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  function duck(v,s){try{if(window.a07bedTo)window.a07bedTo(v,s)}catch(e){}}
+  function ui(){var on=au&&!au.paused;
+    q('[data-song-box]').forEach(function(b){var me=b.getAttribute('data-song-box')===cur&&on;b.classList.toggle('on',me);var x=b.querySelector('.song-btn');if(x)x.setAttribute('aria-pressed',me?'true':'false')})}
+  function tick(){if(!au||!cur)return;var d=au.duration||0,p=d?au.currentTime/d:0;
+    q('[data-seek="'+cur+'"] i').forEach(function(i){i.style.width=(p*100).toFixed(2)+'%'});
+    q('[data-time="'+cur+'"]').forEach(function(t){t.textContent=d?fmt(au.paused&&!au.currentTime?d:d-au.currentTime):t.textContent})}
+  function meta(title,art){try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Project Artos 07',artwork:[{src:art||'icons/icon-512.png',sizes:'512x512',type:art?'image/jpeg':'image/png'}]})}catch(e){}}
+  function get(){if(au)return au;au=new Audio();au.preload='none';au.setAttribute('playsinline','');
+    au.addEventListener('play',function(){duck(0,.8);ui()});
+    au.addEventListener('pause',function(){duck(1,1.6);ui()});
+    au.addEventListener('ended',function(){duck(1,1.6);var id=cur;au.currentTime=0;tick();ui();q('[data-seek="'+id+'"] i').forEach(function(i){i.style.width='0'})});
+    au.addEventListener('timeupdate',tick);au.addEventListener('loadedmetadata',tick);
+    return au}
+  function toggle(btn){var id=btn.getAttribute('data-song'),a=get();
+    if(cur===id){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause();return}
+    if(cur){q('[data-seek="'+cur+'"] i').forEach(function(i){i.style.width='0'})}
+    cur=id;a.src=btn.getAttribute('data-src');meta(btn.getAttribute('data-title'),btn.getAttribute('data-art'));
+    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){ui()});ui()}
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.song-btn[data-song]');if(b){ev.preventDefault();toggle(b)}});
+  function seek(ev,bar){var id=bar.getAttribute('data-seek');if(id!==cur||!au||!au.duration)return;var r=bar.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;au.currentTime=Math.max(0,Math.min(1,x/r.width))*au.duration;tick()}
+  document.addEventListener('pointerdown',function(ev){var bar=ev.target.closest&&ev.target.closest('[data-seek]');if(bar)seek(ev,bar)});
+  addEventListener('pagehide',function(){if(au&&!au.paused)au.pause()});
+})();
 </script>
 <script src="fx-df5f8a9dd0.js"></script>
 </body>
