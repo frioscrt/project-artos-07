@@ -620,14 +620,12 @@ article p.pen-flash{animation:penflash .8s ease-out}
 
 
 .song{display:flex;align-items:center;gap:12px;max-width:26rem}
-.song-btn{all:unset;box-sizing:border-box;position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:8px;overflow:hidden;display:grid;place-items:center;cursor:pointer;color:#fff;
-  background:#0b0d10;box-shadow:0 0 0 1px color-mix(in srgb,var(--lamp) 45%,transparent),0 10px 22px -12px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent;transition:box-shadow .3s}
-.song-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease,filter .3s}
-.song-btn::after{content:"";position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:color-mix(in srgb,var(--lamp) 82%,#000);box-shadow:0 0 14px rgba(0,0,0,.6)}
-.song-btn svg{position:relative;z-index:1;width:16px;height:16px;grid-area:1/1}
+.song-btn{all:unset;box-sizing:border-box;flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--lamp);
+  border:1.5px solid color-mix(in srgb,var(--lamp) 70%,transparent);background:color-mix(in srgb,var(--lamp) 8%,transparent);-webkit-tap-highlight-color:transparent;
+  transition:background .25s,box-shadow .25s,color .25s}
+.song-btn svg{width:20px;height:20px;grid-area:1/1}
 .song-btn .i-pause{opacity:0}
-.song.on .song-btn{box-shadow:0 0 0 1.5px var(--lamp),0 0 22px color-mix(in srgb,var(--lamp) 50%,transparent)}
-.song.on .song-btn img{transform:scale(1.08)}
+.song.on .song-btn{color:#fff;background:var(--lamp);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 14%,transparent),0 0 22px color-mix(in srgb,var(--lamp) 45%,transparent)}
 .song.on .song-btn .i-play{opacity:0}.song.on .song-btn .i-pause{opacity:1}
 .song-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 .song-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -645,7 +643,7 @@ article p.pen-flash{animation:penflash .8s ease-out}
  
 .song-ed{margin:1.6em auto 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ice) 28%,transparent);border-radius:999px;max-width:22rem;text-align:left}
 .song-ed{margin-bottom:2em;border-radius:14px;padding:10px 14px 10px 10px}
-.song-ed .song-btn{width:48px;height:48px}
+.song-ed .song-btn{width:38px;height:38px}.song-ed .song-btn svg{width:16px;height:16px}
 .song-ed .song-t{font-size:15px}
 
 </style>
