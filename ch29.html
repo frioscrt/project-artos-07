@@ -1117,7 +1117,7 @@ var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n
     btn.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();if(ready())done()}});
   })
 })();
-(function(){var N={"key":"Tấm thẻ trong hẻm","bamboo-sword":"Bamboo-Sword","leon-unknown":"Một tấm thẻ chưa rõ mặt","teleport":"Teleport","bandage":"Bandage","smoke-veil":"Smoke Veil","protect":"Protect","remedy":"Remedy","guard":"Guard","security":"Security","mend":"Mend","the-truth":"The Truth","leon-relic":"Một tấm thẻ chưa rõ mặt","t:arms":"Thẻ hệ Vũ trang","t:element":"Thẻ hệ Nguyên tố","t:enhance":"Thẻ hệ Tăng cường","t:psyche":"Thẻ hệ Linh cảm","t:shift":"Thẻ hệ Chuyển hoá","t:bond":"Thẻ hệ Khế ước","t:rule":"Thẻ hệ Quy tắc"};
+(function(){var N={"key":"Tấm thẻ trong hẻm","bamboo-sword":"Bamboo-Sword","leon-unknown":"Một tấm thẻ chưa rõ mặt","teleport":"Teleport","bandage":"Bandage","smoke-veil":"Smoke Veil","protect":"Protect","remedy":"Remedy","guard":"Guard","security":"Security","mend":"Mend","the-truth":"The Truth","leon-relic":"Một tấm thẻ chưa rõ mặt","t:arms":"Thẻ hệ Vũ trang","t:element":"Thẻ hệ Nguyên tố","t:enhance":"Thẻ hệ Tăng cường","t:psyche":"Thẻ hệ Linh cảm","t:shift":"Thẻ hệ Chuyển hoá","t:bond":"Thẻ hệ Khế ước","t:rule":"Thẻ hệ Quy tắc","t:manifest":"Thẻ hệ Manifest","t:inner":"Thẻ hệ Inner"};
 function get(){try{return JSON.parse(localStorage.getItem('a07-cards')||'[]')}catch(e){return []}}
 function put(a){try{localStorage.setItem('a07-cards',JSON.stringify(a))}catch(e){}}
 var els=[].slice.call(document.querySelectorAll('[data-collect]'));if(!els.length||!('IntersectionObserver' in window))return;
