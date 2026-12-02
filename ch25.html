@@ -964,7 +964,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="95"><em>Cậu muốn nói gì với tớ?</em></p>
 <p data-pi="96"><em>Chuyện cậu muốn nói… có phải là đã xảy ra rồi không?</em></p>
 <p data-pi="97"><em>Sao cậu cứ cười mãi như thế?</em></p>
-<p data-pi="98"><span class="nm nm-person">Renie</span> không đáp. Cô ấy chỉ khẽ nghiêng đầu, giống hệt đêm trước, và nụ cười vẫn còn nguyên trên môi.</p>
+<p data-pi="98"><span class="nm nm-person">Renie</span> không đáp. Cô ấy chỉ khẽ nghiêng đầu, giống hệt đêm trước, và nụ cười vẫn còn nguyên trên môi.</p><div class="renie-lk" data-duong="minh-hoa-renie/lot-khung/svg/" data-mat="3" data-tinh data-alt="Renie nghiêng đầu, thân thiết quá mức"></div>
 </section>
 <div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
 <section class="scene" data-sound="dark25">
@@ -1414,6 +1414,61 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
   if (was) on(true); else { load(); }
 })("https://script.google.com/macros/s/AKfycbzb6LuML7Rwsq6OhoYN52ZLsMO0tR7ENJvvnOjk5SQRPxBBz_iAIY4PSKOvv5oY1hwu/exec");
 </script>
-<script src="fx-726f966fad.js"></script>
+<script>
+
+(function () {
+  var W = 1001, H = 1570, SO = 6;
+  var CSS = '.renie-lk{position:relative;width:min(100%,360px);max-width:100%;aspect-ratio:1001/1570;margin:2em auto;overflow:hidden;border-radius:3px;background:#0D1214}' +
+    '.renie-lk img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}' +
+    '.renie-lk img.o{visibility:hidden}.renie-lk img.o.hien{visibility:visible}' +
+    '.renie-lk::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px 18px #0D1214}';
+  var giam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function napAnh(im) {
+    return new Promise(function (ok) {
+      function xong() { (im.decode ? im.decode() : Promise.resolve()).then(ok, ok); }
+      if (im.complete && im.naturalWidth) xong(); else { im.onload = xong; im.onerror = ok; }
+    });
+  }
+
+  function gan(el) {
+    if (el._rlk) return el._rlk.api;
+    if (!document.getElementById('renie-lk-css')) { var s = document.createElement('style'); s.id = 'renie-lk-css'; s.textContent = CSS; document.head.appendChild(s); }
+    var duong = el.getAttribute('data-duong') || '';
+    el.setAttribute('role', 'img'); el.setAttribute('aria-label', el.getAttribute('data-alt') || 'Renie mỉm cười, nhìn lâu quá');
+    function lop(ten, cls) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = duong + ten; if (cls) im.className = cls; el.appendChild(im); return im; }
+
+    var mat = el.getAttribute('data-mat') || '1', tinh = el.hasAttribute('data-tinh');
+    lop('than.svg'); lop('mat-bc' + mat + '.svg');
+    var st = el._rlk = { san: false, hen: 0, cuoi: -1, thay: false, o: [] };
+    if (!giam && !tinh) {
+      for (var k = 2; k <= SO; k++) st.o.push(lop('mat-bc' + k + '.svg', 'o'));
+      Promise.all(st.o.map(napAnh)).then(function () { st.san = true; henLoe(); });
+    }
+    function henLoe() {
+      clearTimeout(st.hen);
+      if (!st.san || !st.thay || document.hidden) return;
+      st.hen = setTimeout(loe, 3500 + Math.random() * 4500);
+    }
+    function loe() {
+      clearTimeout(st.hen);
+      var k; do { k = Math.floor(Math.random() * st.o.length); } while (k === st.cuoi && st.o.length > 1);
+      st.cuoi = k;
+      var lau = 110 + Math.random() * 130;
+      st.o[k].classList.add('hien');
+      setTimeout(function () { st.o[k].classList.remove('hien'); henLoe(); }, lau);
+    }
+    document.addEventListener('visibilitychange', henLoe);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { st.thay = e[0].isIntersecting; henLoe(); }, { threshold: 0.5 }).observe(el);
+    else { st.thay = true; henLoe(); }
+    st.api = { loe: function () { if (st.san) loe(); } };
+    return st.api;
+  }
+  function ganHet() { return [].map.call(document.querySelectorAll('.renie-lk'), gan); }
+  window.RenieLotKhung = { gan: gan, ganHet: ganHet, W: W, H: H, SO: SO };
+})();
+
+RenieLotKhung.ganHet();</script>
+<script src="fx-caec4230b3.js"></script>
 </body>
 </html>

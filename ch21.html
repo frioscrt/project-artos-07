@@ -914,7 +914,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="49"><span class="nm nm-person">Riina</span> nhìn cô thêm một lúc. Rồi cô ta cười.</p>
 <p data-pi="50">Không phải cái cười khúc khích lúc nãy. Đó là một nụ cười rộng hơn, chậm hơn, kéo lên dần từ một bên khoé môi rồi lan sang bên kia, và đôi mắt tròn xoe kia không cười theo nó. Đôi mắt ấy vẫn mở to, vẫn lấp lánh, nhìn <span class="nm nm-person">Clevia</span> chằm chằm, như nhìn một món đồ trong tủ kính mà mình đã quyết định sẽ mua.</p>
 <p data-pi="51">Cô ta đứng dậy.</p>
-<p data-pi="52"><span class="nm nm-person">Clevia</span> không thấy cô ta lấy nó ra từ đâu cả. Lúc <span class="nm nm-person">Riina</span> đứng dậy, hai bàn tay cô ta vẫn trống không. Vậy mà chỉ trong một cái chớp mắt, trên tay phải cô ta đã có một chiếc ô. Chiếc ô đen cán dài, nan ô xếp gọn, vải ô bóng loáng như vỏ một con bọ cánh cứng, và cái chóp nhọn trên đỉnh ô lấp loáng dưới nắng chiều. Nó hiện ra trên tay cô ta như thể nó vẫn luôn nằm sẵn ở đó, chỉ là từ nãy tới giờ không ai nhìn thấy mà thôi.</p>
+<p data-pi="52" data-fx="riina-summon21" data-cast="1" data-pwn="1"><span class="nm nm-person">Clevia</span> không thấy cô ta lấy nó ra từ đâu cả. Lúc <span class="nm nm-person">Riina</span> đứng dậy, hai bàn tay cô ta vẫn trống không. Vậy mà chỉ trong một cái chớp mắt, trên tay phải cô ta đã có một chiếc ô. Chiếc ô đen cán dài, nan ô xếp gọn, vải ô bóng loáng như vỏ một con bọ cánh cứng, và cái chóp nhọn trên đỉnh ô lấp loáng dưới nắng chiều. Nó hiện ra trên tay cô ta như thể nó vẫn luôn nằm sẵn ở đó, chỉ là từ nãy tới giờ không ai nhìn thấy mà thôi.</p>
 <p data-pi="53"><span class="nm nm-person">Clevia</span> đã từng thấy chiếc ô ấy. Ở làng, dưới trăng, cái chóp nhọn ấy đã đâm vào người chị <span class="nm nm-person">Hana</span>.</p>
 <p data-pi="54" class="say say-other" data-name="Riina"><span class="q">“Năng lực của chị hay quá à,”</span> <span class="nm nm-person">Riina</span> nói, ngọt xớt. <span class="q">“Cho em xin nhé.”</span></p><figure class="pc-wrap" data-pc><button type="button" class="pc pc-v3" style="--pc:#F0DCA8;--pcd:#7A6224" aria-label="Lật thẻ minh hoạ" aria-pressed="false">
 <span class="pc-in"><span class="pc-f pc-front"><img src="chan-dung/v3-ch21-riina-sketch.webp" alt="" width="600" height="800" loading="lazy" decoding="async"><span class="pc-cau">Cho em xin nhé.</span></span>
@@ -1386,7 +1386,13 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
 .pc-wrap.seen .pc-hint{opacity:0}
 .pc-wrap.bb-ch{width:100%;max-width:40rem;transition:opacity 2.8s ease,transform 2.8s cubic-bezier(.2,.7,.2,1)}
 .bb-ch img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 24px 48px -24px rgba(0,0,0,.9)}
-@media (prefers-reduced-motion: reduce){.pc-wrap{transition:opacity .4s;transform:none}.pc-front{animation:none}
+.clb-k{position:relative;display:block;width:100%}
+.bb-ch img.clb-ma{position:absolute;inset:0;width:100%;height:100%;box-shadow:none;opacity:0;pointer-events:none}
+.clb.in[data-ma="nho"] .clb-ma{animation:clbNho 9s ease-in-out 6.5s 1 both}
+.clb.in[data-ma="thoang"] .clb-ma{animation:clbThoang 6.5s ease-in-out 2.4s 1 both}
+@keyframes clbNho{0%{opacity:0;filter:blur(3px)}30%{opacity:.62;filter:blur(.6px)}55%{opacity:.62;filter:blur(.6px);transform:none}100%{opacity:0;filter:blur(5px);transform:translateY(-1.5%)}}
+@keyframes clbThoang{0%{opacity:0;filter:blur(4px)}22%{opacity:.4;filter:blur(1.2px)}34%{opacity:.12}44%{opacity:.34;filter:blur(1.5px)}100%{opacity:0;filter:blur(6px);transform:translateY(-1.5%)}}
+@media (prefers-reduced-motion: reduce){.pc-wrap{transition:opacity .4s;transform:none}.clb-ma{animation:none!important}.pc-front{animation:none}
   .pc-in{transition:none;transform:none!important}.pc-back{transform:none;opacity:0;transition:opacity .5s}.pc.flipped .pc-back{opacity:1}.pc.flipped .pc-front{opacity:0}.pc-name{transition:opacity .6s .3s;letter-spacing:.06em;filter:none}}
 </style>
 <script>(function(){
@@ -1405,6 +1411,6 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
   [].forEach.call(ws,function(w){io.observe(w)});
 })();</script>
-<script src="fx-726f966fad.js"></script>
+<script src="fx-caec4230b3.js"></script>
 </body>
 </html>

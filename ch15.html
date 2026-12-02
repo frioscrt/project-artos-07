@@ -897,7 +897,7 @@ setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500
 <p data-pi="32">Những con mắt trên mặt nó vẫn nhìn <span class="nm nm-person">Clevia</span>. Lớp băng mới quấn dày trên tay cô dường như chẳng làm nó đổi ý được chút nào.</p>
 <p data-pi="33" class="say say-leon" data-name="Leon"><span class="q">“Lùi hết vào,”</span> <span class="nm nm-person">Leon</span> nói.</p>
 <p data-pi="34" data-fx="leon-eye2-strike" data-pow="1.2">Rồi xích bắn đi.</p>
-<p data-pi="35" data-fx="bind15">Lần này <span class="nm nm-person">Clevia</span> thấy rõ. Ở hầm mỏ, trong bóng tối và tiếng đá sập, cô chỉ thấy những vệt xám loang loáng. Còn bây giờ, dưới ánh trăng non hắt qua khung cửa, cô thấy sợi xích bật ra khỏi đống thép cuộn dưới chân <span class="nm nm-person">Leon</span>, căng thẳng tắp trong một thoáng, rồi quấn quanh cổ chân thứ ấy một vòng, rồi vòng lên đầu gối, lên hông, lên ngực, lên hai cánh tay dài lòng thòng, vòng này đè lên vòng kia, nhanh tới mức tiếng thép rít lên nghe như tiếng một trăm cái kéo cùng cắt vào không khí. Chỉ trong một nhịp thở, thứ ấy đã bị quấn chặt từ cổ chân tới vai, như một cái kén thép xám đứng sừng sững dưới bậc thềm.</p>
+<p data-pi="35" data-fx="bind15" data-cast="1">Lần này <span class="nm nm-person">Clevia</span> thấy rõ. Ở hầm mỏ, trong bóng tối và tiếng đá sập, cô chỉ thấy những vệt xám loang loáng. Còn bây giờ, dưới ánh trăng non hắt qua khung cửa, cô thấy sợi xích bật ra khỏi đống thép cuộn dưới chân <span class="nm nm-person">Leon</span>, căng thẳng tắp trong một thoáng, rồi quấn quanh cổ chân thứ ấy một vòng, rồi vòng lên đầu gối, lên hông, lên ngực, lên hai cánh tay dài lòng thòng, vòng này đè lên vòng kia, nhanh tới mức tiếng thép rít lên nghe như tiếng một trăm cái kéo cùng cắt vào không khí. Chỉ trong một nhịp thở, thứ ấy đã bị quấn chặt từ cổ chân tới vai, như một cái kén thép xám đứng sừng sững dưới bậc thềm.</p>
 <p data-pi="36">Nó dừng lại.</p>
 <p data-pi="37"><span class="nm nm-person">Leon</span> đứng ở khung cửa, hai chân dạng ra, hai tay nắm lấy đoạn xích căng ngang ngực, kéo ngược về phía sau. <span class="nm nm-person">Clevia</span> thấy gân xanh nổi lên trên mu bàn tay anh ta. Cô thấy hai đế giày anh ta trượt đi một chút trên nền gạch, chỉ một chút thôi, rồi bám lại.</p>
 <p data-pi="38" class="say say-leon" data-name="Leon"><span class="q">“Đi,”</span> anh ta nói qua kẽ răng.</p>
@@ -1544,7 +1544,13 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
 .pc-wrap.seen .pc-hint{opacity:0}
 .pc-wrap.bb-ch{width:100%;max-width:40rem;transition:opacity 2.8s ease,transform 2.8s cubic-bezier(.2,.7,.2,1)}
 .bb-ch img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 24px 48px -24px rgba(0,0,0,.9)}
-@media (prefers-reduced-motion: reduce){.pc-wrap{transition:opacity .4s;transform:none}.pc-front{animation:none}
+.clb-k{position:relative;display:block;width:100%}
+.bb-ch img.clb-ma{position:absolute;inset:0;width:100%;height:100%;box-shadow:none;opacity:0;pointer-events:none}
+.clb.in[data-ma="nho"] .clb-ma{animation:clbNho 9s ease-in-out 6.5s 1 both}
+.clb.in[data-ma="thoang"] .clb-ma{animation:clbThoang 6.5s ease-in-out 2.4s 1 both}
+@keyframes clbNho{0%{opacity:0;filter:blur(3px)}30%{opacity:.62;filter:blur(.6px)}55%{opacity:.62;filter:blur(.6px);transform:none}100%{opacity:0;filter:blur(5px);transform:translateY(-1.5%)}}
+@keyframes clbThoang{0%{opacity:0;filter:blur(4px)}22%{opacity:.4;filter:blur(1.2px)}34%{opacity:.12}44%{opacity:.34;filter:blur(1.5px)}100%{opacity:0;filter:blur(6px);transform:translateY(-1.5%)}}
+@media (prefers-reduced-motion: reduce){.pc-wrap{transition:opacity .4s;transform:none}.clb-ma{animation:none!important}.pc-front{animation:none}
   .pc-in{transition:none;transform:none!important}.pc-back{transform:none;opacity:0;transition:opacity .5s}.pc.flipped .pc-back{opacity:1}.pc.flipped .pc-front{opacity:0}.pc-name{transition:opacity .6s .3s;letter-spacing:.06em;filter:none}}
 </style>
 <script>(function(){
@@ -1563,6 +1569,6 @@ b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
   [].forEach.call(ws,function(w){io.observe(w)});
 })();</script>
-<script src="fx-726f966fad.js"></script>
+<script src="fx-caec4230b3.js"></script>
 </body>
 </html>
