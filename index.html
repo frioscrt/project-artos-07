@@ -639,12 +639,13 @@ article p.pen-flash{animation:penflash .8s ease-out}
 .song-bar i{position:absolute;left:0;top:6px;height:2px;width:0;border-radius:2px;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 60%,transparent)}
 .song-time{flex:0 0 auto;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
  
-.song-op{margin:-1.4em 0 2.6em}
- 
-.song-ed{margin:1.6em auto 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ice) 28%,transparent);border-radius:999px;max-width:22rem;text-align:left}
-.song-ed{margin-bottom:2em;border-radius:14px;padding:10px 14px 10px 10px}
-.song-ed .song-btn{width:38px;height:38px}.song-ed .song-btn svg{width:16px;height:16px}
-.song-ed .song-t{font-size:15px}
+.strip{max-width:none;gap:12px;margin:0;padding:12px 4px 10px;border-top:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);border-bottom:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lamp) 7%,transparent) 30%,color-mix(in srgb,var(--lamp) 7%,transparent) 70%,transparent)}
+.strip .song-btn{width:40px;height:40px}.strip .song-btn svg{width:17px;height:17px}
+.strip .song-ph{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .song-t{font-size:15.5px}
+.strip.song-ed{border-style:dashed none solid}
+.strip.song-op{border-style:solid none dashed}
 
 </style>
 <style>
@@ -822,8 +823,11 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .toc-title{font-weight:300;font-variation-settings:"opsz" 72;font-size:clamp(44px,12vw,80px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .1em;text-wrap:balance}
 .toc-sub{color:var(--soft);font-style:italic;margin:0 0 2.4em}
 .resume{display:inline-block;margin:0 0 2.6em;color:var(--lamp);text-decoration:none;border-bottom:1px solid currentColor;line-height:1.3}
-.toc{list-style:none;margin:0 0 4em;padding:0;border-top:1px solid var(--line)}
-.toc li{border-bottom:1px solid var(--line)}
+.toc{list-style:none;margin:0 0 4em;padding:0}
+.toc-ph{margin:0 0 2.2em}
+.toc-in{list-style:none;margin:0;padding:0}
+.toc-in li{border-bottom:1px solid var(--line)}
+.toc-in li:last-child{border-bottom:0}
 .toc a{display:flex;gap:1em;align-items:baseline;padding:.85em 0;color:var(--ink);text-decoration:none;line-height:1.35}
 .toc .n{flex:0 0 1.6em;color:var(--soft);font-variant-numeric:tabular-nums;font-size:.85em}
 .toc a:hover .t{color:var(--lamp)}
@@ -874,19 +878,41 @@ body.warping main{transition:transform 1.4s cubic-bezier(.6,0,.3,1),filter 1.4s;
     <div class="act act-lock steel" data-hold="1.2"><button type="button" class="lockbtn" aria-label="Chạm và giữ để mở khoá"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="shackle" d="M36 70 V44 a24 24 0 0 1 48 0 V70" /><rect class="body" x="18" y="66" width="84" height="70" rx="9"/><path class="hole" d="M60 92 a7 7 0 1 1 0.1 0 M57 97 h6 l2 16 h-10z"/></svg><span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span></button><span class="act-hint">giữ tay lên ổ khoá</span></div>
   </section>
     <a class="resume" id="resume" href="ch01.html">Bắt đầu đọc</a>
-    <div class="song song-op" data-song-box="op">
-    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" aria-label="Nghe OP ただいまの鍵" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
-    <div class="song-meta">
-      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
-      <span class="song-bar" data-seek="op" aria-hidden="true"><i></i></span>
-    </div>
-    <span class="song-time" data-time="op">1:30</span>
-  </div>
   </div>
   <ol class="toc">
+<li class="toc-ph">
+    <div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" aria-label="Nghe OP ただいまの鍵, Phần một · Mở đầu" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần một · Mở đầu</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+    <ol class="toc-in">
 <li><a href="ch01.html"><span class="n">1</span><span class="t">Thứ gì đó đã bị bỏ quên</span></a></li>
 <li><a href="ch02.html"><span class="n">2</span><span class="t">Bảy ngày</span></a></li>
 <li><a href="ch03.html"><span class="n">3</span><span class="t">Bữa Tiệc Đầu Tiên</span></a></li>
+    </ol>
+    <div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" aria-label="Nghe ED 帰り道のひかり, Phần một · Mở đầu" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần một · Mở đầu</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+  </li>
+<li class="toc-ph">
+    <div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" aria-label="Nghe OP ただいまの鍵, Phần hai · Bên Kia Bức Tường" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần hai · Bên Kia Bức Tường</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+    <ol class="toc-in">
 <li><a href="ch04.html"><span class="n">4</span><span class="t">Hai mươi cái tên</span></a></li>
 <li><a href="ch05.html"><span class="n">5</span><span class="t">Lửa bếp</span></a></li>
 <li><a href="ch06.html"><span class="n">6</span><span class="t">Xích</span></a></li>
@@ -901,6 +927,26 @@ body.warping main{transition:transform 1.4s cubic-bezier(.6,0,.3,1),filter 1.4s;
 <li><a href="ch15.html"><span class="n">15</span><span class="t">Nước giếng</span></a></li>
 <li><a href="ch16.html"><span class="n">16</span><span class="t">Kẻ thực dụng</span></a></li>
 <li><a href="ch17.html"><span class="n">17</span><span class="t">Hẹn gặp lại</span></a></li>
+    </ol>
+    <div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" aria-label="Nghe ED 帰り道のひかり, Phần hai · Bên Kia Bức Tường" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần hai · Bên Kia Bức Tường</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+  </li>
+<li class="toc-ph">
+    <div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" aria-label="Nghe OP ただいまの鍵, Phần ba · Nguy hiểm rình rập" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần ba · Nguy hiểm rình rập</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+    <ol class="toc-in">
 <li><a href="ch18.html"><span class="n">18</span><span class="t">Chỗ trống trên giá kiếm</span></a></li>
 <li><a href="ch19.html"><span class="n">19</span><span class="t">Cuối tuần cậu làm gì</span></a></li>
 <li><a href="ch20.html"><span class="n">20</span><span class="t">Tới tìm trưởng câu lạc bộ</span></a></li>
@@ -910,12 +956,42 @@ body.warping main{transition:transform 1.4s cubic-bezier(.6,0,.3,1),filter 1.4s;
 <li><a href="ch24.html"><span class="n">24</span><span class="t">Sau trận</span></a></li>
 <li><a href="ch25.html"><span class="n">25</span><span class="t">Tối nay ngủ đâu</span></a></li>
 <li><a href="ch26.html"><span class="n">26</span><span class="t">Hàng ký gửi</span></a></li>
+    </ol>
+    <div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" aria-label="Nghe ED 帰り道のひかり, Phần ba · Nguy hiểm rình rập" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần ba · Nguy hiểm rình rập</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div>
+  </li>
+<li class="toc-ph">
+    <div class="song strip song-op" data-song-box="op2">
+    <button type="button" class="song-btn" data-song="op2" data-src="nhac/op2.mp3" data-title="Flight Beyond Reach" data-art="nhac/bia-op2.jpg" aria-label="Nghe OP 2 Flight Beyond Reach, Phần bốn · Core-Function-Relic" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần bốn · Core-Function-Relic</span>
+      <span class="song-top"><span class="song-k">OP 2</span><span class="song-t">Flight Beyond Reach</span><a class="song-l" href="hoso-nhac.html#op2">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:38">1:38</span>
+  </div>
+    <ol class="toc-in">
 <li><a href="ch27.html"><span class="n">27</span><span class="t">Lớp Triết</span></a></li>
 <li><a href="ch28.html"><span class="n">28</span><span class="t">Ngoài lan can</span></a></li>
 <li><a href="ch29.html"><span class="n">29</span><span class="t">Tiếng cánh quạt</span></a></li>
 <li><a href="ch30.html"><span class="n">30</span><span class="t">Nói thành tiếng</span></a></li>
 <li><a href="ch31.html"><span class="n">31</span><span class="t">Chuyện hiển nhiên</span></a></li>
 <li><a href="ch32.html"><span class="n">32</span><span class="t">Chờ ngày xuất kho</span></a></li>
+    </ol>
+    <div class="song strip song-ed" data-song-box="ed2">
+    <button type="button" class="song-btn" data-song="ed2" data-src="nhac/ed2.mp3" data-title="ここにいたよ" data-art="nhac/bia-ed2.jpg" aria-label="Nghe ED 2 ここにいたよ, Phần bốn · Core-Function-Relic" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần bốn · Core-Function-Relic</span>
+      <span class="song-top"><span class="song-k">ED 2</span><span class="song-t" lang="ja">ここにいたよ</span><a class="song-l" href="hoso-nhac.html#ed2">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:34">1:34</span>
+  </div>
+  </li>
   </ol>
   <section class="extras" aria-labelledby="ex-h">
     <h2 id="ex-h">Tính năng phụ</h2>
@@ -944,29 +1020,30 @@ addEventListener('pageshow',function(e){if(e.persisted){[].forEach.call(document
 <script>
 (function(){
   if(window.a07Nhac)return;window.a07Nhac=1;
-  var au=null,cur=null,ok={};
-  function q(s){return [].slice.call(document.querySelectorAll(s))}
+  var au=null,box=null;
+  function q(s,r){return [].slice.call((r||document).querySelectorAll(s))}
   function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   function duck(v,s){try{if(window.a07bedTo)window.a07bedTo(v,s)}catch(e){}}
+  function reset(b){if(!b)return;q('[data-seek] i',b).forEach(function(i){i.style.width='0'});q('[data-time]',b).forEach(function(t){t.textContent=t.getAttribute('data-time')})}
   function ui(){var on=au&&!au.paused;
-    q('[data-song-box]').forEach(function(b){var me=b.getAttribute('data-song-box')===cur&&on;b.classList.toggle('on',me);var x=b.querySelector('.song-btn');if(x)x.setAttribute('aria-pressed',me?'true':'false')})}
-  function tick(){if(!au||!cur)return;var d=au.duration||0,p=d?au.currentTime/d:0;
-    q('[data-seek="'+cur+'"] i').forEach(function(i){i.style.width=(p*100).toFixed(2)+'%'});
-    q('[data-time="'+cur+'"]').forEach(function(t){t.textContent=d?fmt(au.paused&&!au.currentTime?d:d-au.currentTime):t.textContent})}
-  function meta(title,art){try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Project Artos 07',artwork:[{src:art||'icons/icon-512.png',sizes:'512x512',type:art?'image/jpeg':'image/png'}]})}catch(e){}}
+    q('[data-song-box]').forEach(function(b){var me=b===box&&on;b.classList.toggle('on',me);var x=b.querySelector('.song-btn');if(x)x.setAttribute('aria-pressed',me?'true':'false')})}
+  function tick(){if(!au||!box)return;var d=au.duration||0,p=d?au.currentTime/d:0;
+    q('[data-seek] i',box).forEach(function(i){i.style.width=(p*100).toFixed(2)+'%'});
+    if(d)q('[data-time]',box).forEach(function(t){t.textContent=fmt(d-au.currentTime)})}
+  function meta(title,art){try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Project Artos 07',artwork:[{src:art||'icons/icon-512.png',sizes:art?'600x600':'512x512',type:art?'image/jpeg':'image/png'}]})}catch(e){}}
   function get(){if(au)return au;au=new Audio();au.preload='none';au.setAttribute('playsinline','');
     au.addEventListener('play',function(){duck(0,.8);ui()});
     au.addEventListener('pause',function(){duck(1,1.6);ui()});
-    au.addEventListener('ended',function(){duck(1,1.6);var id=cur;au.currentTime=0;tick();ui();q('[data-seek="'+id+'"] i').forEach(function(i){i.style.width='0'})});
+    au.addEventListener('ended',function(){duck(1,1.6);au.currentTime=0;reset(box);ui()});
     au.addEventListener('timeupdate',tick);au.addEventListener('loadedmetadata',tick);
     return au}
-  function toggle(btn){var id=btn.getAttribute('data-song'),a=get();
-    if(cur===id){if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){})}else a.pause();return}
-    if(cur){q('[data-seek="'+cur+'"] i').forEach(function(i){i.style.width='0'})}
-    cur=id;a.src=btn.getAttribute('data-src');meta(btn.getAttribute('data-title'));
-    var pr=a.play();if(pr&&pr.catch)pr.catch(function(){ui()});ui()}
+  function play(a){var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
+  function toggle(btn){var b=btn.closest('[data-song-box]'),a=get();
+    if(box&&box.getAttribute('data-song-box')===b.getAttribute('data-song-box')){
+      if(box!==b){reset(box);box=b;if(a.paused)play(a)}else if(a.paused)play(a);else a.pause();tick();ui();return}
+    reset(box);box=b;a.src=btn.getAttribute('data-src');meta(btn.getAttribute('data-title'),btn.getAttribute('data-art'));play(a);ui()}
   document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.song-btn[data-song]');if(b){ev.preventDefault();toggle(b)}});
-  function seek(ev,bar){var id=bar.getAttribute('data-seek');if(id!==cur||!au||!au.duration)return;var r=bar.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;au.currentTime=Math.max(0,Math.min(1,x/r.width))*au.duration;tick()}
+  function seek(ev,bar){if(bar.closest('[data-song-box]')!==box||!au||!au.duration)return;var r=bar.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;au.currentTime=Math.max(0,Math.min(1,x/r.width))*au.duration;tick()}
   document.addEventListener('pointerdown',function(ev){var bar=ev.target.closest&&ev.target.closest('[data-seek]');if(bar)seek(ev,bar)});
   addEventListener('pagehide',function(){if(au&&!au.paused)au.pause()});
 })();
