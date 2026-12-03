@@ -1073,6 +1073,12 @@ html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
 .gact.duck23:focus-visible .g6-stage,.gact.pull25:focus-visible .g6-stage,.gact.under27:focus-visible .g6-stage,.gact.write28:focus-visible .g6-stage,.gact.send32:focus-visible .g6-stage{box-shadow:0 0 0 2px var(--lamp)}
 
 
+.song-scene{display:flex;align-items:center;gap:14px;max-width:26rem;margin:1.6em auto 1.9em;padding:10px 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--lamp) 30%,transparent);background:color-mix(in srgb,var(--lamp) 6%,transparent)}
+.song-scene .song-cover{flex:0 0 auto;width:64px;height:64px;border-radius:6px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.song-scene .song{flex:1 1 auto;min-width:0}
+
+
 .act canvas,.act .dust,.gact canvas,.gact [class$="-stage"]{touch-action:none}
 
 
@@ -2308,7 +2314,14 @@ body > main{position:relative;z-index:1}
 <div class="break" aria-hidden="true"></div>
 <section class="scene" data-sound="city30"><figure class="plate"><canvas class="art" data-art="concert32" role="img" aria-label="Quảng trường Crestline tối om giữa mấy toà nhà kính, xa xa một cột đèn trắng duy nhất rọi xuống sân khấu; gần là lưng dãy ghế mười hai, một ghế có quai túi xách, ghế bên phải trống"></canvas></figure><p>Bài thứ bảy hát được nửa chừng thì tiếng nhạc tắt.</p>
 <p>Không phải hết bài. Nó tắt ngang, giữa một câu hát, như có ai rút phích cắm. Đèn sân khấu tắt theo, đèn khán đài cũng tắt, cả quảng trường chìm vào bóng tối, chỉ còn lại ánh đèn trên mấy toà nhà kính xa xa.</p>
-<p>Rồi một cột đèn trắng rọi thẳng từ trên cao xuống giữa sân khấu.</p>
+<p>Rồi một cột đèn trắng rọi thẳng từ trên cao xuống giữa sân khấu.</p><div class="song-scene"><img class="song-cover" src="nhac/bia-lastcall.jpg" alt="" width="64" height="64" loading="lazy"><div class="song in-scene" data-song-box="lastcall">
+    <button type="button" class="song-btn" data-song="lastcall" data-src="nhac/lastcall.mp3" data-title="Last Call" data-art="nhac/bia-lastcall.jpg" aria-label="Nghe Vesper Last Call" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta">
+      <span class="song-top"><span class="song-k">Vesper</span><span class="song-t">Last Call</span></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:34">1:34</span>
+  </div></div>
 <p>Chị ấy đứng trong cột đèn ấy. Không hát, không cầm micro lên. Chị chỉ đứng yên, hai tay buông thõng, mặt hơi ngẩng lên, ánh đèn trắng phủ kín từ đỉnh đầu tới gót chân. Mái tóc dài che mất nửa bên mặt. Nửa còn lại thì đang cười, cái cười hơi nhếch một bên, y như trên tấm poster.</p>
 <p>Khán đài lại hét lên. Ai cũng nghĩ đây là một màn dàn dựng. Nipharie cũng nghĩ vậy. Cô giơ điện thoại lên định quay, rồi lại hạ xuống, vì cô muốn nhìn tận mắt hơn.</p>
 <p>Nhưng chị ấy cứ đứng như thế mãi. Mười giây. Hai mươi giây. Tiếng hét bên dưới thưa dần, rồi chuyển thành tiếng xì xào, rồi lặng hẳn đi. Mấy nghìn con người đứng im trong bóng tối, nhìn một người đứng im trong ánh sáng.</p>
