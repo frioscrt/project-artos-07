@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Artos 07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Chương 33: Quý khách vui lòng</title>
+<meta name="description" content="Project Artos 07, chương 33: Quý khách vui lòng">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,300;1,7..72,400&display=swap&subset=vietnamese" rel="stylesheet">
+<script>
+  (function(){try{var t=localStorage.getItem('a07-theme');if(t)document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('a07-size');if(s)document.documentElement.style.setProperty('--size',s+'px');}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#E4E7E2; --veil:#D7DCD6; --ink:#22292A; --soft:#5E6965; --line:#B9C1BC; --lamp:#8A5A2B; --ice:#2E7484;
+  --size:19px; --measure:33em;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131A1C; --veil:#1A2326; --ink:#D5D0C3; --soft:#87918D; --line:#2F3B3E; --lamp:#C9A46A; --ice:#8FD3E0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131A1C; --veil:#1A2326; --ink:#D5D0C3; --soft:#87918D; --line:#2F3B3E; --lamp:#C9A46A; --ice:#8FD3E0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Literata",Georgia,serif; font-size:var(--size); line-height:1.8;
+  font-optical-sizing:auto; font-kerning:normal;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .4s, color .4s;
+}
+ 
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:9vh;pointer-events:none;z-index:2}
+body::before{top:0;background:linear-gradient(var(--bg) 20%,transparent)}
+body::after{bottom:0;background:linear-gradient(transparent,var(--bg) 80%)}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--lamp);transform-origin:0 50%;transform:scaleX(0);z-index:5;opacity:.75}
+
+header.bar{
+  position:fixed;top:0;left:0;right:0;z-index:4;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  font-size:15px;line-height:1.2;color:var(--soft);
+  transition:transform .35s ease, opacity .35s;
+  background:linear-gradient(var(--bg) 70%,transparent);padding-bottom:22px;
+}
+header.bar.hide{transform:translateY(-110%);opacity:0}
+.book{color:inherit;text-decoration:none;font-style:italic;font-size:16px}
+.tools{display:flex;gap:0}
+.menu-btn{font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:999px;height:40px;padding:0 14px 0 12px;cursor:pointer;display:flex;align-items:center;gap:.5em;white-space:nowrap}
+.menu-btn:hover{color:var(--ink)}
+.menu-btn .ic{display:inline-block;width:14px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:relative}
+.menu-btn .ic::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid currentColor;transform:translateY(-50%)}
+.drawer{position:fixed;inset:0;z-index:40}
+.dr-shade{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .28s}
+.dr-panel{position:absolute;top:0;left:0;bottom:0;width:min(86vw,360px);background:var(--bg);border-right:1px solid var(--line);
+  padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;
+  transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,.7,.2,1);box-shadow:12px 0 40px -20px rgba(0,0,0,.6)}
+.drawer.on .dr-shade{opacity:1}.drawer.on .dr-panel{transform:none}
+.dr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dr-h{font-style:italic;color:var(--soft);font-size:16px}
+.dr-x{font:inherit;background:none;border:0;color:var(--soft);width:40px;height:40px;font-size:18px;cursor:pointer}
+.dr-go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.dr-go a{flex:1 1 40%;text-align:center;padding:.65em .4em;border:1px solid var(--line);border-radius:3px;color:var(--lamp);text-decoration:none;font-size:15px;line-height:1.25}
+.dr-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.dr-list li{border-bottom:1px solid var(--line)}
+.dr-list a{display:flex;gap:.9em;align-items:baseline;padding:.75em .2em;color:var(--ink);text-decoration:none;line-height:1.35;font-size:16px}
+.dr-list .n{flex:0 0 1.6em;color:var(--soft);font-variant-numeric:tabular-nums;font-size:.85em}
+.dr-list a[aria-current]{color:var(--lamp)}
+.dr-list a[aria-current] .n::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lamp);margin-right:6px;vertical-align:middle}
+
+.tools button{
+  font:inherit;font-size:15px;color:var(--soft);background:transparent;border:1px solid transparent;
+  border-radius:999px;min-width:40px;height:40px;padding:0 10px;cursor:pointer;
+}
+.tools button:hover{color:var(--ink);border-color:var(--line)}
+@media (max-width:440px){header.bar{padding-left:12px;padding-right:12px;gap:8px}.menu-btn{padding:0 10px;font-size:14px}.tools button{font-size:14px;min-width:32px;padding:0 7px}}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+
+main{max-width:var(--measure);margin:0 auto;padding:0 16px}
+
+.opening{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding:18vh 0 10vh}
+.chapno{font-style:italic;font-size:18px;color:var(--soft);margin:0 0 .6em}
+h1{
+  font-family:"Literata",serif;font-weight:300;font-style:normal;font-variation-settings:"opsz" 72;
+  font-size:clamp(40px,10.5vw,72px);line-height:1.14;letter-spacing:-.02em;margin:0;
+  text-wrap:balance;
+}
+h1 .w{display:inline-block;animation:surface 2.6s cubic-bezier(.2,.6,.2,1) both}
+@keyframes surface{
+  0%{opacity:0;filter:blur(10px);transform:translateY(.28em) scaleY(1.08)}
+  60%{opacity:.85;filter:blur(1.5px)}
+  100%{opacity:1;filter:blur(0);transform:none}
+}
+.opening .hint{margin-top:auto;padding-top:14vh;font-size:14px;color:var(--soft);letter-spacing:.02em;animation:fadein 2s 2.4s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+.scene p{margin:0;hyphens:none;text-wrap:pretty}
+.scene p + p{text-indent:1.6em}
+
+.plate{margin:0 -16px 2.2em}
+.plate canvas{display:block;width:100%;aspect-ratio:16/9;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
+@media (min-width:720px){.plate{margin-left:-4em;margin-right:-4em}}
+.tools #sound[aria-pressed="true"],.tools #sfx[aria-pressed="true"]{color:var(--lamp);border-color:var(--line)}
+.card-fig{margin:2.4em auto;max-width:300px;text-align:center}
+.card{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent}
+.card-inner{display:block;position:relative;aspect-ratio:856/540;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform:rotateX(8deg) rotateZ(-3deg)}
+.card.flipped .card-inner{transform:rotateX(8deg) rotateZ(-3deg) rotateY(180deg)}
+.face{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4%;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.face.back{transform:rotateY(180deg)}
+.card-fig figcaption{margin-top:1em;font-size:14px;color:var(--soft);font-style:italic;transition:opacity .8s}
+.card-fig .card{transition:opacity 2.4s ease,filter 2.4s ease}
+.face .emb{opacity:0}
+.type-row{display:flex;justify-content:center;gap:18px;margin:2em 0 2.2em;padding:0}
+.tslot{display:flex;flex-direction:column;align-items:center;gap:.6em;width:min(38vw,150px)}
+.tcard{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.tcard .card-inner{aspect-ratio:540/856;transform:none}
+.tcard.flipped .card-inner{transform:rotateY(180deg)}
+.tcard .face{border-radius:6%}
+.tname{font-size:14px;color:var(--soft);font-style:italic}
+.type-row .tslot{opacity:0;transform:translateY(18px) rotate(-6deg)}
+.type-row.dealt .tslot{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.type-row.dealt .tslot + .tslot{transition-delay:.25s}
+.tcard .pulse{transform-origin:270px 420px;animation:pulse 3.6s ease-in-out infinite}
+.tcard .p2{animation-delay:.4s}.tcard .p3{animation-delay:.8s}
+@keyframes pulse{0%,100%{transform:scale(.92)}50%{transform:scale(1.05)}}
+.tcard .ghost{animation:ghost 4s ease-in-out infinite}
+@keyframes ghost{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(-18px,8px);opacity:.7}}
+.tcard.rule .glitch{animation:glitch 2.8s steps(1) infinite}
+@keyframes glitch{0%{opacity:.5}8%{opacity:0}11%{opacity:.6;transform:translateX(14px)}14%{opacity:0}60%{opacity:.3;transform:none}63%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.type-row .tslot{opacity:1;transform:none}.tcard .pulse,.tcard .ghost,.tcard.rule .glitch{animation:none}}
+.card.flipped .back .emb{animation:emb 2.6s .55s ease-in-out both}
+.card.flipped .back .sheen{animation:sheen 2.6s .55s ease-in-out both}
+@keyframes emb{0%,100%{opacity:0}45%{opacity:.42}}
+@keyframes sheen{from{translate:0 0}to{translate:1400px 0}}
+@media (prefers-reduced-motion: reduce){.card.flipped .back .emb{animation:none;opacity:.2}.card.flipped .back .sheen{animation:none}}
+.card-fig.gone .card{opacity:0;filter:blur(8px)}
+.card-fig.gone figcaption{opacity:0}
+.scene p.sys{text-indent:0;margin:1.6em 0;color:var(--ice);text-align:center;font-size:.95em;letter-spacing:.01em}
+.scene p.sys + p{text-indent:0}
+.scene p.sys .ch{opacity:0;transition:opacity .35s ease,text-shadow 1.2s ease}
+.scene p.sys .ch.on{opacity:1}
+.scene p.sys .ch.cur{text-shadow:0 0 .5em var(--ice)}
+.fx-shade{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;
+  background:radial-gradient(ellipse 75% 65% at 50% 55%,rgba(5,7,8,.55),rgba(5,7,8,.97))}
+.fx-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+ 
+:root{--nm-person:#94503F;--nm-item:#7D6528}
+:root[data-theme="dark"]{--nm-person:#E2A894;--nm-item:#D2B470}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nm-person:#E2A894;--nm-item:#D2B470}}
+.nm{font-style:normal}
+em .nm{font-style:italic}
+.nm-person{color:var(--nm-person)}
+.nm-card{color:var(--ice);letter-spacing:.015em}
+.nm-item{color:var(--nm-item);font-weight:600}
+.nm-person.nm-gerald{color:#574A8C}:root[data-theme="dark"] .nm-person.nm-gerald{color:#A49ACC}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nm-person.nm-gerald{color:#A49ACC}}
+.nm-person.nm-nipharie{color:#B85A12}:root[data-theme="dark"] .nm-person.nm-nipharie{color:#F2A55A}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .nm-person.nm-nipharie{color:#F2A55A}}
+.nm.first.lit{animation:nmlit 2.2s ease-out both}
+.nm-card.first.lit{animation-name:nmlitice}
+@keyframes nmlit{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .7em currentColor,0 0 .2em currentColor}100%{text-shadow:0 0 0 transparent}}
+@keyframes nmlitice{0%{text-shadow:0 0 0 transparent}25%{text-shadow:0 0 .9em currentColor,0 0 .25em currentColor}100%{text-shadow:0 0 0 transparent}}
+@media (prefers-reduced-motion: reduce){.nm.first.lit{animation:none}}
+ 
+.tap-host{position:relative}
+.tapdot{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;pointer-events:none;z-index:2}
+.tapdot::before,.tapdot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lamp);opacity:0;animation:tapring 2.4s ease-out infinite}
+.tapdot::after{animation-delay:.6s}
+.tapdot i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--lamp);box-shadow:0 0 14px var(--lamp);opacity:.85;animation:tapcore 2.4s ease-in-out infinite}
+@keyframes tapring{0%{transform:scale(.3);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+@keyframes tapcore{0%,100%{transform:scale(.8)}50%{transform:scale(1.2)}}
+.act-lock .tapdot{top:62%}
+.touched .tapdot{display:none}
+.act .act-hint,.card-fig figcaption,.row-hint{color:var(--lamp);font-style:normal;font-size:13px;letter-spacing:.08em}
+.act-hint::before,.card-fig figcaption::before,.row-hint::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.6em;border-radius:50%;background:var(--lamp);box-shadow:0 0 8px var(--lamp);vertical-align:.1em;animation:tapcore 2.4s ease-in-out infinite}
+.touched .act-hint::before,.touched figcaption::before,.touched .row-hint::before{animation:none;opacity:.4}
+.row-hint{display:block;text-align:center;margin:-1.2em 0 2.2em}
+.nudge{animation:nudge 1.3s ease-out}
+@keyframes nudge{0%{filter:none;transform:none}25%{filter:drop-shadow(0 0 16px var(--lamp));transform:scale(1.035)}100%{filter:none;transform:none}}
+@media (prefers-reduced-motion: reduce){.tapdot::before,.tapdot::after,.tapdot i,.act-hint::before,.card-fig figcaption::before,.row-hint::before{animation:none}.nudge{animation:none}}
+.act-rub{position:relative;margin:2.4em -16px}
+.act-rub canvas{display:block;width:100%;height:min(44vh,320px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+@media (min-width:720px){.act-rub{margin-left:-4em;margin-right:-4em}}
+ 
+.scene p.msg{text-indent:0;max-width:78%;margin:.55em 0;padding:.5em .85em;border-radius:1.1em;font-size:.93em;line-height:1.5;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.scene p.msg.in{background:var(--veil);border-bottom-left-radius:.35em}
+.scene p.msg.out{margin-left:auto;background:color-mix(in srgb,var(--ice) 22%,var(--bg));border-bottom-right-radius:.35em}
+.scene p.msg.show{opacity:1;transform:none}
+.scene .msg-seen{display:block;text-align:right;font-size:.72em;color:var(--soft);margin:-.35em .3em .6em 0;opacity:0;transition:opacity .5s}.scene .msg-seen.show{opacity:1}
+.scene p.msg .msg-from{display:block;font-size:.74em;font-weight:600;color:var(--soft);margin-bottom:.1em;letter-spacing:.02em}
+.msg-stk{width:5.2em;margin:.4em 0 .8em;opacity:0;transform:scale(.6) rotate(-6deg);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}.msg-stk.show{opacity:1;transform:none}.msg-stk svg{display:block;width:100%;height:auto}
+.scene p.msg-note{text-indent:0;margin:.5em auto;max-width:85%;text-align:center;font-size:.82em;font-style:italic;color:var(--soft);line-height:1.45}
+.scene p.msg-note::first-letter{text-transform:uppercase}
+.scene p.msg + p:not(.msg){text-indent:0;margin-top:.8em}
+.scene .dots{display:block;width:3.4em;margin:.55em 0;padding:.55em .8em;border-radius:1.1em;background:var(--veil);text-indent:0;line-height:1}
+.scene .dots i{display:inline-block;width:.42em;height:.42em;margin:0 .1em;border-radius:50%;background:var(--soft);animation:dot 1.1s infinite}
+.scene .dots i:nth-child(2){animation-delay:.18s}.scene .dots i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-.2em)}}
+@media (prefers-reduced-motion: reduce){.scene p.msg{opacity:1;transform:none;transition:none}}
+.act-press{max-width:300px}
+.pressbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pressbtn .card-inner{transition:transform .2s,filter .2s,opacity 1.2s;transform:rotateX(8deg) rotateZ(-3deg) translate(var(--jx,0),var(--jy,0)) scale(calc(1 - var(--p,0)*.06))}
+.pressbtn.flipped .card-inner{transform:rotateX(8deg) rotateZ(-3deg) rotateY(180deg) translate(var(--jx,0),var(--jy,0)) scale(calc(1 - var(--p,0)*.06))}
+.act-press.holding .card-inner{transition:none}
+.act-press.heat .pressbtn .face{filter:drop-shadow(0 0 calc(var(--p,0)*22px) rgba(255,150,60,calc(var(--p,0)*.9))) sepia(calc(var(--p,0)*.6)) saturate(calc(1 + var(--p,0)*2))}
+.act-press.smoke .pressbtn .face{filter:drop-shadow(0 0 calc(var(--p,0)*18px) rgba(200,210,205,calc(var(--p,0)*.9)))}
+.act-press.done .card-inner{opacity:0;filter:blur(10px)}
+.act-heat{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse 80% 70% at 50% 55%,rgba(255,170,90,.0),rgba(255,120,40,.35) 60%,rgba(170,40,10,.75))}
+.act-missed{position:fixed;z-index:20;opacity:0;pointer-events:none;transition:opacity .8s,transform .8s;border:0;background:none;padding:0;font:inherit;color:var(--lamp);-webkit-tap-highlight-color:transparent}
+.act-missed.on{opacity:1;pointer-events:auto}
+.act-missed.nv-a{left:50%;bottom:calc(26px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,var(--bg) 30%,transparent 70%);transform:translate(-50%,16px)}
+.act-missed.nv-a.on{transform:translate(-50%,0)}
+.act-missed.nv-a::before{content:"";position:absolute;left:50%;top:4px;width:9px;height:9px;margin-left:-6px;border-left:2px solid var(--lamp);border-top:2px solid var(--lamp);transform:rotate(45deg);opacity:1;animation:nvup 1.8s ease-in-out infinite}
+.act-missed.nv-a i{position:absolute;left:50%;top:24px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--lamp);box-shadow:0 0 12px 3px var(--lamp);animation:tapcore 1.8s ease-in-out infinite}
+@keyframes nvup{0%,100%{transform:translateY(3px) rotate(45deg);opacity:.55}50%{transform:translateY(-3px) rotate(45deg);opacity:1}}
+.act-missed.nv-b{left:0;right:0;top:0;height:64px;background:linear-gradient(to bottom,color-mix(in srgb,var(--lamp) 55%,transparent),transparent);transform:none}
+.act-missed.nv-b.on{animation:nvglow 2.2s ease-in-out infinite}
+@keyframes nvglow{0%,100%{opacity:.35}50%{opacity:.9}}
+@media (prefers-reduced-motion: reduce){.act-missed *,.act-missed::before,.act-missed.nv-b.on{animation:none}}
+.act-cv{position:relative;margin:2.4em -16px}
+.act-shot31 canvas,.act-ngu31 canvas,.act-poster32 canvas,.act-me32 canvas,.act-toi32 canvas{height:min(76vh,620px)!important}.act-cv canvas{display:block;width:100%;height:min(44vh,320px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.act-map canvas{height:min(52vh,380px)}.act-letter canvas{height:min(52vh,400px)}.act-knock canvas{cursor:pointer}.act-hearth canvas{cursor:pointer}
+@media (min-width:720px){.act-cv{margin-left:-4em;margin-right:-4em}}
+.act-scratch canvas{height:min(80vh,calc(100vw * 1.3),600px);-webkit-mask-image:none;mask-image:none}
+.act-warm{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse 85% 75% at 50% 50%,rgba(255,170,90,0) 45%,rgba(255,140,60,.28) 75%,rgba(220,90,30,.55))}
+.act-ribbon{position:relative;margin:2.4em -16px}
+.act-ribbon canvas{display:block;width:100%;height:min(40vh,300px);touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+@media (min-width:720px){.act-ribbon{margin-left:-4em;margin-right:-4em}}
+.card-fig[data-dust]{position:relative}
+.dust{position:absolute;left:0;right:0;top:0;width:100%;z-index:3;touch-action:pan-y;cursor:grab;transition:opacity 1s}
+.dust.gone{opacity:0;pointer-events:none}
+.protect-hint{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));z-index:7;text-align:center;font-size:13px;letter-spacing:.08em;color:var(--lamp);opacity:0;transition:opacity .6s;pointer-events:none}
+.protect-hint.on{opacity:1}
+ 
+.act{margin:2.4em auto;text-align:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.act-hint{display:block;margin-top:.5em;font-size:13px;color:var(--soft);font-style:italic;letter-spacing:.03em;transition:opacity 1.2s}
+.act.done .act-hint,.act.holding .act-hint{opacity:0}
+.lockbtn{position:relative;display:inline-block;width:150px;height:160px;padding:12px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lockbtn svg{display:block;width:100%;height:100%;overflow:visible;transform:translate(var(--jx,0),var(--jy,0))}
+.act-lock .shackle{fill:none;stroke-width:11;stroke-linecap:round;transform-box:view-box;transition:transform .55s cubic-bezier(.3,1.7,.4,1)}
+.act-lock.steel .shackle{transform-origin:36px 70px}
+.act-lock.bronze .shackle{transform-origin:44px 72px;stroke-width:9}
+.act-lock.done .shackle{transform:translateY(-16px) rotate(-18deg)}
+.act-lock.quiet .shackle{transition:none}
+.steel .shackle{stroke:#8a9491}.steel .body{fill:#66706d}.steel .hole{fill:#1d2324}
+.bronze .shackle{stroke:#6f6243}.bronze .body{fill:#8b7546;transition:fill-opacity .6s}.bronze .rust circle{fill:#5d8a73;opacity:.6}
+.bronze .pins rect{fill:var(--lamp);opacity:0;transform-box:fill-box;transition:opacity .35s,transform .3s}
+.bronze.sense .body{fill-opacity:.45}
+.bronze.sense .pins rect{opacity:.28}
+.bronze .pins rect.on{opacity:1;transform:translateY(-5px);filter:drop-shadow(0 0 3px var(--lamp))}
+.act-lock.done .pins rect{transform:translateY(-8px)}
+.act-lock .ring{position:absolute;left:50%;top:62%;width:44px;height:44px;margin:-22px;border-radius:50%;border:2px solid var(--lamp);opacity:0;pointer-events:none}
+.act-lock.holding .ring{opacity:calc(var(--p,0)*.7);transform:scale(calc(3.2 - var(--p,0)*2.2));transition:none}
+.act-lock.done .ring{animation:ringout 1.5s ease-out both}
+.act-lock.done .r2{animation-delay:.2s}
+.act-lock.quiet .ring{animation:none}
+@keyframes ringout{0%{opacity:.85;transform:scale(.4)}100%{opacity:0;transform:scale(7)}}
+.act-glass{position:relative;margin:2.4em -16px}
+.act-glass canvas{display:block;width:100%;height:min(46vh,340px);cursor:pointer;-webkit-touch-callout:none;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+@media (min-width:720px){.act-glass{margin-left:-4em;margin-right:-4em}}
+.act-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.act-shade{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(3,5,6,0),rgba(3,5,6,.85) 70%,rgba(3,5,6,.98))}
+.act-still-hint{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;text-align:center;font-size:13px;font-style:italic;letter-spacing:.06em;color:var(--soft);opacity:0;transition:opacity 1.6s;pointer-events:none}
+.act-still-hint.on{opacity:.9}
+.act-notify{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:7;width:min(calc(100vw - 24px),360px);display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:18px;
+  background:rgba(236,239,236,.78);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 12px 32px -14px rgba(0,0,0,.45);
+  transform:translate(-50%,-150%);opacity:0;transition:transform .6s cubic-bezier(.2,.85,.2,1),opacity .5s;pointer-events:none}
+.act-notify.on{transform:translate(-50%,0);opacity:1}
+.act-notify .ic{flex:0 0 36px;height:36px;border-radius:9px;background:#8d9894}
+.act-notify .tx{flex:1;min-width:0}
+.act-notify .ln{display:block;height:8px;margin:6px 0;border-radius:5px;background:rgba(40,46,46,.5);filter:blur(2.4px)}
+:root[data-theme="dark"] .act-notify{background:rgba(44,52,54,.8)}
+:root[data-theme="dark"] .act-notify .ln{background:rgba(225,230,226,.5)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .act-notify{background:rgba(44,52,54,.8)}:root:not([data-theme="light"]) .act-notify .ln{background:rgba(225,230,226,.5)}}
+.act-count{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(70px + env(safe-area-inset-top));z-index:6;font-weight:300;font-size:26px;line-height:1;color:var(--ice);font-variant-numeric:tabular-nums;letter-spacing:.03em;
+  text-shadow:0 0 .5em var(--ice);opacity:0;transform:translateY(-4px);transition:opacity 1.4s,transform 1.4s,filter .45s;pointer-events:none}
+.act-count.on{opacity:.85;transform:none}
+.act-count.swap{filter:blur(6px);opacity:.2}
+.break{display:flex;justify-content:center;margin:2.6em 0}
+.ripple{width:120px;height:24px;fill:none;stroke:var(--soft);stroke-width:1}
+.ripple .far{opacity:.45}
+
+.end{margin:6em 0 0;padding:3em 0 calc(18vh + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center}
+.end .mark{font-style:italic;font-size:18px;color:var(--soft);margin:0 0 2.2em}
+.nav{display:flex;justify-content:space-between;gap:16px;margin:0 0 3.2em;font-size:16px;text-align:left}
+.nav a,.nav span{flex:1;color:var(--ink);text-decoration:none;line-height:1.4}
+.nav small{display:block;color:var(--soft);font-size:13px;margin-bottom:.2em}
+.nav .next{text-align:right}
+.nav span{color:var(--soft)}
+.notebook{display:block;margin:0 auto 2.4em;color:var(--lamp);text-decoration:none;font-size:17px;line-height:1.4}
+.notebook small{display:block;color:var(--soft);font-size:13px;font-style:italic;margin-top:.2em}
+
+.pov-end{margin:0 auto 2.6em;max-width:30em}
+.pov-end .lb{display:block;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin:0 0 .9em}
+.pov{display:flex;gap:16px;align-items:center;padding:14px 16px;border:1px solid color-mix(in srgb,var(--ice) 35%,transparent);border-radius:14px;color:var(--ink);text-decoration:none;margin-bottom:10px;transition:border-color .25s,box-shadow .25s}
+.pov:hover,.pov:focus-visible{border-color:var(--lamp);box-shadow:0 0 18px color-mix(in srgb,var(--lamp) 22%,transparent)}
+.pov svg{flex:0 0 46px;width:46px;height:64px;color:#9fb6c4;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.pov svg .bk{fill:#14202b;stroke:#2c3d4a}.pov svg text{fill:#9fb6c4;font-size:15px;letter-spacing:2px;font-family:Literata,Georgia,serif}
+.pov .w{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pv)}
+.pov .t{display:block;font-size:19px;line-height:1.3;font-style:italic}
+.pov.luke{--pv:#4f9fb3}.pov.leon{--pv:#8a959c}.pov.phu{--pv:#8a6fb8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pov.luke{--pv:#8FD3E0}:root:not([data-theme="light"]) .pov.leon{--pv:#b4bec4}:root:not([data-theme="light"]) .pov.phu{--pv:#c3a8ec}}
+:root[data-theme="dark"] .pov.luke{--pv:#8FD3E0}:root[data-theme="dark"] .pov.leon{--pv:#b4bec4}:root[data-theme="dark"] .pov.phu{--pv:#c3a8ec}
+
+
+
+ 
+:root{--sp-clevia:#8E2238;--sp-luke:#2F4E82;--sp-leon:#4F5B68;--sp-other:#94503F;--sp-x:#9AA49F}
+:root[data-theme="dark"]{--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sp-clevia:#D4697E;--sp-luke:#8EAEE3;--sp-leon:#A9B6C4;--sp-other:#E2A894;--sp-x:#56605C}}
+.scene p.say{--sp:var(--sp-x);text-indent:0;margin:.55em 0 .55em -14px;padding-left:12px;border-left:2px solid var(--sp)}
+.scene p.say + p:not(.say){margin-top:.55em}
+.say-clevia{--sp:var(--sp-clevia)!important}.say-luke{--sp:var(--sp-luke)!important}.say-leon{--sp:var(--sp-leon)!important}.say-other{--sp:var(--sp-other)!important}
+.say .q{color:var(--ink)}
+.say:not(.say-x) .q{text-shadow:0 0 .01px var(--sp)}
+.scene p.say[data-act~="line"]{position:relative;margin:1.6em -4px 1.6em -14px;padding:1em 1.1em 1em 1.2em;border:1px solid color-mix(in srgb,var(--sp) 45%,transparent);border-left:3px solid var(--sp);
+  border-radius:3px 14px 14px 14px;background:color-mix(in srgb,var(--sp) 9%,var(--bg));box-shadow:0 10px 26px -18px color-mix(in srgb,var(--sp) 80%,#000)}
+.scene p.say[data-act~="line"] .q{font-size:1.18em;line-height:1.45;font-style:italic;color:color-mix(in srgb,var(--sp) 55%,var(--ink))}
+.scene p.say[data-act~="line"].seen{animation:lineIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lineIn{from{opacity:.2;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+ 
+:root{--pw-clevia:#8E2238;--pw-luke:#2F4E82;--pw-leon:#3E4954;--pw-riina:#7A6224;--pw-lens:#A4471E;--pw-bong:#3E3566}
+:root[data-theme="dark"]{--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pw-clevia:#D4697E;--pw-luke:#8EAEE3;--pw-leon:#B4C2D0;--pw-riina:#F0DCA8;--pw-lens:#F0956A;--pw-bong:#A49ACC}}
+.pw-clevia{--pw:var(--pw-clevia)}.pw-luke{--pw:var(--pw-luke)}.pw-leon{--pw:var(--pw-leon)}.pw-riina{--pw:var(--pw-riina)}.pw-lens{--pw:var(--pw-lens)}.pw-bong{--pw:var(--pw-bong)}
+.scene p.pw-on{position:relative;text-indent:0;margin:.7em -10px .7em -14px;padding:.35em 10px .35em 12px;border-left:3px solid var(--pw);border-radius:2px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--pw) 13%,transparent),color-mix(in srgb,var(--pw) 4%,transparent) 70%,transparent);
+  background-size:100% 100%;background-repeat:no-repeat}
+.scene p.pw-on.say{border-left-width:3px}
+.scene p.pw-flash{animation:pwSweep 1.4s var(--pwd,0s) cubic-bezier(.2,.7,.2,1) both}
+@keyframes pwSweep{
+  0%{background-size:0% 100%;border-left-color:transparent;text-shadow:none}
+  30%{background-size:100% 100%;border-left-color:var(--pw);text-shadow:0 0 14px color-mix(in srgb,var(--pw) 70%,transparent)}
+  100%{background-size:100% 100%;text-shadow:none}
+}
+.scene p.pw-on b.pw-tag{display:none}
+@media (prefers-reduced-motion: reduce){.scene p.pw-flash,.scene p.say[data-act~="line"].seen{animation:none}}
+@media (min-width:720px){
+  :root{--size:20px}
+  header.bar{padding-left:28px;padding-right:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  h1 .w,.opening .hint{animation:none}
+  header.bar,body{transition:none}
+}
+
+.cmt{margin:3.4em auto 0;max-width:34em;text-align:left}
+.cmt h2,.tg-msg h2{font-weight:300;font-style:italic;font-size:26px;margin:0 0 .2em;text-align:center}
+.cmt .sub,.tg-msg .sub{margin:0 0 1.6em;text-align:center;color:var(--soft);font-size:15px}
+.cmt .cnt{display:block;margin:.5em 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lamp);font-style:normal}
+.cmt .cnt[hidden]{display:none}
+.cmt-list{list-style:none;margin:0 0 2em;padding:0;display:flex;flex-direction:column;gap:14px}
+.cc{perspective:1200px}
+.cc .ci{position:relative;transform-style:preserve-3d}
+.cc.back .ci{transform:rotateY(180deg)}
+.cc.back{cursor:pointer}
+.cc.flip .ci{animation:ccflip .9s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes ccflip{0%{transform:rotateY(180deg)}45%{transform:rotateY(95deg) translateZ(40px) scale(1.06)}100%{transform:none}}
+.cc .cf::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--pw-clevia) 35%,transparent) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.cc.flip .cf::after{animation:ccglint 1s ease .5s both}
+@keyframes ccglint{to{transform:translateX(120%)}}
+.cc.back:hover .cb,.cc.back:focus-visible .cb{box-shadow:0 0 0 1px #7FC4D6,0 0 22px -6px #7FC4D6}
+.cc:focus-visible{outline:none}
+.cc .cb .tap{font-size:12px;letter-spacing:.06em;opacity:.55;margin-top:2px}
+.cc .cf,.cc .cb{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px}
+.cc .cf{position:relative;overflow:hidden;padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--seal) 45%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--seal) 10%,transparent),transparent 65%)}
+.cc .cf::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;background:var(--seal);opacity:.8;border-radius:0 0 2px 2px}
+.cc .cf>svg{position:absolute;right:-18px;bottom:-18px;width:96px;height:96px;fill:none;stroke:var(--seal);stroke-width:1;opacity:.13}
+.cc .cf>svg .d{fill:var(--seal);stroke:none}
+.cc .cb{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 45%,#1d3550,#0b1520 75%);border:1px solid #2a4a66;color:#9fd0de}
+.cc .cb svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.85}
+.cc .cb svg .d{fill:#D4697E;stroke:none}
+.cc .cb span{font-size:10px;letter-spacing:.32em;opacity:.7}
+.cc .cb{animation:ccbreath 3.2s ease-in-out infinite}
+@keyframes ccbreath{50%{border-color:#4f86a8}}
+.cmt .all{display:block;margin:-.6em auto 1.4em;font:inherit;font-size:14px;color:var(--lamp);background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;cursor:pointer}
+.cmt .all[hidden]{display:none}
+.cc .who{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:14px}
+.cc .seal{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--seal);color:var(--seal);font-size:14px;font-weight:600;position:relative}
+.cc .seal::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px dashed var(--seal);opacity:.45}
+.cc .who b{color:var(--ink);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc .who time{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.cc .tx{position:relative;margin:0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95em}
+.cc.me .cf{box-shadow:0 0 0 1px var(--pw-clevia),0 0 26px -6px var(--pw-clevia)}
+@media (prefers-reduced-motion: reduce){.cc.flip .ci,.cc.flip .cf::after,.cc .cb{animation:none}}
+.cmt-empty{text-align:center;color:var(--soft);font-style:italic;margin:0 0 1.6em}
+.bl-form{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:22px 20px 18px;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--pw-clevia) 50%,var(--line));
+  background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--pw-clevia) 16%,transparent),transparent 55%),radial-gradient(90% 80% at 100% 100%,color-mix(in srgb,var(--pw-luke) 13%,transparent),transparent 60%),var(--veil,transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--pw-clevia) 12%,transparent),0 18px 46px -24px rgba(0,0,0,.75),0 0 38px -18px var(--pw-clevia);transition:box-shadow .4s,border-color .4s}
+.bl-form::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,var(--pw-clevia) 20%,var(--pw-clevia) 60%,var(--pw-luke) 90%,transparent);opacity:.9}
+.bl-form:focus-within{border-color:color-mix(in srgb,var(--pw-clevia) 80%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--pw-clevia) 30%,transparent),0 18px 46px -24px rgba(0,0,0,.75),0 0 50px -14px var(--pw-clevia)}
+.bl-form .deco{position:absolute;right:-34px;top:-34px;width:150px;height:150px;z-index:-1;pointer-events:none;opacity:.16;animation:bldeco 40s linear infinite}
+.bl-form .deco svg{width:100%;height:100%;fill:none;stroke:var(--pw-clevia);stroke-width:.9}
+.bl-form .deco .d{fill:var(--pw-clevia);stroke:none}
+@keyframes bldeco{to{transform:rotate(360deg)}}
+.bl-form .k{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--pw-clevia)}
+.bl-form .k::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--pw-clevia);box-shadow:0 0 0 4px color-mix(in srgb,var(--pw-clevia) 18%,transparent),0 0 12px var(--pw-clevia);animation:bldot 2.4s ease-in-out infinite}
+@keyframes bldot{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pw-clevia) 6%,transparent),0 0 16px var(--pw-clevia)}}
+.bl-form input,.bl-form textarea{font:inherit;font-size:16px;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);border-radius:10px;padding:.7em .85em;width:100%;box-sizing:border-box;transition:border-color .25s,box-shadow .25s,background .25s}
+.bl-form input::placeholder,.bl-form textarea::placeholder{color:var(--soft);opacity:.85}
+.bl-form textarea{min-height:6.5em;resize:vertical;line-height:1.55}
+.bl-form input:focus,.bl-form textarea:focus{outline:none;border-color:var(--pw-clevia);background:color-mix(in srgb,var(--bg) 75%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--pw-clevia) 20%,transparent),0 0 18px -6px var(--pw-clevia)}
+.bl-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bl-form .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
+.bl-form .st{margin:0;font-size:14px;color:var(--soft);flex:1;transition:color .3s}
+.bl-form.ready .st{color:var(--ink)}
+.bl-form .st.ok{color:var(--pw-luke)}
+.hold{--p:0;position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;color:var(--ink);font:inherit;font-size:13px;font-weight:600;line-height:1.2;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--pw-clevia) calc(var(--p)*1turn),color-mix(in srgb,var(--pw-clevia) 34%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 41px,#000 42px);mask:radial-gradient(circle,transparent 41px,#000 42px)}
+.hold::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--pw-clevia);opacity:0;pointer-events:none}
+.bl-form.ready .hold::after{animation:blcall 1.8s ease-out infinite}
+@keyframes blcall{0%{opacity:.7;transform:scale(.94)}100%{opacity:0;transform:scale(1.25)}}
+.hold .in{position:absolute;inset:9px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pw-clevia) 34%,transparent),color-mix(in srgb,var(--pw-clevia) 12%,transparent) 70%);
+  border:1px dashed color-mix(in srgb,var(--pw-clevia) 70%,transparent);box-shadow:inset 0 0 14px -4px var(--pw-clevia);transition:transform .2s,background .3s,box-shadow .3s}
+.bl-form.ready .hold .in{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pw-clevia) 60%,transparent),color-mix(in srgb,var(--pw-clevia) 24%,transparent) 70%);box-shadow:inset 0 0 16px -2px var(--pw-clevia),0 0 22px -6px var(--pw-clevia)}
+.hold:hover .in{box-shadow:inset 0 0 18px -2px var(--pw-clevia),0 0 18px -6px var(--pw-clevia)}
+.hold.on .in{transform:scale(.92) rotate(20deg)}
+.hold:disabled{opacity:.5;cursor:default}
+.hold i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--pw-clevia);opacity:0;pointer-events:none}
+.hold.burst i{animation:hb .9s cubic-bezier(.2,.7,.3,1) forwards}
+.hold.burst i:nth-of-type(2){animation-delay:.1s;border-width:1px}
+.hold.burst i:nth-of-type(3){animation-delay:.2s;border-style:dashed}
+@keyframes hb{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion: reduce){.bl-form .deco,.bl-form .k::before,.bl-form.ready .hold::after{animation:none}}
+@media (max-width:440px){.bl-form{padding:20px 16px 16px}.hold{width:84px;height:84px}.hold::before{-webkit-mask:radial-gradient(circle,transparent 37px,#000 38px);mask:radial-gradient(circle,transparent 37px,#000 38px)}}
+.tg-msg{margin:2.6em 0 0}
+
+
+ 
+.bst-fly{position:fixed;z-index:60;width:58px;aspect-ratio:856/540;border-radius:5px;pointer-events:none;
+  background:linear-gradient(135deg,#2c3436,#101518);border:1px solid #56636a;box-shadow:0 0 18px color-mix(in srgb,var(--ice) 60%,transparent);
+  transition:transform .85s cubic-bezier(.5,0,.2,1),opacity .85s ease}
+.bst-fly::after{content:"";position:absolute;left:50%;top:44%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid #6b787d}
+.bst-pill{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:59;display:flex;align-items:center;gap:.6em;
+  padding:.55em .95em .55em .6em;border-radius:999px;background:rgba(14,22,25,.94);color:#d5d0c3;border:1px solid color-mix(in srgb,var(--ice) 55%,transparent);
+  box-shadow:0 6px 24px -8px rgba(0,0,0,.6),0 0 16px color-mix(in srgb,var(--ice) 25%,transparent);font-size:14px;line-height:1.25;text-decoration:none;
+  opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;max-width:calc(100vw - 32px)}
+.bst-pill.on{opacity:1;transform:none}
+.bst-pill svg{flex:0 0 30px;width:30px;height:30px;color:#8FD3E0}
+.bst-pill b{font-weight:600;color:#8FD3E0}
+.bst-pill small{display:block;font-size:12px;color:#87918d}
+.bst-pill.hit svg{animation:bsthit .6s ease-out}
+@keyframes bsthit{0%{transform:scale(1)}40%{transform:scale(1.25);filter:drop-shadow(0 0 8px #8FD3E0)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.bst-fly{transition:none}.bst-pill{transition:none}.bst-pill.hit svg{animation:none}}
+
+
+.tt-quick{display:block;margin:1.6em auto 0;font:inherit;font-size:13px;color:var(--soft);background:none;border:1px solid var(--line);border-radius:999px;padding:.5em 1.2em;cursor:pointer;animation:fadein 2s 2.4s both;-webkit-tap-highlight-color:transparent}
+.tt-quick b{font-weight:400;color:var(--lamp)}
+.tt-quick:hover{border-color:var(--lamp)}
+.ttq-wrap{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center}
+.ttq-wrap[hidden]{display:none}
+.ttq-shade{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .28s}
+.ttq{position:relative;width:min(100%,40rem);max-height:82vh;max-height:82svh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.85,.2,1);box-shadow:0 -12px 40px -16px rgba(0,0,0,.5)}
+.ttq-wrap.on .ttq-shade{opacity:1}.ttq-wrap.on .ttq{transform:none}
+.ttq-top{display:flex;align-items:center;justify-content:space-between}
+.ttq-top small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--lamp)}
+.ttq-x{font:inherit;font-size:16px;color:var(--soft);background:none;border:0;padding:6px 8px;cursor:pointer}
+.ttq h2{margin:.2em 0 .6em;font-weight:400;font-style:italic;font-size:22px;line-height:1.25}
+.ttq .tt-pts{margin:0;padding:0 0 0 1.3em;line-height:1.6;font-size:16px}
+.ttq .tt-pts li{margin:.35em 0;padding-left:.2em}
+.ttq .tt-pts li::marker{color:var(--lamp);font-size:.85em}
+.ttq-go{display:flex;gap:10px;margin-top:1.2em}
+.ttq-go a,.ttq-go button{flex:1;text-align:center;font:inherit;font-size:15px;padding:.75em .5em;border:1px solid var(--line);border-radius:3px;color:var(--lamp);background:none;text-decoration:none;cursor:pointer;line-height:1.3}
+.ttq-go .cur{background:var(--veil);border-color:var(--lamp)}
+@media (prefers-reduced-motion: reduce){.ttq,.ttq-shade{transition:none}.tt-quick{animation:none}}
+
+
+.dc-toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:58;transform:translate(-50%,14px);opacity:0;
+  display:flex;align-items:center;gap:.8em;padding:.5em .6em .5em 1em;border-radius:999px;max-width:calc(100vw - 32px);
+  background:rgba(14,18,22,.94);color:#dcdee0;border:1px solid color-mix(in srgb,var(--ice) 45%,transparent);
+  box-shadow:0 6px 24px -8px rgba(0,0,0,.6);font-size:14px;line-height:1.25;transition:opacity .35s,transform .35s;white-space:nowrap}
+.dc-toast.on{opacity:1;transform:translate(-50%,0)}
+.dc-toast i{flex:0 0 auto;width:9px;height:13px;background:var(--lamp);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.dc-toast button{font:inherit;font-size:13px;color:#8FD3E0;background:none;border:1px solid color-mix(in srgb,#8FD3E0 40%,transparent);border-radius:999px;padding:.35em .8em;cursor:pointer}
+.act{position:relative}
+.dc-again{position:absolute;right:2px;top:2px;z-index:3;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 70%,transparent);
+  border:1px solid var(--line);color:var(--soft);opacity:0;transform:scale(.7) rotate(-60deg);pointer-events:none;
+  transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1),color .2s,border-color .2s}
+.dc-again svg{width:16px;height:16px}
+.dc-again.on{opacity:.75;transform:none;pointer-events:auto}
+.dc-again:hover,.dc-again:focus-visible{opacity:1;color:var(--ice);border-color:color-mix(in srgb,var(--ice) 60%,transparent)}
+.dc-again.spin svg{animation:dc-spin .5s ease-in}
+@keyframes dc-spin{to{transform:rotate(-360deg)}}
+.act.dc-fresh{animation:dc-fresh 1.6s ease-out}
+@keyframes dc-fresh{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ice) 55%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+html.dc-wait main{opacity:0}
+@media (prefers-reduced-motion: reduce){.dc-again,.dc-toast{transition:none}.act.dc-fresh,.dc-again.spin svg{animation:none}}
+
+
+.act canvas,.act .dust,.gact canvas,.gact [class$="-stage"]{touch-action:none}
+
+
+.cv{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  display:flex;align-items:stretch;border-radius:999px;overflow:hidden;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid color-mix(in srgb,var(--ice) 38%,transparent);box-shadow:0 8px 28px -10px rgba(0,0,0,.65),0 0 18px -8px color-mix(in srgb,var(--ice) 60%,transparent);
+  transition:opacity .3s,transform .35s cubic-bezier(.3,1.3,.5,1);font-size:14px;line-height:1}
+.cv.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.cv a,.cv span{display:flex;align-items:center;gap:.45em;padding:0 16px;height:42px;color:var(--ink);text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.cv a:hover,.cv a:focus-visible{color:var(--lamp);background:color-mix(in srgb,var(--lamp) 10%,transparent)}
+.cv span{color:var(--soft);opacity:.55}
+.cv svg{width:15px;height:15px;flex:0 0 auto}
+.cv .mid{width:1px;padding:0;background:color-mix(in srgb,var(--ice) 30%,transparent);margin:9px 0}
+.cv .nx svg{color:var(--lamp)}
+.cv .nx.left::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--lamp);margin-left:-2px;box-shadow:0 0 8px var(--lamp)}
+html.giu-on .cv{opacity:0;pointer-events:none}
+.cw{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.cw[hidden]{display:none}
+.cw .sh{position:absolute;inset:0;background:rgba(4,8,12,.62);opacity:0;transition:opacity .25s}
+.cw.on .sh{opacity:1}
+.cw .bx{position:relative;width:min(100%,380px);padding:26px 22px 20px;border-radius:16px;text-align:center;overflow:hidden;
+  background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--lamp) 22%,transparent),transparent 60%),var(--bg);
+  border:1px solid color-mix(in srgb,var(--lamp) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--lamp) 15%,transparent),0 20px 60px -20px rgba(0,0,0,.8),0 0 40px -14px var(--lamp);
+  transform:translateY(14px) scale(.96);opacity:0;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s}
+.cw.on .bx{transform:none;opacity:1}
+.cw .rg{display:block;width:54px;height:54px;margin:0 auto 10px;fill:none;stroke:var(--lamp);stroke-width:1.2}
+.cw .rg .d{fill:var(--lamp);stroke:none}
+.cw.on .rg{animation:cwspin 9s linear infinite}
+@keyframes cwspin{to{transform:rotate(360deg)}}
+.cw .k{margin:0 0 .3em;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--lamp)}
+.cw h3{margin:0 0 .5em;font-weight:400;font-size:21px;line-height:1.3;color:var(--ink)}
+.cw .m{margin:0 0 1.3em;color:var(--soft);font-size:15px;line-height:1.55}
+.cw .bt{display:flex;flex-direction:column;gap:10px}
+.cw button,.cw .bt a{font:inherit;font-size:15px;border-radius:999px;padding:.75em 1em;cursor:pointer;text-decoration:none;line-height:1.2}
+.cw .stay{background:var(--lamp);color:#fff;border:1px solid var(--lamp);box-shadow:0 0 20px -6px var(--lamp)}
+.cw .bt a{color:var(--ink);border:1px solid var(--line);background:transparent}
+.cw .bt a:hover,.cw .bt a:focus-visible{border-color:var(--ice);color:var(--ice)}
+@media (prefers-reduced-motion: reduce){.cv,.cw .bx,.cw .sh{transition:none}.cw.on .rg{animation:none}}
+
+
+#pen{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:61;width:46px;height:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--soft);border:1px solid color-mix(in srgb,var(--pw-clevia) 45%,transparent);
+  box-shadow:0 6px 20px -8px rgba(0,0,0,.7);transition:color .25s,box-shadow .25s,transform .2s}
+#pen:active{transform:scale(.92)}
+#pen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#pen[aria-pressed="true"]{color:#fff;background:var(--pw-clevia);border-color:var(--pw-clevia);box-shadow:0 0 22px -4px var(--pw-clevia)}
+#pen .n{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--pw-clevia);color:#fff;font:600 10px/16px system-ui,sans-serif;text-align:center}
+#pen .n:empty{display:none}
+html.pen-on article p[data-pi]{cursor:text;border-radius:6px;transition:background .25s,box-shadow .25s}
+html.pen-on article p[data-pi]:active,html.pen-on article p.pen-cur{background:color-mix(in srgb,var(--pw-clevia) 9%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--pw-clevia) 9%,transparent)}
+article p.pen-has{position:relative}
+article p.pen-has::before{content:"";position:absolute;left:-14px;top:.35em;bottom:.35em;width:3px;border-radius:2px;background:var(--pw-clevia)}
+article p.pen-has.pen-note::before{background:var(--ice)}
+article p.pen-has.pen-wait::before{background:repeating-linear-gradient(var(--pw-clevia) 0 4px,transparent 4px 8px)}
+html:not(.pen-on) article p.pen-has::before{opacity:.45}
+.pen-pill{position:fixed;right:68px;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(16px);opacity:0;pointer-events:none;z-index:60;
+  padding:.55em 1.1em;border-radius:999px;background:#0b1418;color:#e8eef0;border:1px solid var(--pw-clevia);font:500 13px/1.2 system-ui,sans-serif;letter-spacing:.02em;
+  box-shadow:0 6px 24px -8px #000;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s;white-space:nowrap}
+html.pen-on .pen-pill{transform:none;opacity:1;pointer-events:auto}
+.pen-pill b{color:var(--pw-clevia);font-weight:600}
+.pen-sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s}
+.pen-sheet.on{opacity:1}
+.pen-sheet[hidden]{display:none}
+.pen-box{width:100%;max-width:40em;max-height:88vh;overflow:auto;background:#0d1417;color:#e3e7e6;border-top:2px solid var(--pw-clevia);border-radius:18px 18px 0 0;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .35s cubic-bezier(.3,1.3,.5,1);font-family:system-ui,sans-serif}
+.pen-sheet.on .pen-box{transform:none}
+:root[data-theme="light"] .pen-box{background:#f3f4f2;color:#1d2526}
+.pen-box h3{margin:0 0 .2em;font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--pw-clevia)}
+.pen-box .sub{margin:0 0 .9em;font-size:13px;opacity:.65}
+.pen-box textarea{display:block;width:100%;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:10px;background:transparent;color:inherit;
+  font:400 17px/1.6 Literata,Georgia,serif;padding:.6em .7em;resize:vertical}
+.pen-box textarea:focus{outline:none;border-color:var(--pw-clevia);box-shadow:0 0 0 3px color-mix(in srgb,var(--pw-clevia) 25%,transparent)}
+.pen-box .note{font:400 15px/1.5 system-ui,sans-serif;min-height:3.2em}
+.pen-box label{display:block;margin:1em 0 .35em;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.pen-diff{margin:.7em 0 0;padding:.6em .7em;border-radius:10px;background:color-mix(in srgb,currentColor 6%,transparent);font:400 15px/1.6 Literata,Georgia,serif}
+.pen-diff[hidden]{display:none}
+.pen-diff del{color:var(--pw-clevia);text-decoration:line-through;text-decoration-thickness:2px}
+.pen-diff del+ins{margin-left:.2em}
+.pen-diff ins{color:var(--ice);text-decoration:none;border-bottom:2px solid var(--ice)}
+.pen-row{display:flex;gap:10px;margin-top:1.1em;flex-wrap:wrap}
+.pen-row button{flex:1;min-width:7em;padding:.75em 1em;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit;font:500 15px/1 system-ui,sans-serif}
+.pen-row .go{background:var(--pw-clevia);border-color:var(--pw-clevia);color:#fff}
+.pen-row .rm{color:var(--pw-clevia)}
+.pen-row button[hidden],.pen-box [hidden]{display:none!important}
+.pen-msg{min-height:1.3em;margin:.8em 0 0;font-size:13px;opacity:.8}
+.pen-list{list-style:none;margin:0;padding:0}
+.pen-list li{padding:.7em 0;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent);font:400 14px/1.45 Literata,Georgia,serif;cursor:pointer}
+.pen-list li small{display:block;font:500 11px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pw-clevia);margin-bottom:.2em}
+.pen-list li.nt small{color:var(--ice)}
+article p.pen-pt{position:relative}
+article p.pen-pt::after{content:"";position:absolute;left:-8px;top:.35em;bottom:.35em;width:2px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 7px);opacity:.75}
+article p.pen-pt.pen-ok::after{background:var(--ice);opacity:1}
+.pen-sg{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:.7em .8em;margin:0 0 .8em}
+.pen-sg.ok{border-color:var(--ice)}
+.pen-sg .who{display:block;margin:0 0 .35em;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.pen-sg.ok .who{color:var(--ice);opacity:1}
+.pen-sg .pen-diff{margin:0}
+.pen-sg .nt{margin:.5em 0 0;font:italic 400 14px/1.5 system-ui,sans-serif;opacity:.85}
+.pen-sg .pen-row{margin-top:.7em}
+.pen-sg .pen-row button{padding:.6em .8em;font-size:14px}
+.pen-sg .yes{color:var(--ice);border-color:var(--ice)}
+.pen-sg .no{color:var(--pw-clevia)}
+.pen-mine{margin:1.2em 0 .5em;padding-top:1em;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.pen-list li.pt small{color:var(--soft)}
+.pen-list li.pt.ok small{color:var(--ice)}
+.pen-link{display:block;margin:1em 0 0;text-align:center;font:500 14px/1.4 system-ui,sans-serif;color:var(--ice)}
+@keyframes penflash{0%{box-shadow:0 0 0 0 var(--pw-clevia)}100%{box-shadow:0 0 0 14px transparent}}
+article p.pen-flash{animation:penflash .8s ease-out}
+@media (prefers-reduced-motion: reduce){.pen-sheet,.pen-box,.pen-pill{transition:none}article p.pen-flash{animation:none}}
+
+
+.song{display:flex;align-items:center;gap:12px;max-width:26rem}
+.song-btn{all:unset;box-sizing:border-box;flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--lamp);
+  border:1.5px solid color-mix(in srgb,var(--lamp) 70%,transparent);background:color-mix(in srgb,var(--lamp) 8%,transparent);-webkit-tap-highlight-color:transparent;
+  transition:background .25s,box-shadow .25s,color .25s}
+.song-btn svg{width:20px;height:20px;grid-area:1/1}
+.song-btn .i-pause{opacity:0}
+.song.on .song-btn{color:#fff;background:var(--lamp);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 14%,transparent),0 0 22px color-mix(in srgb,var(--lamp) 45%,transparent)}
+.song.on .song-btn .i-play{opacity:0}.song.on .song-btn .i-pause{opacity:1}
+.song-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.song-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.song-top{display:flex;align-items:baseline;gap:.55em;min-width:0}
+.song-k{font-size:11px;letter-spacing:.24em;color:var(--ice);font-style:normal;flex:0 0 auto}
+.song-t{font-family:"Literata","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:16px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-l{font-size:12.5px;color:var(--soft);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--soft) 40%,transparent);flex:0 0 auto;margin-left:auto}
+.song-l:hover{color:var(--lamp)}
+.song-bar{position:relative;display:block;height:14px;cursor:pointer;touch-action:none}
+.song-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.song-bar i{position:absolute;left:0;top:6px;height:2px;width:0;border-radius:2px;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.song-time{flex:0 0 auto;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+ 
+.strip{max-width:none;gap:12px;margin:0;padding:12px 4px 10px;border-top:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);border-bottom:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lamp) 7%,transparent) 30%,color-mix(in srgb,var(--lamp) 7%,transparent) 70%,transparent)}
+.strip .song-btn{width:40px;height:40px}.strip .song-btn svg{width:17px;height:17px}
+.strip .song-ph{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .song-t{font-size:15.5px}
+.strip.song-ed{border-style:dashed none solid}
+.strip.song-op{border-style:solid none dashed}
+
+</style>
+<style>
+ 
+
+ 
+@property --tint{syntax:"<color>";inherits:true;initial-value:transparent}
+html[data-ui~="b"]{--tint:transparent;transition:--tint 2.4s ease}
+html[data-ui~="b"] .ui-amb{position:fixed;inset:-10vh 0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 120% 55% at 50% 0%,var(--tint),transparent 70%),radial-gradient(ellipse 100% 45% at 50% 105%,var(--tint),transparent 70%)}
+html[data-ui~="b"] main{position:relative;z-index:1}
+html[data-ui~="b"] .opening{position:relative;align-items:center;text-align:center;justify-content:center;padding:14vh 0 8vh}
+html[data-ui~="b"] .ui-rings{position:absolute;left:50%;top:44%;width:min(118vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.55}
+html[data-ui~="b"] .ui-rings svg{width:100%;height:100%;overflow:visible}
+html[data-ui~="b"] .ui-rings g{transform-origin:50% 50%;transform-box:view-box;animation:uiSpin 90s linear infinite}
+html[data-ui~="b"] .ui-rings g.r2{animation-duration:140s;animation-direction:reverse}
+html[data-ui~="b"] .ui-rings g.r3{animation-duration:60s}
+html[data-ui~="b"] .ui-rings circle,html[data-ui~="b"] .ui-rings path{fill:none;stroke:var(--ice);stroke-width:.6}
+@keyframes uiSpin{to{transform:rotate(360deg)}}
+html[data-ui~="b"] .chapno{position:relative;font-style:normal;font-size:clamp(64px,22vw,120px);font-weight:300;line-height:1;margin:0 0 .3em;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ice) 70%,transparent);font-variant-numeric:lining-nums}
+html[data-ui~="b"] .chapno .lb{display:block;-webkit-text-stroke:0;color:var(--ice);font-size:12px;letter-spacing:.4em;text-transform:uppercase;margin-bottom:1.4em;opacity:.8}
+html[data-ui~="b"] .opening h1{position:relative;text-shadow:0 0 .6em color-mix(in srgb,var(--ice) 35%,transparent)}
+html[data-ui~="b"] .opening .hint{position:relative;letter-spacing:.3em;text-transform:uppercase;font-size:11px}
+html[data-ui~="b"] .break .ripple{display:none}
+html[data-ui~="b"] .break::before{content:"";width:22px;height:22px;border-radius:50%;border:1px solid var(--ice);opacity:.6;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--ice) 8%,transparent),0 0 18px color-mix(in srgb,var(--ice) 40%,transparent);animation:uiBeat 4s ease-in-out infinite}
+@keyframes uiBeat{50%{opacity:.25;transform:scale(.85)}}
+html[data-ui~="b"] .scene .plate canvas{-webkit-mask-image:radial-gradient(ellipse 70% 62% at 50% 50%,#000 55%,transparent);mask-image:radial-gradient(ellipse 70% 62% at 50% 50%,#000 55%,transparent)}
+html[data-ui~="b"] .end{border-top:0;position:relative}
+html[data-ui~="b"] .end::before{content:"";position:absolute;top:0;left:15%;right:15%;border-top:1px solid var(--ice);opacity:.4;box-shadow:0 0 12px var(--ice)}
+html[data-ui~="b"] .end .mark{font-style:normal;letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--ice)}
+ 
+html[data-ui~="b"] .toc-hero{position:relative;text-align:center;padding-top:calc(90px + env(safe-area-inset-top))}
+html[data-ui~="b"] .toc-hero .plate{display:none}
+html[data-ui~="b"] .toc-hero .ui-rings{top:120px}
+html[data-ui~="b"] .toc-title{position:relative;text-shadow:0 0 .5em color-mix(in srgb,var(--ice) 35%,transparent)}
+html[data-ui~="b"] .toc-sub,html[data-ui~="b"] .resume{position:relative}
+html[data-ui~="b"] .toc{border-top:0;display:grid;gap:10px}
+html[data-ui~="b"] .toc li{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--veil) 60%,transparent);transition:border-color .3s,box-shadow .3s}
+html[data-ui~="b"] .toc li:hover{border-color:var(--ice);box-shadow:0 0 18px -6px var(--ice)}
+html[data-ui~="b"] .toc a{padding:.9em 1em}
+html[data-ui~="b"] .toc .n{color:var(--ice);font-size:1.25em;font-weight:300;flex-basis:1.8em}
+html[data-ui~="b"] .toc li.read{opacity:.7}
+@media (prefers-reduced-motion: reduce){html[data-ui~="b"] .ui-rings g,html[data-ui~="b"] .break::before{animation:none}}
+
+ 
+html[data-ui~="c"]{--disp:"Literata",Georgia,serif}
+html[data-ui~="c"]:not([data-theme="dark"]){--bg:#EDEFF0;--veil:#E1E4E7;--ink:#1D2126;--soft:#626A72;--line:#C8CDD2}
+@media (prefers-color-scheme: dark){html[data-ui~="c"]:not([data-theme="light"]){--bg:#111315;--veil:#1A1D21;--ink:#DCDEE0;--soft:#8A9097;--line:#2B3035}}
+html[data-ui~="c"][data-theme="dark"]{--bg:#111315;--veil:#1A1D21;--ink:#DCDEE0;--soft:#8A9097;--line:#2B3035}
+html[data-ui~="c"] .opening{align-items:center;text-align:center}
+html[data-ui~="c"] .chapno{font-style:normal;font-variant:small-caps;letter-spacing:.32em;font-size:15px;text-transform:lowercase;color:var(--lamp)}
+html[data-ui~="c"] .chapno::before,html[data-ui~="c"] .chapno::after{content:"—";margin:0 .8em;color:var(--line)}
+html[data-ui~="c"] .opening h1{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(40px,11vw,72px);letter-spacing:-.01em}
+html[data-ui~="c"] .opening h1::after{content:"◆";display:block;font-style:normal;font-size:12px;color:var(--lamp);margin-top:.6em;opacity:.8}
+html[data-ui~="c"] .scene > p:first-of-type{text-indent:0}
+html[data-ui~="c"] .scene > p:first-of-type::first-letter{font-family:var(--disp);float:left;font-size:4.1em;line-height:.85;padding:.08em .1em 0 0;color:var(--lamp);font-weight:600}
+html[data-ui~="c"] .scene > p:first-of-type::first-line{font-variant:small-caps;letter-spacing:.06em}
+html[data-ui~="c"] .break .ripple{display:none}
+html[data-ui~="c"] .break::before{content:"⁂";font-size:20px;color:var(--soft);letter-spacing:.2em}
+html[data-ui~="c"] .end{border-top:0}
+html[data-ui~="c"] .end .mark{font-family:var(--disp);font-size:24px}
+html[data-ui~="c"] .end .mark::before{content:"◆";display:block;font-style:normal;color:var(--lamp);margin-bottom:.4em}
+html[data-ui~="c"] .toc-hero{text-align:center}
+html[data-ui~="c"] .toc-title{font-family:var(--disp);font-weight:400;font-style:italic;font-size:clamp(42px,12vw,78px);letter-spacing:-.01em}
+html[data-ui~="c"] .toc-title::after{content:"◆";display:block;font-style:normal;font-size:12px;color:var(--lamp);margin:.3em 0 .1em}
+html[data-ui~="c"] .toc{border-top:0}
+html[data-ui~="c"] .toc li{border:0}
+html[data-ui~="c"] .toc a{gap:.6em;padding:.55em 0}
+html[data-ui~="c"] .toc .n{order:3;flex:0 0 auto;font-family:var(--disp);font-size:1.15em}
+html[data-ui~="c"] .toc .t{order:1}
+html[data-ui~="c"] .toc a::after{content:"";order:2;flex:1;border-bottom:1px dotted var(--soft);transform:translateY(-.35em);opacity:.6}
+
+@keyframes uiHeard{0%{text-shadow:0 0 0 transparent}30%{text-shadow:0 0 .55em color-mix(in srgb,var(--sp) 70%,transparent)}100%{text-shadow:0 0 0 transparent}}
+
+ 
+html[data-ui~="soft"] .ui-rings{width:min(78vw,380px);opacity:.22}
+html[data-ui~="soft"] .ui-rings g{animation-duration:160s}
+html[data-ui~="soft"] .chapno{font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--ice);-webkit-text-stroke:0;margin:0 0 1em;opacity:.85}
+html[data-ui~="soft"] .chapno .lb{display:inline;font-size:inherit;letter-spacing:inherit;margin:0 .5em 0 0;opacity:1}
+html[data-ui~="soft"] .opening h1,html[data-ui~="soft"] .toc-title{text-shadow:none}
+html[data-ui~="soft"] .break::before{width:14px;height:14px;box-shadow:none;opacity:.45;animation:none}
+html[data-ui~="soft"] .toc{display:block;border-top:1px solid var(--line)}
+html[data-ui~="soft"] .toc li{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+html[data-ui~="soft"] .toc li:hover{box-shadow:none}
+html[data-ui~="soft"] .toc a{padding:.85em 0}
+html[data-ui~="soft"] .toc .n{font-size:1em}
+ 
+
+html[data-ui~="c"][data-ui~="b"] .chapno{color:var(--lamp);font-variant:normal;text-transform:uppercase;font-size:13px;letter-spacing:.38em}
+html[data-ui~="c"][data-ui~="b"] .chapno::before,html[data-ui~="c"][data-ui~="b"] .chapno::after{content:none}
+html[data-ui~="c"][data-ui~="b"] .break::before{content:""}
+html[data-ui~="c"][data-ui~="b"] .end::before{box-shadow:none}
+html[data-ui~="c"][data-ui~="b"] .end .mark{color:var(--soft);letter-spacing:0;text-transform:none;font-size:24px}
+html[data-ui~="c"][data-ui~="b"] .toc .n{color:var(--lamp)}
+
+ 
+html[data-say="g"] .scene p.say{border-left:0;margin:.6em 0;padding-left:0;text-indent:0}
+html[data-say="g"] .say .q{transition:color 1.6s ease,text-shadow 2.4s ease;color:var(--ink)}
+html[data-say="g"] .say .qm,html[data-say="g"] .say .qe{color:var(--sp);opacity:.35;transition:opacity 1.2s}
+html[data-say="g"] p.say > .q:first-child .qm{font-size:1.6em;line-height:0;position:relative;top:.26em;margin-left:-.42em;margin-right:.02em;font-weight:300}
+html[data-say="g"] .say.heard .qm,html[data-say="g"] .say.heard .qe{opacity:1}
+html[data-say="g"] .say.heard .q{animation:uiHeard 2.4s ease-out}
+html[data-say="g"] .say-x .qm,html[data-say="g"] .say-x .qe{color:var(--soft)}
+html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
+
+ 
+html body{--lamp:#B3263A}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) body{--lamp:#E2566C}}
+html[data-theme="dark"] body{--lamp:#E2566C}
+html[data-ui~="c"]{--nm-person:#A3324A;--nm-item:#3A4250;--sp-other:#6C757E}
+@media (prefers-color-scheme: dark){html[data-ui~="c"]:not([data-theme="light"]){--nm-person:#EE8E9D;--nm-item:#E6EAEE;--sp-other:#B4BCC4}}
+html[data-ui~="c"][data-theme="dark"]{--nm-person:#EE8E9D;--nm-item:#E6EAEE;--sp-other:#B4BCC4}
+html[data-ui~="c"][data-ui~="b"] .toc .n{color:var(--ice)}
+html[data-ui~="c"][data-ui~="b"] .chapno{color:var(--ice)}
+html[data-ui~="c"][data-ui~="b"] .chapno .lb{color:inherit}
+
+ 
+.tranh{margin:2.2em auto;max-width:min(100%,520px);text-align:center}
+.tranh img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 70% 64% at 50% 47%,#000 52%,transparent);mask-image:radial-gradient(ellipse 70% 64% at 50% 47%,#000 52%,transparent)}
+ 
+.tranh.giay img{-webkit-mask-image:none;mask-image:none;border-radius:3px;box-shadow:0 6px 22px rgba(40,25,10,.28)}
+
+</style>
+<script>
+
+(function () {
+  var root = document.documentElement;
+  root.setAttribute('data-ui', 'b c soft');
+  root.setAttribute('data-say', 'g');
+
+  var TINT = { night: '#1d3a52', rivernight: '#1d3a52', nighttense: '#3a1d2a', chains: '#2b3440', void: '#101c26', cave: '#1b2a2a', mine: '#26282c', shaft: '#1e2a2c', anvil: '#262a2e', stillshaft: '#101c26', shuffle: '#2e1a20', dust: '#2a2626',
+    hearth: '#5a1a24', hearthlow: '#40161e', hut: '#3a1e26', whet: '#2e2a30', dusk: '#40243a', dawn: '#40303c',
+    day: '#2a3c48', noon: '#384650', farm: '#2a3c44', paddy: '#26404a', market: '#3a2a34', street: '#33393f', run: '#3f2a2a',
+    river: '#24414a', bridge: '#2a3d44', water: '#24414a', bench: '#36403a', clinic: '#2e3f40', hall: '#33303a', store: '#302e36', room: '#33363a', clock: '#2f3540' };
+  function isDark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    try { var mx = +(localStorage.getItem('a07-max') || 0); document.querySelectorAll('.toc li').forEach(function (li) { var n = +(li.querySelector('.n') || {}).textContent; if (n && n < mx) li.classList.add('read'); }); } catch (e) {}
+
+    var chn = (location.pathname.match(/ch(\d+)\.html$/) || [])[1];
+    var op = document.querySelector('.opening'), cp = op && op.querySelector('.chapno');
+    var amb = document.createElement('div'); amb.className = 'ui-amb'; document.body.prepend(amb);
+    var rings = '<div class="ui-rings" aria-hidden="true"><svg viewBox="0 0 200 200">' +
+      '<g><circle cx="100" cy="100" r="96" stroke-dasharray="1 5"/><circle cx="100" cy="100" r="88"/></g>' +
+      '<g class="r2"><circle cx="100" cy="100" r="74" stroke-dasharray="30 8 4 8"/><path d="M100 22v10M100 168v10M22 100h10M168 100h10"/></g>' +
+      '<g class="r3"><circle cx="100" cy="100" r="56" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="40" opacity=".6"/></g></svg></div>';
+    var hero = op || document.querySelector('.toc-hero');
+    if (hero) hero.insertAdjacentHTML('afterbegin', rings);
+    if (cp && chn) cp.innerHTML = '<span class="lb">Chương</span>' + chn;
+
+    var cur = null;
+    function paint() { var c = cur ? TINT[cur] : null; root.style.setProperty('--tint', c ? 'color-mix(in srgb,' + c + (isDark() ? ' 60%' : ' 16%') + ',transparent)' : 'transparent'); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cur = e.target.getAttribute('data-sound'); paint(); } }); }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('.scene[data-sound]').forEach(function (s) { io.observe(s); });
+    addEventListener('a07-theme', paint);
+
+    document.querySelectorAll('.say .q').forEach(function (q) {
+      var h = q.innerHTML; if (h.charAt(0) === '“') h = '<span class="qm">“</span>' + h.slice(1);
+      if (h.slice(-1) === '”') h = h.slice(0, -1) + '<span class="qe">”</span>';
+      q.innerHTML = h;
+    });
+    var says = document.querySelectorAll('.scene p.say');
+    if (!('IntersectionObserver' in window)) { says.forEach(function (p) { p.classList.add('heard'); }); return; }
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('heard'); io2.unobserve(e.target); } }); }, { rootMargin: '0px 0px -38% 0px' });
+    says.forEach(function (p) { io2.observe(p); });
+  });
+})();
+
+</script>
+</head>
+<body>
+<script>(function(){try{var cn=(location.pathname.match(/ch(\d+)\.html$/)||[])[1];if(!cn||location.hash)return;
+var r=sessionStorage.getItem('a07-replay'),p=JSON.parse(localStorage.getItem('a07-pos')||'{}')[cn];
+if((r&&JSON.parse(r).ch===cn)||(p&&p.i>=3)){document.documentElement.classList.add('dc-wait');if('scrollRestoration' in history)history.scrollRestoration='manual';
+setTimeout(function(){document.documentElement.classList.remove('dc-wait')},2500)}}catch(e){}})();</script>
+<div class="progress" aria-hidden="true"></div>
+<header class="bar">
+  <button type="button" class="menu-btn" id="menu" aria-label="Mở danh sách chương và trang chủ"><span class="ic"></span>Chương 33</button>
+  <div class="tools">
+    <button type="button" id="smaller" aria-label="Chữ nhỏ hơn">A−</button>
+    <button type="button" id="bigger" aria-label="Chữ to hơn">A+</button>
+    <button type="button" id="sound" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">Nhạc</button>
+    <button type="button" id="sfx" aria-pressed="false" aria-label="Bật hoặc tắt tiếng hiệu ứng khi chạm, lật thẻ, dùng năng lực">Tiếng</button>
+    <button type="button" id="theme" aria-label="Đổi nền sáng hoặc tối">Tối</button>
+  </div>
+</header>
+<div class="drawer dr-c" id="drawer" hidden>
+  <div class="dr-shade" data-close></div>
+  <nav class="dr-panel" aria-label="Chọn chương">
+    <div class="dr-top"><span class="dr-h">Project Artos 07</span><button type="button" class="dr-x" data-close aria-label="Đóng">✕</button></div>
+    <a class="drc-next" href="ch1.html"><span class="ring" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><path d="M20 7a13 13 0 0 1 11 6" opacity=".45"/><circle cx="20" cy="20" r="7.5" stroke-dasharray="9 4"/><circle cx="20" cy="20" r="2"/></g></svg></span><small>Đọc tiếp</small><b>Chương 1</b><span class="tt"></span><span class="bar"><i></i></span></a>
+    <div class="drc-go" style="grid-template-columns:repeat(5,1fr)"><a href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><path d="M20 7a13 13 0 0 1 11 6" opacity=".45"/><circle cx="20" cy="20" r="7.5" stroke-dasharray="9 4"/><circle cx="20" cy="20" r="2"/></g></svg><span>Trang chủ</span></a><a href="tomtat.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h16l6 6v22H10z"/><path d="M26 6v6h6"/><path d="M15 17h2M20 17h7M15 23h2M20 23h7M15 29h2M20 29h5"/></g></svg><span>Tóm tắt</span></a><a href="hoso.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="18" height="24" rx="2.5" transform="rotate(-8 17 17)" opacity=".5"/><rect x="14" y="10" width="18" height="24" rx="2.5"/><circle cx="23" cy="19" r="3.6"/><path d="M17.5 30c1-3.6 3-5.4 5.5-5.4s4.5 1.8 5.5 5.4"/></g></svg><span>Hồ sơ</span></a><a href="gocnhin.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20s6-9 17-9 17 9 17 9-6 9-17 9S3 20 3 20z"/><circle cx="20" cy="20" r="5"/><path d="M27 6l4-3M13 6L9 3" opacity=".6"/></g></svg><span>Góc nhìn</span></a><a href="tacgia.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M27 6l7 7-17 17-9 2 2-9z"/><path d="M23 10l7 7"/><path d="M10 23l7 7" opacity=".5"/></g></svg><span>Tác giả</span></a></div>
+    <div class="dr-scroll"><h3 class="drc-part"><small>Phần một</small>Mở đầu</h3><div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" data-art="nhac/bia-op.jpg" aria-label="Nghe OP ただいまの鍵, Phần một · Mở đầu" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần một · Mở đầu</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><ol class="drc-toc"><li data-n="1"><a href="ch01.html"><span class="t">Thứ gì đó đã bị bỏ quên</span><span class="dots" aria-hidden="true"></span><span class="n">01</span></a></li><li data-n="2"><a href="ch02.html"><span class="t">Bảy ngày</span><span class="dots" aria-hidden="true"></span><span class="n">02</span></a></li><li data-n="3"><a href="ch03.html"><span class="t">Bữa Tiệc Đầu Tiên</span><span class="dots" aria-hidden="true"></span><span class="n">03</span></a></li></ol><div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" data-art="nhac/bia-ed.jpg" aria-label="Nghe ED 帰り道のひかり, Phần một · Mở đầu" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần một · Mở đầu</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><h3 class="drc-part"><small>Phần hai</small>Bên Kia Bức Tường</h3><div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" data-art="nhac/bia-op.jpg" aria-label="Nghe OP ただいまの鍵, Phần hai · Bên Kia Bức Tường" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần hai · Bên Kia Bức Tường</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><ol class="drc-toc"><li data-n="4"><a href="ch04.html"><span class="t">Hai mươi cái tên</span><span class="dots" aria-hidden="true"></span><span class="n">04</span></a></li><li data-n="5"><a href="ch05.html"><span class="t">Lửa bếp</span><span class="dots" aria-hidden="true"></span><span class="n">05</span></a></li><li data-n="6"><a href="ch06.html"><span class="t">Xích</span><span class="dots" aria-hidden="true"></span><span class="n">06</span></a></li><li data-n="7"><a href="ch07.html"><span class="t">Việc làng</span><span class="dots" aria-hidden="true"></span><span class="n">07</span></a></li><li data-n="8"><a href="ch08.html"><span class="t">Chỗ thứ ba</span><span class="dots" aria-hidden="true"></span><span class="n">08</span></a></li><li data-n="9"><a href="ch09.html"><span class="t">Con số trên bảng</span><span class="dots" aria-hidden="true"></span><span class="n">09</span></a></li><li data-n="10"><a href="ch10.html"><span class="t">Chợ trưa</span><span class="dots" aria-hidden="true"></span><span class="n">10</span></a></li><li data-n="11"><a href="ch11.html"><span class="t">Cổng hầm</span><span class="dots" aria-hidden="true"></span><span class="n">11</span></a></li><li data-n="12"><a href="ch12.html"><span class="t">Bên trong hầm tối</span><span class="dots" aria-hidden="true"></span><span class="n">12</span></a></li><li data-n="13"><a href="ch13.html"><span class="t">Chưa hề mở</span><span class="dots" aria-hidden="true"></span><span class="n">13</span></a></li><li data-n="14"><a href="ch14.html"><span class="t">Tiếng chuông cuối ngày</span><span class="dots" aria-hidden="true"></span><span class="n">14</span></a></li><li data-n="15"><a href="ch15.html"><span class="t">Nước giếng</span><span class="dots" aria-hidden="true"></span><span class="n">15</span></a></li><li data-n="16"><a href="ch16.html"><span class="t">Kẻ thực dụng</span><span class="dots" aria-hidden="true"></span><span class="n">16</span></a></li><li data-n="17"><a href="ch17.html"><span class="t">Hẹn gặp lại</span><span class="dots" aria-hidden="true"></span><span class="n">17</span></a></li></ol><div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" data-art="nhac/bia-ed.jpg" aria-label="Nghe ED 帰り道のひかり, Phần hai · Bên Kia Bức Tường" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần hai · Bên Kia Bức Tường</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><h3 class="drc-part"><small>Phần ba</small>Nguy hiểm rình rập</h3><div class="song strip song-op" data-song-box="op">
+    <button type="button" class="song-btn" data-song="op" data-src="nhac/op.mp3" data-title="ただいまの鍵" data-art="nhac/bia-op.jpg" aria-label="Nghe OP ただいまの鍵, Phần ba · Nguy hiểm rình rập" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần ba · Nguy hiểm rình rập</span>
+      <span class="song-top"><span class="song-k">OP</span><span class="song-t" lang="ja">ただいまの鍵</span><a class="song-l" href="hoso-nhac.html#op">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><ol class="drc-toc"><li data-n="18"><a href="ch18.html"><span class="t">Chỗ trống trên giá kiếm</span><span class="dots" aria-hidden="true"></span><span class="n">18</span></a></li><li data-n="19"><a href="ch19.html"><span class="t">Cuối tuần cậu làm gì</span><span class="dots" aria-hidden="true"></span><span class="n">19</span></a></li><li data-n="20"><a href="ch20.html"><span class="t">Tới tìm trưởng câu lạc bộ</span><span class="dots" aria-hidden="true"></span><span class="n">20</span></a></li><li data-n="21"><a href="ch21.html"><span class="t">Cho em xin nhé</span><span class="dots" aria-hidden="true"></span><span class="n">21</span></a></li><li data-n="22"><a href="ch22.html"><span class="t">Anh gì ấy nhỉ?</span><span class="dots" aria-hidden="true"></span><span class="n">22</span></a></li><li data-n="23"><a href="ch23.html"><span class="t">Phía dưới</span><span class="dots" aria-hidden="true"></span><span class="n">23</span></a></li><li data-n="24"><a href="ch24.html"><span class="t">Sau trận</span><span class="dots" aria-hidden="true"></span><span class="n">24</span></a></li><li data-n="25"><a href="ch25.html"><span class="t">Tối nay ngủ đâu</span><span class="dots" aria-hidden="true"></span><span class="n">25</span></a></li><li data-n="26"><a href="ch26.html"><span class="t">Hàng ký gửi</span><span class="dots" aria-hidden="true"></span><span class="n">26</span></a></li></ol><div class="song strip song-ed" data-song-box="ed">
+    <button type="button" class="song-btn" data-song="ed" data-src="nhac/ed.mp3" data-title="帰り道のひかり" data-art="nhac/bia-ed.jpg" aria-label="Nghe ED 帰り道のひかり, Phần ba · Nguy hiểm rình rập" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần ba · Nguy hiểm rình rập</span>
+      <span class="song-top"><span class="song-k">ED</span><span class="song-t" lang="ja">帰り道のひかり</span><a class="song-l" href="hoso-nhac.html#ed">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:30">1:30</span>
+  </div><h3 class="drc-part"><small>Phần bốn</small>Core-Function-Relic</h3><div class="song strip song-op" data-song-box="op2">
+    <button type="button" class="song-btn" data-song="op2" data-src="nhac/op2.mp3" data-title="Flight Beyond Reach" data-art="nhac/bia-op2.jpg" aria-label="Nghe OP 2 Flight Beyond Reach, Phần bốn · Core-Function-Relic" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần bốn · Core-Function-Relic</span>
+      <span class="song-top"><span class="song-k">OP 2</span><span class="song-t">Flight Beyond Reach</span><a class="song-l" href="hoso-nhac.html#op2">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:38">1:38</span>
+  </div><ol class="drc-toc"><li data-n="27"><a href="ch27.html"><span class="t">Lớp Triết</span><span class="dots" aria-hidden="true"></span><span class="n">27</span></a></li><li data-n="28"><a href="ch28.html"><span class="t">Ngoài lan can</span><span class="dots" aria-hidden="true"></span><span class="n">28</span></a></li><li data-n="29"><a href="ch29.html"><span class="t">Tiếng cánh quạt</span><span class="dots" aria-hidden="true"></span><span class="n">29</span></a></li><li data-n="30"><a href="ch30.html"><span class="t">Nói thành tiếng</span><span class="dots" aria-hidden="true"></span><span class="n">30</span></a></li><li data-n="31"><a href="ch31.html"><span class="t">Chuyện hiển nhiên</span><span class="dots" aria-hidden="true"></span><span class="n">31</span></a></li><li data-n="32"><a href="ch32.html"><span class="t">Chờ ngày xuất kho</span><span class="dots" aria-hidden="true"></span><span class="n">32</span></a></li><li data-n="33"><a href="ch33.html" aria-current="page"><span class="t">Quý khách vui lòng</span><span class="dots" aria-hidden="true"></span><span class="n">33</span></a></li></ol><div class="song strip song-ed" data-song-box="ed2">
+    <button type="button" class="song-btn" data-song="ed2" data-src="nhac/ed2.mp3" data-title="ここにいたよ" data-art="nhac/bia-ed2.jpg" aria-label="Nghe ED 2 ここにいたよ, Phần bốn · Core-Function-Relic" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.2v11.6L18 12z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h2.8v11H8zM13.2 6.5H16v11h-2.8z" fill="currentColor"/></svg></button>
+    <div class="song-meta"><span class="song-ph">Phần bốn · Core-Function-Relic</span>
+      <span class="song-top"><span class="song-k">ED 2</span><span class="song-t" lang="ja">ここにいたよ</span><a class="song-l" href="hoso-nhac.html#ed2">Lời</a></span>
+      <span class="song-bar" data-seek aria-hidden="true"><i></i></span>
+    </div>
+    <span class="song-time" data-time="1:34">1:34</span>
+  </div></div>
+  </nav>
+</div><style>.dr-c .dr-panel{width:min(88vw,380px)}
+.dr-scroll{overflow:auto;flex:1;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px 20px}
+.drc-next{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding:14px 16px 16px;margin-bottom:12px;border:1px solid color-mix(in srgb,var(--lamp) 45%,var(--line));border-radius:12px;text-decoration:none;color:var(--ink);background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,#1E4A7A 30%,transparent),transparent 60%),var(--veil)}
+.drc-next .ring{position:absolute;right:-26px;top:-26px;width:120px;height:120px;color:#4F86C6;opacity:.35}
+.drc-next .ring svg{width:100%;height:100%}
+.drc-next small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--lamp)}
+.drc-next b{font-weight:400;font-size:13px;color:var(--soft);margin-top:4px}
+.drc-next .tt{font-style:italic;font-size:21px;line-height:1.2;position:relative}
+.drc-next .bar{display:block;height:2px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
+.drc-next .bar i{display:block;height:100%;background:var(--lamp)}
+.drc-go{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 6px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.drc-go.c3{grid-template-columns:repeat(3,1fr)}
+.drc-go a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 2px 8px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:12px;line-height:1.15;text-align:center;background:var(--veil)}
+.drc-go a:hover{border-color:var(--lamp)}
+.drc-go svg{width:24px;height:24px;color:var(--lamp)}
+.drc-part{margin:18px 0 6px;font-weight:400;font-style:italic;font-size:19px;color:var(--ink);text-align:center}
+.drc-part small{display:block;font-style:normal;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-bottom:2px}
+.drc-part::after{content:"◆";display:block;font-style:normal;font-size:9px;color:var(--lamp);opacity:.7;margin-top:6px}
+.drc-toc{list-style:none;margin:0;padding:0}
+.drc-toc a{display:flex;align-items:baseline;gap:6px;padding:8px 2px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.35}
+.drc-toc .t{flex:0 1 auto}
+.drc-toc .dots{flex:1 1 20px;min-width:20px;border-bottom:1px dotted var(--soft);opacity:.55;transform:translateY(-4px)}
+.drc-toc .n{font-variant-numeric:tabular-nums;color:var(--soft);font-size:.85em}
+.drc-toc li.read .n{color:var(--lamp)}
+.drc-toc li.ahead .t{color:var(--soft)}
+.drc-toc li.mid .n::before{content:"";display:inline-block;width:7px;height:10px;margin-right:6px;background:var(--lamp);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.drc-toc a[aria-current]{background:color-mix(in srgb,var(--lamp) 12%,transparent);border-radius:6px;padding-left:8px;padding-right:8px}
+.drc-toc a[aria-current] .t{color:var(--lamp)}
+.drc-toc a[aria-current] .dots{border-color:var(--lamp)}
+
+.song{display:flex;align-items:center;gap:12px;max-width:26rem}
+.song-btn{all:unset;box-sizing:border-box;flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--lamp);
+  border:1.5px solid color-mix(in srgb,var(--lamp) 70%,transparent);background:color-mix(in srgb,var(--lamp) 8%,transparent);-webkit-tap-highlight-color:transparent;
+  transition:background .25s,box-shadow .25s,color .25s}
+.song-btn svg{width:20px;height:20px;grid-area:1/1}
+.song-btn .i-pause{opacity:0}
+.song.on .song-btn{color:#fff;background:var(--lamp);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 14%,transparent),0 0 22px color-mix(in srgb,var(--lamp) 45%,transparent)}
+.song.on .song-btn .i-play{opacity:0}.song.on .song-btn .i-pause{opacity:1}
+.song-btn:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.song-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.song-top{display:flex;align-items:baseline;gap:.55em;min-width:0}
+.song-k{font-size:11px;letter-spacing:.24em;color:var(--ice);font-style:normal;flex:0 0 auto}
+.song-t{font-family:"Literata","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;font-size:16px;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-l{font-size:12.5px;color:var(--soft);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--soft) 40%,transparent);flex:0 0 auto;margin-left:auto}
+.song-l:hover{color:var(--lamp)}
+.song-bar{position:relative;display:block;height:14px;cursor:pointer;touch-action:none}
+.song-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--soft) 30%,transparent)}
+.song-bar i{position:absolute;left:0;top:6px;height:2px;width:0;border-radius:2px;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 60%,transparent)}
+.song-time{flex:0 0 auto;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+ 
+.strip{max-width:none;gap:12px;margin:0;padding:12px 4px 10px;border-top:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);border-bottom:1px solid color-mix(in srgb,var(--lamp) 34%,transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lamp) 7%,transparent) 30%,color-mix(in srgb,var(--lamp) 7%,transparent) 70%,transparent)}
+.strip .song-btn{width:40px;height:40px}.strip .song-btn svg{width:17px;height:17px}
+.strip .song-ph{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .song-t{font-size:15.5px}
+.strip.song-ed{border-style:dashed none solid}
+.strip.song-op{border-style:solid none dashed}
+
+.drc-toc+.strip{margin-top:6px}
+.dr-c .strip{padding:9px 2px 8px}
+.dr-c .strip .song-btn{width:34px;height:34px}.dr-c .strip .song-btn svg{width:15px;height:15px}
+.dr-c .strip .song-ph{font-size:10px;letter-spacing:.16em}
+.dr-c .strip .song-t{font-size:14.5px}
+.dr-c .strip .song-l{font-size:12px}</style>
+<main>
+  <div class="opening">
+    <p class="chapno">Chương 33</p>
+    <h1><span class="w" style="animation-delay:0.15s">Quý</span> <span class="w" style="animation-delay:0.33s">khách</span> <span class="w" style="animation-delay:0.51s">vui</span> <span class="w" style="animation-delay:0.69s">lòng</span></h1>
+    <p class="hint">Cuộn xuống để đọc</p>
+    <button type="button" class="tt-quick" id="ttq" aria-haspopup="dialog">Quên chương trước? <b>Xem nhanh</b></button>
+  </div>
+  <div class="ttq-wrap" id="ttq-box" hidden><div class="ttq-shade" data-ttq-x></div>
+<section class="ttq" role="dialog" aria-modal="true" aria-labelledby="ttq-h">
+  <div class="ttq-top"><small>Tóm tắt chương 32</small><button type="button" class="ttq-x" data-ttq-x aria-label="Đóng">✕</button></div>
+  <h2 id="ttq-h">Chờ ngày xuất kho</h2>
+  <ol class="tt-pts"><li>Sáng thứ Sáu, con chó Gorudo lại nằm ở bậc cổng như cũ. Trên đường đưa Clevia đi học, Luke kể điều anh thấy hôm thứ Tư: lúc thầy Gerald quay lên màn chiếu, cái bóng dưới chân thầy lại quay đầu về phía anh.</li><li>Luke đoán thầy biết anh thấy được cái bóng, và câu “thứ Hai lại vào nghe” không phải lời mời mà là lời thách. Anh chưa biết có vào hay không. Lần này anh tự kể ra, vì giấu người khác cho tốt cho họ thì anh đã làm một lần rồi.</li><li>Nipharie nhắn rủ Clevia đi xem Vesper diễn tối Chủ nhật, gửi kèm ảnh poster. Clevia nói dối là về quê; Nipharie nhớ quê cô xa, cô lại phải bịa thêm là mẹ ốm. Chiều về, cô thấy đúng gương mặt ấy trên tấm biển quảng cáo ở ngã tư.</li><li>Thứ Bảy, Clevia sang phòng câu lạc bộ ngồi với Luke và Leon. Ba giờ chiều, lịch đầu tiên của cô tới thẳng trong đầu: thứ Hai, bảy giờ kém mười sáng, cấp A, kèm lời khuyến cáo hãy ở một mình hoặc ở cùng người như mình. Cô thấy mình như món hàng đã qua kiểm duyệt, chờ ngày xuất kho.</li><li>Nghe “cấp A”, mặt Luke tái đi rồi anh bảo “Không sao”. Leon nói cấp ấy cao hơn cái làng hai bậc.</li><li>Lịch rơi ngay trước giờ lớp Triết. Luke quyết vẫn vào lớp, để thầy không đoán ra có chuyện và để anh nhìn được thầy trong lúc Clevia vắng. Sáng thứ Hai Clevia sẽ ở phòng câu lạc bộ với Leon.</li><li>Luke dặn Clevia mấy điều chung về ảo cảnh cấp cao: người tử tế quá thì để ý thêm, đừng để ai biết năng lực, mở được chưa chắc đã nên mở, luật thì đọc kỹ. Leon thêm: trong đó đừng tin ai, nhất là người tử tế.</li><li>Gần một giờ sáng, Leon tỉnh dậy, thấy Luke ngồi đọc lại quyển giáo trình Triết cũ dưới ánh đèn điện thoại.</li></ol>
+  <div class="ttq-go"><a href="tomtat.html#ch32">Mọi tóm tắt</a><button type="button" class="cur" data-ttq-x>Đọc tiếp chương 33</button></div>
+</section></div>
+  <article>
+<section class="scene">
+<p data-pi="0">Sáu giờ ba mươi lăm, phòng câu lạc bộ vẫn còn tối một nửa.</p>
+<p data-pi="1">Nắng chưa lên tới tầng hai. Ngoài lan can trời mới hửng một màu xám nhạt, dưới sân có tiếng chổi tre của bác lao công quét lá, rẹt, rẹt, đều như tiếng ai đó thở chậm. Mấy tấm đệm hôm thứ Bảy dựng nghiêng cho khô giờ đã được trải lại xuống sàn, xếp ngay ngắn thành một ô vuông lớn. <span class="nm nm-person first">Clevia</span> ngồi ở mép ô vuông ấy, hai tay ôm đầu gối, cái ba lô để dưới chân. Cô không biết mình mang ba lô theo làm gì. Sáng nay lúc ra khỏi phòng trọ, tay cô cứ thế xếp sách vở vào như mọi buổi sáng, cài khoá, đeo lên vai, rồi tới lúc ngồi xuống đây mới chợt nghĩ ra là chẳng có quyển nào trong đó cô sẽ mở.</p>
+<p data-pi="2"><span class="nm nm-person first">Luke</span> đứng ở cửa, giày đã xỏ, cặp sách đeo một bên vai.</p>
+<p data-pi="3" class="say say-luke" data-name="Luke"><span class="q">“<span class="nm nm-person first">Leon</span>, trong túi nilon có hai cái bánh mì.”</span> Anh nói. <span class="q">“Một cái pa tê, một cái trứng. Cậu ăn cái nào thì ăn, để lại cái kia.”</span></p>
+<p data-pi="4" class="say say-leon" data-name="Leon"><span class="q">“Ừ.”</span> <span class="nm nm-person">Leon</span> nói.</p>
+<p data-pi="5" class="say say-luke" data-name="Luke"><span class="q">“Trưa nay anh mua cơm gà nhé.”</span> <span class="nm nm-person">Luke</span> quay sang <span class="nm nm-person">Clevia</span>. <span class="q">“Hôm trước em bảo cơm gà dưới căng tin ăn được mà.”</span></p>
+<p data-pi="6" class="say say-clevia" data-name="Clevia"><span class="q">“Vâng.”</span> Cô nói. Rồi thấy chữ ấy trơ trọi quá, cô nói thêm. <span class="q">“Anh mua cho em ít nước chấm thôi ạ.”</span></p>
+<p data-pi="7" class="say say-luke" data-name="Luke"><span class="q">“Ừ, ít nước chấm.”</span></p>
+<p data-pi="8">Anh nói thế, rồi đứng đó thêm một lúc. <span class="nm nm-person">Clevia</span> chờ anh nói tiếp, chờ một câu dặn, một câu “đọc kỹ nhé”, hay chí ít là một câu “đừng sợ”. Nhưng <span class="nm nm-person">Luke</span> chỉ đưa tay lên xoa gáy, nhìn quanh phòng một vòng như người kiểm tra xem mình có quên gì không, nhìn cái giá kiếm, nhìn túi bánh mì trên bậu cửa sổ, nhìn cô. Rồi anh gật đầu với cô một cái, rất khẽ.</p>
+<p data-pi="9" class="say say-x"><span class="q">“Anh đi đây.”</span></p>
+<p data-pi="10">Cô nghe tiếng chân anh xuống cầu thang. Không dừng ở chiếu nghỉ như những tối đưa cô về. Đi một mạch xuống tận dưới, rồi tắt.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="11">Sáu giờ bốn mươi lăm, giảng đường C2 không có ai.</p>
+<p data-pi="12"><span class="nm nm-person">Luke</span> đẩy cửa bước vào, và anh biết mình nghĩ sai ngay từ bước chân đầu tiên.</p>
+<p data-pi="13">Thầy <span class="nm nm-person nm-gerald first">Gerald</span> đứng cạnh cửa sổ.</p>
+<p data-pi="14">Ông đứng quay nửa người ra ngoài, một tay cầm cốc giấy, tay kia đút túi quần, áo sơ mi xanh nhạt là phẳng, ống tay xắn gọn tới khuỷu. Nắng sớm chưa vào tới phòng, chỉ có ánh đèn huỳnh quang trên trần, trắng và đều, rọi xuống mấy chục dãy ghế trống trơn. Nghe tiếng cửa, ông quay lại.</p>
+<p data-pi="15" class="say say-other"><span class="q">“À, <span class="nm nm-person">Luke</span>.”</span> Ông nói, giọng chẳng có gì lạ, như người ta chào một sinh viên quen mặt ngoài hành lang. <span class="q">“Tới sớm nhỉ.”</span></p>
+<p data-pi="16" class="say say-x"><span class="q">“Dạ. Em quen dậy sớm ạ.”</span></p>
+<p data-pi="17" class="say say-x"><span class="q">“Tốt. Ngồi đâu cũng được, hôm nay chưa ai giành chỗ đâu.”</span></p>
+<p data-pi="18">Ông cười, nhấp một ngụm nước trong cốc giấy, rồi lại quay ra cửa sổ. <span class="nm nm-person">Luke</span> đi xuống dãy giữa. Anh chọn hàng thứ năm, không gần quá, không xa quá, đủ để nhìn thấy bục giảng mà không phải ngẩng cổ. Anh ngồi xuống, đặt cặp sách lên cái ghế bên cạnh, cái ghế sát lối đi.</p>
+<p data-pi="19">Rồi anh nhìn xuống sàn.</p>
+<p data-pi="20">Cái bóng của thầy nằm dưới chân cửa sổ, thu lại thành một vũng sẫm quanh chân ông dưới ánh đèn trần, nhưng vẫn đủ rõ hình người. Nó đứng quay nửa người ra ngoài, y như thầy. Một bên tay của nó đưa lên ngang miệng, y như thầy. <span class="nm nm-person">Luke</span> nhìn nó lâu tới mức mắt anh bắt đầu cay. Nó không quay đầu. Nó không nhúc nhích lệch đi chút nào. Nó chỉ là một cái bóng của một người đàn ông đứng uống nước bên cửa sổ, không hơn, không kém.</p>
+<p data-pi="21">Không có gì cả. Và <span class="nm nm-person">Luke</span> thấy cái không có gì ấy còn khó chịu hơn cả sáng thứ Tư.</p>
+<p data-pi="22">Ở cạnh cửa sổ, thầy <span class="nm nm-person nm-gerald">Gerald</span> liếc về phía dãy giữa. Ánh mắt ông lướt qua <span class="nm nm-person">Luke</span>, dừng lại một nhịp rất ngắn ở cái cặp sách đặt trên ghế bên cạnh, rồi lướt đi.</p>
+<p data-pi="23">Ông không hỏi gì.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="24">Sáu giờ bốn mươi chín.</p>
+<p data-pi="25"><span class="nm nm-person">Clevia</span> nhìn cái đồng hồ treo trên tường phòng tập, cái đồng hồ tròn mặt trắng đã ố vàng, kim giây kêu tích tích, đi hơi giật. Cô nhìn nó suốt từ lúc <span class="nm nm-person">Luke</span> đi, nhìn tới mức thuộc cả chỗ kim giây hơi khựng lại mỗi lần đi qua số chín.</p>
+<p data-pi="26"><span class="nm nm-person">Leon</span> ngồi ở ngưỡng cửa ra lan can. Anh ta ngồi ngay trên bậc cửa, một chân co, một chân duỗi ra ngoài, lưng tựa vào khung cửa, quay nửa người ra phía sân. Từ chỗ cô ngồi chỉ thấy được nửa bên mặt anh ta và cái mũ hoodie kéo sụp. Lúc <span class="nm nm-person">Luke</span> vừa đi, anh ta đứng dậy ra ngồi đó mà không nói gì, và phải một lúc sau cô mới hiểu ra vì sao. Cái lịch trong đầu cô khuyên cô ở một mình, hoặc ở cùng người giống cô. <span class="nm nm-person">Leon</span> giống cô, anh ta cứ ngồi trong phòng cũng chẳng sao. Vậy mà anh ta vẫn ra ngồi ngoài ngưỡng cửa, quay nửa lưng lại, như để cô khỏi phải ngượng vì có người nhìn, mà cũng chẳng đi đâu xa.</p>
+<p data-pi="27">Cái bánh mì trứng vẫn còn nguyên trong túi nilon. Cái pa tê thì <span class="nm nm-person">Leon</span> đã ăn hết.</p>
+<p data-pi="28">Kim phút nhích thêm một vạch. <span class="nm nm-person">Clevia</span> nghe tim mình đập lên tận cổ họng. Cô hé miệng.</p>
+<p data-pi="29" class="say say-x"><span class="q">“Anh <span class="nm nm-person">Leon</span>, nếu như em…”</span></p>
+<p data-pi="30" class="say say-leon" data-name="Leon"><span class="q">“Ra thì ngồi yên đấy.”</span> <span class="nm nm-person">Leon</span> nói.</p>
+<p data-pi="31">Anh ta nói trước khi cô kịp nói hết, mắt vẫn nhìn ra sân.</p>
+<p data-pi="32" class="say say-x"><span class="q">“Đừng đứng dậy vội.”</span></p>
+<p data-pi="33"><span class="nm nm-person">Clevia</span> ngậm miệng lại. Cô muốn hỏi vì sao, muốn hỏi ra là ra lúc nào, ra rồi thì sẽ thế nào. Nhưng câu ấy của anh ta nghe chẳng giống một lời dặn chút nào, nghe như người ta nói chuyện ngày mai trời mưa, cứ như ra là chuyện đương nhiên, chỉ có đứng dậy vội là chuyện cần phải nhắc.</p>
+<p data-pi="34">Cô gật đầu, dù anh ta chẳng nhìn thấy.</p>
+<p data-pi="35"><em>Tích.</em></p>
+<p data-pi="36"><em>Tích.</em></p>
+<p data-pi="37">Dưới sân, tiếng chổi tre đã thôi.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="38">Ở giảng đường C2, <span class="nm nm-person">Luke</span> nhìn lên cái đồng hồ trên tường phía sau bục giảng. Kim phút vừa chạm vạch thứ mười.</p>
+<p data-pi="39">Anh đặt bàn tay lên cái cặp sách trên ghế bên cạnh, và để yên tay ở đó.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="40">Lần này cô đứng.</p>
+<p data-pi="41">Đó là điều đầu tiên <span class="nm nm-person">Clevia</span> nhận ra, trước cả ánh sáng, trước cả mùi. Không có cái lạnh dưới đầu gối, không có đất nện dưới lòng bàn tay. Cô đang đứng thẳng, hai chân đặt trên một thứ gì đó mềm và dày, mềm tới mức gót giày lún xuống một chút. Một vòng sáng màu lạnh quanh người cô đang nhạt dần, giống hệt lần trước, giống tới mức cô thấy buồn nôn.</p>
+<p data-pi="42">Thảm. Cô đang đứng trên thảm.</p>
+<p data-pi="43">Rồi mùi tới. Mùi nước hoa xịt phòng, ngọt và gắt, cái mùi người ta vẫn ngửi thấy ở sảnh mấy khách sạn sang, xịt nhiều tới mức che hết mọi mùi khác. Bên dưới lớp ngọt ấy có một mùi gì đó cũ cũ, như mùi vải rèm lâu ngày không ai giặt.</p>
+<p data-pi="44">Cô ngẩng lên.</p>
+<p data-pi="45">Căn sảnh có sáu cạnh. Cô đếm được ngay, vì mỗi cạnh là một bức tường ốp gỗ sẫm màu, và mỗi bức tường lại mở ra một hành lang dài hun hút. Sáu hành lang, sáu tấm thảm trải dài vào trong, mỗi tấm một màu: đỏ thẫm, xanh lục, vàng nghệ, xanh lam, tím than, và một màu xám nhạt như tro. Trên trần treo một chùm đèn pha lê lớn, sáng, nhưng thứ ánh sáng của nó không ấm, cứ vàng vọt như đèn trong một tấm ảnh cũ.</p>
+<p data-pi="46">Giữa sảnh có một cái khung bằng đồng, cao tới ngang ngực cô, cũng sáu cạnh, chia thành sáu ô trống. Mỗi ô vừa bằng một tấm thẻ. Đồng đánh bóng sáng loáng, không một vết xước, như chưa từng có ai chạm vào.</p>
+<p data-pi="47">Phía sau cái khung là quầy lễ tân. Mặt quầy bằng đá hoa cương, bóng tới mức soi được cả chùm đèn trên trần. Không có ai đứng sau quầy. Chỉ có một cái chuông bấm nhỏ màu bạc đặt ngay ngắn chính giữa, loại chuông mà khách đến thì đập tay lên cho nó kêu “kinh” một tiếng gọi người ra. Sau lưng quầy, trên bức tường gỗ, là một cái đồng hồ rất lớn.</p>
+<p data-pi="48"><span class="nm nm-person">Clevia</span> nhìn cái đồng hồ ấy lâu hơn những thứ khác. Mặt nó chỉ có sáu con số. Một ở chỗ đáng lẽ là số hai, hai ở chỗ số bốn, và cứ thế, sáu nằm chễm chệ ở trên cùng, chỗ của số mười hai. Chỉ có một cái kim, đang chỉ thẳng vào số sáu. Kim không chạy, hoặc chạy chậm tới mức cô không nhìn ra.</p>
+<p data-pi="49">Rồi cô mới nhìn thấy người.</p>
+<p data-pi="50">Họ hiện ra cùng lúc với cô, rải rác khắp sảnh, mỗi người một vòng sáng đang tan, như những vết loang trên mặt nước. Một người đàn ông mặc vest chỉnh tề, tay theo thói quen sờ vào túi áo ngực, sờ mãi không thấy gì. Một người phụ nữ ngoài ba mươi, mặc bộ đồ ngủ vải bông in hoa, ngồi sụp xuống ghế bành bọc nhung ở góc sảnh, tay cứ quờ sang bên cạnh, ngoái lại tìm, như vừa có thứ gì tuột khỏi tay mình. Hai cậu con trai giống nhau như đúc đứng sát cạnh nhau tới mức vai chạm vai. Một người phụ nữ mặc áo blouse trắng, đứng chết trân giữa thảm như người vừa bị ai đẩy ra sân khấu.</p>
+<p data-pi="51">Mười một người. Cô đếm hai lần. Tính cả cô là mười hai.</p>
+<p data-pi="52">Không ai la hét. <span class="nm nm-person">Clevia</span> để ý thấy điều ấy trước tiên, rồi mới thấy lạ vì sao mình để ý. Lúc vào cái làng, cô hiện ra một mình giữa đường đất, và cô nhớ mình đã run tới mức không đứng dậy nổi. Còn ở đây, phần lớn bọn họ chỉ đứng yên, nhìn quanh một lượt, rồi thở ra một hơi rất dài, như người vừa xuống xe ở một bến quen.</p>
+<p data-pi="53" class="say say-x"><span class="q">“Lại nữa à.”</span> Một cậu trai tóc nhuộm vàng chóe, áo phông in hình con khủng long, vươn vai, xoay cổ kêu răng rắc. <span class="q">“Sáng thứ Hai luôn, mệt ghê. Em mới ngủ được có ba tiếng.”</span></p>
+<p data-pi="54">Chẳng ai đáp cậu ta.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="55"><span class="nm nm-person">Clevia</span> thấy tấm biển trước khi kịp nghĩ phải tìm nó.</p>
+<p data-pi="56">Nó treo trên cột gỗ cạnh quầy lễ tân, một tấm biển bằng đồng như mấy tấm biển ghi giờ mở cửa người ta vẫn gắn ở sảnh khách sạn. Chữ khắc chìm, sơn đen, nét chữ cong cong kiểu cách. Cô bước lại gần. Mấy bước chân trên thảm không phát ra tiếng nào.</p>
+<p data-pi="57">NỘI QUY</p>
+<p data-pi="58"><em>Quý khách vui lòng hoàn trả đủ sáu thẻ phòng trước giờ trả phòng.</em></p>
+<p data-pi="59"><em>Trân trọng cảm ơn quý khách.</em></p>
+<p data-pi="60">Chỉ có thế.</p>
+<p data-pi="61"><span class="nm nm-person">Clevia</span> đọc một lần. Rồi cô nhớ tới <span class="nm nm-person">Luke</span> ngồi xếp bằng giữa sàn gỗ, ngón tay cái miết lên đầu băng dính, nói <em>đọc kỹ, đọc hai lần</em>, và cô đọc lại lần nữa, chậm, từng chữ một, như hồi tiểu học cô giáo bắt đọc to từng chữ một trước lớp.</p>
+<p data-pi="62"><em>Quý khách vui lòng hoàn trả đủ sáu thẻ phòng trước giờ trả phòng.</em></p>
+<p data-pi="63">Sáu thẻ phòng, sáu ô trên cái khung đồng. Cái đó thì cô hiểu. Giờ trả phòng chắc là cái kim kia chạy hết một vòng. Cái đó cô cũng đoán được.</p>
+<p data-pi="64">Chỉ có chữ “hoàn trả” là cô thấy cứ cấn cấn. Hoàn trả là trả lại, mà trả lại thì phải là thứ của người ta, người ta đưa cho mình trước. Nhưng chưa ai đưa cho cô tấm thẻ nào cả. Cô còn chưa thấy mặt mũi cái thẻ phòng ấy ra sao. Thế mà tấm biển nói như thể cô đã cầm nó, đã mượn nó, và giờ đến lúc phải đem trả.</p>
+<p data-pi="65">Còn “trả phòng” nữa. Cô nhìn chữ ấy lâu hơn một chút. Ở khách sạn thì trả phòng là đến giờ đi về. Ai cũng biết thế. Cô cũng chẳng hiểu sao mình lại phải nhìn nó lâu như vậy.</p>
+<p data-pi="66">Cô đứng thêm một lúc, nhưng tấm biển chẳng nói thêm gì nữa. Nó chỉ treo đó, sáng bóng, lịch sự, cảm ơn quý khách.</p>
+<p data-pi="67">Người đàn ông mặc vest đã đứng sau lưng cô từ lúc nào. Ông ta đọc tấm biển, môi mấp máy theo từng chữ, tay vẫn mân mê cái túi áo ngực trống không.</p>
+<p data-pi="68" class="say say-other"><span class="q">“Quý khách vui lòng hoàn trả.”</span> Ông ta lẩm bẩm. <span class="q">“Quý khách… Vậy là mỗi người à?”</span></p>
+<p data-pi="69">Không ai trả lời ông ta. <span class="nm nm-person">Clevia</span> cũng không. Cô nghĩ biển nào ở khách sạn chẳng gọi người ta là quý khách. Ông ta đọc lại thêm một lần nữa, rồi lặng lẽ bỏ đi, vừa đi vừa gật gù như người vừa hiểu ra điều gì đó.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="70" class="say say-x"><span class="q">“Mọi người ơi.”</span></p>
+<p data-pi="71">Giọng nói ấy trầm và ấm, không to, nhưng cả sảnh đều quay lại.</p>
+<p data-pi="72">Người lên tiếng là một người đàn ông tầm bốn mươi tuổi, dáng cao, tóc cắt ngắn đã điểm vài sợi bạc ở thái dương, mặc áo len cổ lọ màu than, trông như một thầy giáo dạy văn đi dạo buổi sáng. Ông ta đứng cạnh cái khung đồng, một tay đặt hờ lên mép khung, nhưng không chạm hẳn vào. Đứng sau ông ta một bước là hai người nữa. Một người phụ nữ gầy, tóc búi gọn sau gáy, đeo kính gọng mảnh, mắt đang nhìn tấm Nội quy chứ không nhìn ai. Một gã đàn ông to con, vai rộng gần gấp đôi người thường, hai tay buông thõng, mặt chẳng có biểu cảm gì.</p>
+<p data-pi="73">Ba người ấy hiện ra cách xa nhau, <span class="nm nm-person">Clevia</span> nhớ thế. Vậy mà mới chớp mắt, họ đã đứng thành một nhóm.</p>
+<p data-pi="74" class="say say-other"><span class="q">“Tôi là Lucian.”</span> Người đàn ông nói. <span class="q">“Đây là Liesel, còn đây là Gaius. Ba chúng tôi đi cùng nhau. Tôi đoán chắc trong này có nhiều người đã quen chuyện rồi, nhưng chắc cũng có người chưa quen, nên tôi xin phép nói vài câu cho mọi người đỡ bỡ ngỡ, được không?”</span></p>
+<p data-pi="75">Không ai phản đối. Cậu trai áo khủng long khoanh tay, nhún vai một cái, như muốn bảo “tuỳ”.</p>
+<p data-pi="76" class="say say-other"><span class="q">“Sáu hành lang, sáu ô.”</span> Lucian chỉ tay về phía sáu tấm thảm màu, rồi chỉ xuống cái khung. <span class="q">“Tôi nghĩ mỗi hành lang sẽ giữ một tấm thẻ phòng. Nội quy chỉ bảo trả đủ sáu thẻ, vậy thì mình chia nhau ra, mang đủ sáu tấm về đây trước khi kim chạy hết một vòng là xong. Mười hai người, sáu hành lang, vậy mỗi hành lang hai người là vừa đẹp. Hai người thì có người trông lưng cho nhau. Đi một mình trong mấy chỗ như thế này dễ gặp chuyện lắm.”</span> Ông ta dừng lại một chút, nhìn quanh một vòng, mắt dừng lại ở từng người một, như đang ghi nhớ mặt. <span class="q">“Còn ai đã có người quen đi cùng thì cứ đi với nhau. Ai chưa có thì tôi xếp giúp. Mọi người thấy thế nào?”</span></p>
+<p data-pi="77">Ông ta nói chậm, rõ, không thừa một chữ nào. Giọng ông ta có cái vẻ khiến người ta muốn gật đầu ngay, cái vẻ của một người đã đứng ra cầm trịch nhiều lần tới mức chẳng cần phải cố.</p>
+<p data-pi="78">Hai cậu sinh đôi nhìn nhau rồi cùng gật. Người đàn ông mặc vest gật theo. Người phụ nữ ngồi ở ghế bành vẫn còn ngoái lại tìm, chỉ gật theo mọi người, chẳng biết đã nghe rõ chưa.</p>
+<p data-pi="79"><span class="nm nm-person">Clevia</span> không gật. Cô không lắc đầu. Cô chỉ đứng yên cạnh cái cột treo tấm Nội quy, và cô nghe thấy giọng <span class="nm nm-person">Leon</span> trong đầu mình, đều đều, chẳng lên chẳng xuống. <em>Nhất là người tử tế.</em></p>
+<p data-pi="80">Lucian nhìn thấy cô. Ông ta bước lại gần, không vội, dừng cách cô chừng ba bước, cái khoảng cách vừa đủ để người ta không thấy bị dồn.</p>
+<p data-pi="81" class="say say-other"><span class="q">“Em đi một mình à?”</span> Ông ta hỏi. Rồi ông ta mỉm cười, nụ cười hiền lành, khoé mắt có mấy nếp nhăn nhỏ. <span class="q">“Lần đầu vào ảo cảnh cấp cao phải không?”</span></p>
+<p data-pi="82"><span class="nm nm-person">Clevia</span> nhìn ông ta. Cô nghĩ tới <span class="nm nm-person">Luke</span> bảo <em>ai hỏi thì nói ít thôi</em>.</p>
+<p data-pi="83" class="say say-clevia" data-name="Clevia"><span class="q">“Dạ.”</span> Cô nói.</p>
+<p data-pi="84" class="say say-x"><span class="q">“Đừng lo quá.”</span> Lucian nói. <span class="q">“Cứ bình tĩnh, có gì không hiểu thì hỏi anh. Mấy chỗ thế này đáng sợ nhất là lúc mới vào thôi, quen rồi thì cũng như đi làm.”</span></p>
+<p data-pi="85">Ông ta gật đầu với cô, rồi quay đi, bước sang phía người phụ nữ mặc áo blouse trắng vẫn còn đứng chết trân giữa thảm. Cô ấy còn trẻ, chắc chỉ hơn <span class="nm nm-person">Clevia</span> vài tuổi, tóc xổ ra rối bù như vừa tháo chun mà chưa kịp chải, trên túi ngực áo thêu chỉ xanh đúng một chữ <em>Mia</em>. Mắt cô ấy đỏ hoe, quầng thâm dưới mắt sẫm như người vừa thức trắng một ca trực đêm.</p>
+<p data-pi="86">Lucian dừng cách cô ấy chừng ba bước.</p>
+<p data-pi="87" class="say say-other"><span class="q">“Em đi một mình à?”</span> Ông ta hỏi. <span class="q">“Lần đầu vào ảo cảnh cấp cao phải không?”</span></p>
+<p data-pi="88"><span class="nm nm-person">Clevia</span> nghe rõ từng chữ. Cùng một câu, cùng một giọng, cùng chỗ dừng lấy hơi ở giữa câu. Cả nụ cười cũng thế, khoé mắt nhăn lại đúng chỗ ấy. Như một người đã nói câu ấy nhiều lần tới mức thuộc lòng, chẳng cần nghĩ nữa.</p>
+<p data-pi="89">Mia gật đầu lia lịa, như người chết đuối vớ được cọc.</p>
+<p data-pi="90" class="say say-x"><span class="q">“Dạ. Em… em mới qua có hai cái thôi anh. Cái trước là cấp C, em chưa từng…”</span> Cô ấy nói nhanh, lắp bắp, tay bấu chặt lấy vạt áo blouse. <span class="q">“Em vừa hết ca, em đang thay đồ thì…”</span></p>
+<p data-pi="91" class="say say-x"><span class="q">“Không sao, không sao.”</span> Lucian nói, giọng dịu hẳn đi. <span class="q">“Thế em đi với anh nhé. Anh trông cho.”</span></p>
+<p data-pi="92">Mia thở ra một hơi run run. Cô ấy nhìn Lucian như người ta nhìn một ngọn đèn giữa đêm.</p>
+<p data-pi="93"><span class="nm nm-person">Clevia</span> nhìn hai người họ, rồi nhìn xuống bàn tay mình. Cô thấy khó chịu, một kiểu khó chịu cô không gọi được tên. Lucian chưa làm gì sai cả. Ông ta chỉ hỏi han người mới, xếp người đi cùng, nói những câu ai nghe cũng thấy yên lòng. Có khi ông ta tốt thật. Có khi chính cô mới là đứa xấu tính, vì ai tử tế với mình là mình lại đi soi họ. Cô không biết nữa.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="94" class="say say-x"><span class="q">“Ủa! Chị <span class="nm nm-person">Clevia</span>!”</span></p>
+<p data-pi="95">Giọng nói ấy cao, trong, vang khắp sảnh, nghe như tiếng ai đó gọi bạn ở cổng trường.</p>
+<p data-pi="96"><span class="nm nm-person">Clevia</span> quay phắt lại.</p>
+<p data-pi="97">Ở phía bên kia cái khung đồng, gần lối vào hành lang thảm tím, có một dáng người nhỏ xíu đang đứng quay lưng về phía cô. Tóc đỏ cam, xoăn thành từng lọn to, buộc hai bên bằng hai cái nơ đen. Sơ mi trắng tay ngắn, váy xếp ly sẫm màu. Con bé đứng đó, nhìn chăm chú vào cái hành lang tím trước mặt, rồi mới quay người lại, mắt tròn xoe, miệng há ra.</p>
+<p data-pi="98" class="say say-x"><span class="q">“Đúng chị thiệt nè!”</span></p>
+<p data-pi="99">S chạy lại. Nó chạy lạch bạch trên thảm, hai cái nơ đen nảy tưng tưng, tới nơi thì chộp ngay lấy tay <span class="nm nm-person">Clevia</span>, lắc lắc.</p>
+<p data-pi="100" class="say say-x"><span class="q">“Trời ơi trùng hợp ghê á! Cả nước có bao nhiêu người, vậy mà vô một cái là gặp liền chị. Em còn tưởng em hoa mắt luôn á.”</span> Nó nói một tràng, mắt sáng rỡ. <span class="q">“Chị cũng bị gọi sáng thứ Hai hả? Ghét ghê, em còn chưa kịp ăn sáng nữa. Chị ăn gì chưa?”</span></p>
+<p data-pi="101" class="say say-clevia" data-name="Clevia"><span class="q">“Chị…”</span> <span class="nm nm-person">Clevia</span> nói, rồi không biết nói tiếp gì. Bàn tay con bé nắm tay cô ấm sực, nắm rất chặt.</p>
+<p data-pi="102" class="say say-x"><span class="q">“Thôi khỏi nói, nhìn mặt là biết chưa ăn rồi.”</span> S cười hì hì. <span class="q">“Không sao, ra ngoài em bao chị ăn bánh tráng trộn.”</span></p>
+<p data-pi="103"><span class="nm nm-person">Clevia</span> nhìn nó. Nhìn cái cười toe toét, cái nốt ruồi nhỏ dưới mắt trái, bộ đồng phục cấp ba còn thơm mùi nước xả vải như vừa mặc lên người chưa đầy mười phút. Cô thấy nhẹ người, nhẹ thật, vì giữa mười gương mặt lạ hoắc tự dưng lại có một gương mặt cô biết, dù cũng chỉ mới biết được có mấy ngày. Nhưng cùng lúc ấy, có một cái gì đó rất nhỏ cứ gợn gợn ở đâu đó trong đầu cô, như một hạt sạn trong giày, đi mãi mới thấy.</p>
+<p data-pi="104">Con bé gọi tên cô lúc nó vẫn còn đang quay lưng lại.</p>
+<p data-pi="105">Cô nghĩ tới điều ấy, rồi lại không biết nghĩ tiếp thế nào. Có lẽ nó nhận ra tóc cô, nhận ra dáng cô từ lúc nãy, lúc cô không để ý. Có lẽ nó nghe giọng cô lúc cô nói “dạ” với Lucian. Có lẽ chẳng có gì cả. Cô đứng đó, tay vẫn bị con bé nắm lắc lắc, và cô không nghĩ ra được thêm gì.</p>
+<p data-pi="106">Lucian đã quay lại từ lúc nào. Ông ta nhìn S, nhìn <span class="nm nm-person">Clevia</span>, rồi mỉm cười.</p>
+<p data-pi="107" class="say say-x"><span class="q">“Hai em quen nhau à? Thế thì tốt quá. Hai em đi chung một hành lang nhé.”</span></p>
+<p data-pi="108" class="say say-x"><span class="q">“Dạ, chung chung!”</span> S nói ngay, ôm lấy cánh tay <span class="nm nm-person">Clevia</span> như sợ ai giành mất. <span class="q">“Chị này của em rồi, hông có đổi đâu à.”</span></p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="109">Lucian xếp người nhanh hơn <span class="nm nm-person">Clevia</span> tưởng.</p>
+<p data-pi="110">Hai cậu sinh đôi đi chung, tất nhiên. Cậu anh tên Noah, tóc cắt ngắn hơn, đứng hơi xích lên trước nửa bước; cậu em tên Noel, cứ đứng nép sau vai anh, chỉ thò mặt ra nhìn. Hai đứa nhận hành lang thảm xanh lục. Liesel đi với Gaius, nhận hành lang thảm tím, cái hành lang S vừa đứng nhìn lúc nãy. Người đàn ông mặc vest tên Desro, nói tên mình xong thì xin phép sửa lại cái cà vạt, rồi nhận đi cùng người phụ nữ mặc đồ ngủ. Chị ấy tên Nyx, lúc nói tên mình còn ngoái ra sau thêm một lần nữa. Desro đỡ chị ấy đứng dậy khỏi ghế bành, hai người nhận hành lang thảm xám tro. Cậu trai áo khủng long tên Kio, đi với một người phụ nữ tóc ngắn, gò má có một vết sẹo dài mờ trắng chạy từ tai xuống cằm, người mà từ đầu tới giờ <span class="nm nm-person">Clevia</span> chưa nghe nói lấy một câu. Kio bảo chị ấy tên Ines. Chị ấy không xác nhận cũng không phủ nhận. Lúc Lucian xếp người, <span class="nm nm-person">Clevia</span> để ý thấy chị ấy nhìn ai cũng nhìn xuống tay trước rồi mới nhìn lên mặt, nhìn hơi lâu, như người bán hàng ngoài chợ nhìn tay khách xem có cầm tiền không. Tới lượt cô, ánh mắt ấy cũng lướt qua hai bàn tay cô trước, rồi thôi.</p>
+<p data-pi="111">Lucian đi với Mia, nhận hành lang thảm đỏ.</p>
+<p data-pi="112">Còn <span class="nm nm-person">Clevia</span> và S nhận hành lang thảm xanh lam.</p>
+<p data-pi="113">Lúc mọi người tản ra, <span class="nm nm-person">Clevia</span> nghe thấy Kio vừa đi vừa nói với Ines, giọng oang oang vọng khắp sảnh.</p>
+<p data-pi="114" class="say say-x"><span class="q">“Lần trước em vô cái nhà ga bỏ hoang á chị, ba tiếng thôi mà như ba ngày. Có một con gì nó cứ đứng dưới đường ray hoài, em nhìn xuống là nó nhìn lên. Ghê muốn xỉu. Nhưng mà cũng ra được, ra được là được. Lần này nhìn cái đồng hồ kia chắc sáu tiếng lận, chị tính coi…”</span></p>
+<p data-pi="115">Ines không đáp. Hai người họ đi khuất vào hành lang thảm vàng, tiếng Kio nhỏ dần rồi tắt.</p>
+<p data-pi="116"><span class="nm nm-person">Clevia</span> đứng nhìn theo. Cái cách cậu ta kể, nhẹ tênh, như kể chuyện tuần trước đi xem phim dở, khiến cô thấy lạnh gáy hơn cả cái con gì dưới đường ray. Cô nghĩ, rồi có ngày nào đó mình cũng sẽ kể chuyện cái làng y như thế không.</p>
+<p data-pi="117" class="say say-x"><span class="q">“Đi thôi chị.”</span> S kéo tay cô. <span class="q">“Đứng đây hoài người ta lấy hết đồ ngon bây giờ.”</span></p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="118">Hành lang thảm xanh lam dài và hẹp hơn cô nghĩ.</p>
+<p data-pi="119">Hai bên là hai dãy cửa gỗ sơn trắng, cửa nào cũng có biển số phòng bằng đồng gắn ngang tầm mắt, và ngay dưới tay nắm là một ô bàn phím số nhỏ, mười cái nút bạc xếp thành bốn hàng. Đèn tường hình búp sen cứ cách vài bước lại có một cái, toả ra thứ ánh sáng vàng nhờ nhờ, đủ để thấy đường mà không đủ để thấy rõ mặt. Trần thấp. Thấp tới mức <span class="nm nm-person">Clevia</span> có cảm giác chỉ cần nhón chân lên là chạm được.</p>
+<p data-pi="120">S ngẩng lên nhìn cái trần ấy.</p>
+<p data-pi="121">Chỉ một thoáng thôi. Con bé đang đi, đang nói luyên thuyên về chuyện sáng nay mẹ nó làm cháy trứng, thì mắt nó liếc lên trần, nhìn từ đầu này hành lang tới đầu kia. Bàn tay phải của nó khẽ nhấc lên, mấy ngón tay hơi co lại như sắp búng một cái, đúng cái búng tay hôm trước nó gọi chiếc drone từ khoảng không ra. Rồi bàn tay ấy hạ xuống, nhét vào túi váy.</p>
+<p data-pi="122" class="say say-x"><span class="q">“…mà em nói mẹ em là trứng cháy vậy cũng ăn được, mẹ em hông chịu, đổ bỏ luôn. Phí ghê.”</span> S nói tiếp, như chưa hề ngừng.</p>
+<p data-pi="123"><span class="nm nm-person">Clevia</span> không nói gì. Cô chỉ nhìn cái trần thấp lè tè trên đầu, nhìn hai bức tường hẹp hai bên, rồi nhìn bàn tay con bé đút trong túi váy. Cô nhớ chiếc drone vọt lên khỏi lan can, lượn qua mái nhà đối diện, tiếng cánh quạt rì rì. Ở chỗ này nó chẳng có chỗ nào mà lượn.</p>
+<p data-pi="124">Cô không hỏi. Con bé cũng không kể.</p>
+<p data-pi="125">Phòng đầu tiên bên tay trái mang số 301. Trên tay nắm cửa có treo một tấm bìa cứng hình chữ nhật, loại bìa khách sạn vẫn để cho khách treo ra ngoài. Mặt trước in hàng chữ <em>Xin đừng làm phiền</em>. S lật mặt sau lên xem, đọc lướt, rồi bĩu môi.</p>
+<p data-pi="126" class="say say-x"><span class="q">“Toàn chữ là chữ. Chị đọc đi, em lười.”</span></p>
+<p data-pi="127"><span class="nm nm-person">Clevia</span> cầm lấy tấm bìa. Mặt sau là mấy dòng chữ viết tay bằng mực xanh, nét chữ nghiêng nghiêng, như ai đó viết vội rồi treo ra.</p>
+<p data-pi="128"><em>Nhờ lễ tân gọi báo thức giúp lúc 4 giờ 17. Đừng gọi sớm hơn. Cảm ơn.</em></p>
+<p data-pi="129">Cô đọc một lần. Rồi cô đọc lần nữa.</p>
+<p data-pi="130" class="say say-clevia" data-name="Clevia"><span class="q">“Không bốn một bảy.”</span> Cô nói.</p>
+<p data-pi="131" class="say say-x"><span class="q">“Đâu, đâu?”</span> S ghé vào nhìn, rồi gật gù. <span class="q">“Ờ ha. Chị đọc giỏi ghê.”</span></p>
+<p data-pi="132"><span class="nm nm-person">Clevia</span> không chắc là mình đọc giỏi. Cô chỉ đọc hai lần. Nhưng trước khi bấm, cô đặt ngón tay lên cái ô bàn phím, chạm nhẹ vào mép nhựa. Cô cảm thấy nó ngay, một cảm giác lành lạnh chạy từ đầu ngón tay vào trong, rồi trong đầu cô hiện ra hình dạng của thứ nằm sau ô bàn phím ấy: mấy cái chốt nhỏ xếp hàng, một cái lẫy, một sợi dây kim loại mảnh chạy vòng lên khung cửa rồi mất hút đâu đó trên trần.</p>
+<p data-pi="133">Cô mở được. Cô biết thế. Chỉ cần cô muốn, cái chốt ấy sẽ bật ra.</p>
+<p data-pi="134">Nhưng cô nghĩ tới sợi dây chạy vòng lên khung cửa, và cô không muốn biết nó dẫn tới đâu.</p>
+<p data-pi="135">Cô rút tay lại, bấm từng nút một. Không. Bốn. Một. Bảy. Mỗi nút kêu tít một tiếng nhỏ. Rồi cánh cửa kêu cạch, hé ra một khe tối.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="136">Phòng 301 là một phòng ngủ đôi.</p>
+<p data-pi="137">Hai cái giường đơn kê song song, mỗi cái sát một bên tường, ở giữa là một cái tủ đầu giường có đặt một cây đèn ngủ chụp vải. Rèm cửa sổ kéo kín, nhưng cửa sổ phía sau có lẽ cũng chẳng có gì, vì không một tia sáng nào lọt qua. Ga giường trắng muốt, gối trắng muốt. Trên đầu mỗi giường là một bức tranh phong cảnh đóng khung, loại tranh in sẵn treo trong khách sạn nào cũng có, một bức vẽ cánh đồng, một bức vẽ bờ biển.</p>
+<p data-pi="138">Hai người vừa bước vào thì cánh cửa sau lưng tự đóng lại. Một tiếng <em>cạch</em>, rồi một tiếng <em>tách</em> nhỏ hơn, gọn hơn.</p>
+<p data-pi="139">S quay lại vặn thử tay nắm. Không nhúc nhích.</p>
+<p data-pi="140" class="say say-other"><span class="q">“Khoá rồi.”</span> Con bé nói, giọng chẳng có chút gì lo lắng, như người ta nhận xét trời vừa tắt nắng. <span class="q">“Mấy chỗ này hay vậy đó chị. Vô là khoá. Lấy được đồ thì nó mở, hông thì ráng chịu.”</span></p>
+<p data-pi="141"><span class="nm nm-person">Clevia</span> nhìn hai cái giường.</p>
+<p data-pi="142">Cái giường bên phải, dưới bức tranh cánh đồng, phẳng phiu như vừa được dọn. Ga căng thẳng tưng, bốn góc gấp vuông vức, cái gối đặt ngay ngắn chính giữa đầu giường. Ở giữa gối hơi gồ lên một chút, như có cái gì đó mỏng mỏng kẹp bên dưới.</p>
+<p data-pi="143">Cái giường bên trái, dưới bức tranh bờ biển, thì khác. Ga vẫn trắng, gối vẫn trắng, cũng có một chỗ hơi gồ lên ở giữa gối như bên kia. Nhưng ở chính giữa mặt đệm có một vết lõm, một vết lõm dài, nông, hơi nghiêng về một bên, như vừa có ai đó nằm nghiêng ở đấy, nằm khá lâu, rồi mới dậy đi ra ngoài.</p>
+<p data-pi="144"><span class="nm nm-person">Clevia</span> nhìn vết lõm ấy, và tự dưng cô nghe da gà nổi dọc hai cánh tay.</p>
+<p data-pi="145">Không có ai cả. Cả cái khách sạn này không có một bóng người nào ngoài mười hai người bọn họ. Cửa phòng khoá từ bao giờ không biết. Vậy mà cái vết lõm ấy nằm đó, rõ ràng, như vẫn còn hơi ấm.</p>
+<p data-pi="146" class="say say-x"><span class="q">“Hai cái gối đều có đồ nè.”</span> S nói. Con bé đã bước về phía cái giường bên phải, cái giường phẳng phiu. <span class="q">“Em lấy bên này, chị lấy bên kia. Cái giường bên kia nhìn ghê ghê, nhường chị đó.”</span></p>
+<p data-pi="147" class="say say-x"><span class="q">“Khoan đã.”</span></p>
+<p data-pi="148"><span class="nm nm-person">Clevia</span> nghe thấy giọng mình bật ra, to hơn cô định. S dừng lại, quay đầu nhìn cô, một bên lông mày nhướng lên.</p>
+<p data-pi="149">Cô không biết vì sao mình nói thế. Cô chỉ thấy cái giường bên phải đẹp quá. Đẹp như cái phòng khách sạn ai cũng muốn bước vào, ga thẳng, gối ngay ngắn, chẳng có chút dấu vết nào của người. Còn bên trái là cái giường đã có người nằm. Mà một cái giường đã có người nằm thì ít ra cũng có người nằm lên đó, rồi đứng dậy đi được.</p>
+<p data-pi="150" class="say say-clevia" data-name="Clevia"><span class="q">“Chị… chị muốn xem thử một chút.”</span> Cô nói.</p>
+<p data-pi="151">Cô bước tới cái giường bên phải, ngồi xổm xuống bên mép giường, đặt bàn tay lên cái khung gỗ dưới tấm đệm. Cô làm như đang xem kỹ cái giường, như ai đó cẩn thận quá mức. S đứng nhìn cô, khoanh tay, không nói gì.</p>
+<p data-pi="152">Cái cảm giác lành lạnh lại chạy vào đầu ngón tay.</p>
+<p data-pi="153">Lần này nó lớn hơn hẳn cái ô bàn phím ngoài cửa. Dưới tấm đệm, dưới lớp ván giường, có một cái lẫy to bằng nắm tay, nối với bốn cái chốt ở bốn góc khung giường. Cái lẫy ấy đang căng, căng như cò súng đã lên đạn, chỉ chờ một sức nặng đè xuống ở chính giữa, đúng chỗ người ta sẽ quỳ một gối lên để với tay lấy cái gối. Và bên dưới bốn cái chốt, sâu hơn nữa, cô cảm thấy những thứ gì đó nhỏ và nhọn, rất nhiều, mọc dày đặc như cỏ, chĩa thẳng lên trên.</p>
+<p data-pi="154"><span class="nm nm-person">Clevia</span> rụt tay lại như bị bỏng.</p>
+<p data-pi="155">Cô ngồi đó một lúc, tim đập thình thịch. Rồi cô đứng dậy, đi sang cái giường bên trái, chạm vào khung giường. Không có gì cả. Chỉ là gỗ, đinh, mấy cái lò xo đệm bình thường kêu cót két khe khẽ.</p>
+<p data-pi="156">Cô cầm cái gối bên trái lên.</p>
+<p data-pi="157">Bên dưới là một tấm thẻ.</p>
+<p data-pi="158">Nó mỏng, cỡ bằng một tấm thẻ ngân hàng, viền bạc, nằm úp sấp trên ga giường ngay chỗ vết lõm bắt đầu. <span class="nm nm-person">Clevia</span> vừa nhón lấy nó lên thì sau lưng cô có tiếng <em>tách</em>. Cánh cửa phòng hé ra một khe nhỏ, ánh đèn vàng ngoài hành lang rọi vào thành một vệt dài trên sàn.</p>
+<p data-pi="159">S huýt sáo một tiếng.</p>
+<p data-pi="160">Rồi con bé làm một việc mà <span class="nm nm-person">Clevia</span> không ngờ tới. Nó lùi lại sát cửa, chìa tay phải ra khoảng không trước mặt, búng tay một cái.</p>
+<p data-pi="161">Chiếc drone hiện ra ngay trên lòng bàn tay nó, từ chỗ chẳng có gì cả, y như sáng hôm ấy ngoài lan can. Nhưng lần này nó không bay vút lên. Trần thấp quá. Nó chỉ nhích lên khỏi tay con bé chừng một gang, cánh quạt quay rì rì, rồi cái ngăn dưới bụng nó bật mở. Một khẩu súng lục ngắn màu xám sẫm trượt ra, rơi gọn vào tay S, như người ta đưa đồ cho nhau đã quen.</p>
+<p data-pi="162">S nâng súng lên, chẳng cần ngắm lâu. Một tiếng <em>phựt</em> khô khốc. Thứ bay ra khỏi nòng không phải viên đạn mà là một con dao găm nhỏ, mũi nhọn hoắt, chuôi có vòng tròn, cắm phập xuống ngay chính giữa tấm ga phẳng phiu.</p>
+<p data-pi="163">Cái giường sập.</p>
+<p data-pi="164">Không phải sập kiểu gãy chân giường. Cả tấm đệm lẫn ván giường rơi thẳng xuống, gọn như nắp hộp bị ai rút mất đáy, kèm theo một tiếng <em>rầm</em> nặng nề dội ngược lên từ bên dưới sàn. Ga giường bị kéo tuột theo. Cái gối có chỗ gồ lên ở giữa cũng rơi theo, mất hút.</p>
+<p data-pi="165"><span class="nm nm-person">Clevia</span> đứng chết trân. Từ lúc búng tay tới lúc cái giường sập chỉ vừa đủ một hơi thở. Cô nhớ hôm ấy ngoài lan can, con bé đu drone bay qua mái nhà đối diện, cười toe toét, nhìn chẳng khác gì một đứa nhóc đi chơi. Cô chưa từng nghĩ cái drone ấy còn làm được việc khác. Bây giờ thì cô hiểu ra con bé mạnh hơn cô tưởng nhiều lắm.</p>
+<p data-pi="166">Nhưng cô cũng thấy chiếc drone cứ lơ lửng ngay trên đầu S, cánh quạt suýt quệt vào trần, chẳng nhích đi đâu được. Ở chỗ trần thấp tường hẹp thế này, con bé không bay lên được.</p>
+<p data-pi="167">S cũng ngước lên nhìn nó, rồi tặc lưỡi.</p>
+<p data-pi="168" class="say say-x"><span class="q">“Ở đây chật quá, thôi cậu sủi đi nha.”</span> Nó nói với cái drone như nói với một đứa bạn. <span class="q">“Cần thì tui kêu.”</span></p>
+<p data-pi="169">Chiếc drone chao nhẹ một cái, như gật đầu, rồi biến mất, ngay giữa không trung, chẳng để lại gì ngoài một làn gió nhỏ phả xuống tóc con bé. Khẩu súng thì vẫn nằm trong tay S. Nó xoay xoay khẩu súng trên ngón tay một vòng, rồi giắt vào cạp váy sau lưng.</p>
+<p data-pi="170"><span class="nm nm-person">Clevia</span> bước lại gần, nhìn xuống.</p>
+<p data-pi="171">Dưới khung giường giờ là một cái hố vuông, sâu chừng đến ngực người lớn. Ở đáy hố, tấm đệm nằm vắt chéo, xé toạc làm nhiều mảnh, bị ghim chặt xuống bởi hàng trăm, có khi hàng nghìn cái mũi kim loại dài mảnh mọc lên từ một lớp lò xo cuộn chi chít. Mấy mũi kim xuyên qua cả lớp bông đệm, đâm lên khỏi mặt vải, sáng lấp lánh dưới ánh đèn ngủ vàng vọt. Cái gối nằm ở một góc, bị xuyên thủng ở ba chỗ, lông vũ trắng bay lả tả lên rồi từ từ rơi xuống, đậu lên mấy đầu kim. Con dao găm của S nằm lẫn trong đám kim ấy, sáng loé lên một cái dưới ánh đèn.</p>
+<p data-pi="172">Không có tấm thẻ nào dưới cái gối ấy cả. Chỗ gồ lên chỉ là một miếng bìa cứng gấp đôi.</p>
+<p data-pi="173" class="say say-x"><span class="q">“Ui chà.”</span> S nói, ngó xuống cái hố, hai tay chống gối. <span class="q">“Tưởng gì. Có vậy thôi.”</span></p>
+<p data-pi="174">Nó nói “có vậy thôi” thật, giọng thật, không phải giọng người ta cố tỏ ra bình tĩnh. <span class="nm nm-person">Clevia</span> nhìn con bé, rồi nhìn xuống cái hố, rồi lại nhìn con bé. Nếu lúc nãy cô không bảo khoan, thì giờ con bé đang nằm dưới đó. Cô biết thế. Con bé chắc chắn cũng biết thế. Vậy mà nó chỉ ngó xuống như ngó một cái ổ gà giữa đường, rồi đứng thẳng dậy, phủi phủi hai tay vào váy.</p>
+<p data-pi="175" class="say say-x"><span class="q">“Chị giỏi ghê á.”</span> S nói, quay sang cô, cười toe. <span class="q">“Sao chị biết vậy?”</span></p>
+<p data-pi="176" class="say say-clevia" data-name="Clevia"><span class="q">“Chị không biết.”</span> <span class="nm nm-person">Clevia</span> nói. Và điều ấy cũng chẳng sai hẳn. <span class="q">“Chỉ là… chị thấy cái giường kia đẹp quá.”</span></p>
+<p data-pi="177">S nhìn cô thêm một nhịp. Rồi nó cười hì hì.</p>
+<p data-pi="178" class="say say-x"><span class="q">“Đẹp quá thì nghi. Chị nói chuyện y như dân trong nghề lâu năm á.”</span></p>
+<p data-pi="179">Nó không hỏi gì thêm. Nó chìa tay ra, mắt nhìn tấm thẻ trong tay <span class="nm nm-person">Clevia</span>.</p>
+<p data-pi="180" class="say say-x"><span class="q">“Cho em coi với.”</span></p>
+<p data-pi="181"><span class="nm nm-person">Clevia</span> lật tấm thẻ lên. Mặt thẻ có một hình vẽ nhỏ và một chữ, nét in mảnh màu bạc, nhưng cô chưa kịp đọc thì S đã ghé vào, liếc một cái, rồi xua tay.</p>
+<p data-pi="182" class="say say-other"><span class="q">“Function à. Chị giữ đi.”</span> Con bé nói, giọng mất hứng thấy rõ. <span class="q">“Thứ này mang ra ngoài là nằm im re, em đâu có bán được. Chị cầm mà xài trong này.”</span></p>
+<p data-pi="183"><span class="nm nm-person">Clevia</span> nhìn tấm thẻ một lúc, rồi nhét nó vào túi áo khoác. Cô định lát nữa sẽ xem kỹ.</p>
+<p data-pi="184">Trước khi bước ra, cô ngoái lại nhìn cái giường bên trái thêm một lần nữa. Vết lõm vẫn còn đó, dài, nông, nghiêng về một bên. Cô chưa nằm lên nó. S cũng chưa. Chẳng ai nằm lên nó cả.</p>
+</section>
+<div class="break" role="separator"><svg class="ripple" viewBox="0 0 120 24" aria-hidden="true" focusable="false"><ellipse cx="60" cy="12" rx="6" ry="1.6"/><ellipse cx="60" cy="12" rx="22" ry="5"/><ellipse cx="60" cy="12" rx="44" ry="9" class="far"/></svg></div>
+<section class="scene">
+<p data-pi="185">Hành lang thảm xanh lam vẫn vàng nhờ nhờ, vẫn dài hun hút, vẫn im phăng phắc.</p>
+<p data-pi="186">Hai người đi chậm, S đi trước nửa bước, <span class="nm nm-person">Clevia</span> theo sau. Cửa phòng 302 khoá, ô bàn phím không có gì gợi ý, trên tay nắm cũng chẳng treo gì. Cửa phòng 303 thì có một cái khay đặt ngay dưới chân cửa, trên khay là một cái đĩa sứ trắng đã ăn sạch, một cái cốc rỗng có vết son môi đỏ trên miệng cốc, và một tờ hoá đơn gập đôi. S cúi xuống nhặt tờ hoá đơn lên, mở ra xem, rồi đưa cho <span class="nm nm-person">Clevia</span>.</p>
+<p data-pi="187" class="say say-x"><span class="q">“Lại chữ nữa.”</span></p>
+<p data-pi="188"><span class="nm nm-person">Clevia</span> vừa cầm lấy tờ giấy thì cô nghe thấy tiếng nước.</p>
+<p data-pi="189">Ban đầu chỉ là tiếng rì rì rất nhỏ, xa xăm, nhỏ tới mức cô tưởng là tiếng máy lạnh ở đâu đó trong tường. Rồi nó lớn dần. Lớn rất nhanh. Tiếng nước chảy ào ào, xối xả, như ai đó vừa mở hết cỡ mọi cái vòi trong một căn phòng tắm, xả mãi, xả mãi, không ngừng. Âm thanh ấy không phát ra từ hành lang thảm xanh lam. Nó vọng tới từ phía sau lưng hai người, từ sảnh, hay xa hơn sảnh, từ một hành lang nào đó ở phía bên kia.</p>
+<p data-pi="190">S đứng sững lại. Lần đầu tiên từ lúc vào đây, <span class="nm nm-person">Clevia</span> thấy con bé không nói gì.</p>
+<p data-pi="191">Tiếng nước vẫn xối.</p>
+<p data-pi="192">Rồi có thêm một tiếng khác, chen vào giữa tiếng nước. <em>Rầm.</em> Một khoảng lặng. <em>Rầm. Rầm.</em> Tiếng nắm tay đập vào cửa gỗ, đập rất mạnh, đập liên hồi, mỗi lúc một nhanh, một dồn dập, như người ở bên trong đã quên mất cánh cửa ấy không mở được bằng cách đập.</p>
+<p data-pi="193"><em>Rầm. Rầm. Rầm.</em></p>
+<p data-pi="194"><span class="nm nm-person">Clevia</span> đứng chôn chân giữa thảm. Tờ hoá đơn trong tay cô run lên. Cô không biết mình đang nín thở. Cô chỉ biết mình đang đếm, đếm từng tiếng đập, như cái hồi đếm tiếng kim giây trên cái đồng hồ ố vàng trong phòng tập.</p>
+<p data-pi="195"><em>Rầm.</em></p>
+<p data-pi="196"><em>Rầm.</em></p>
+<p data-pi="197">Rồi không còn tiếng đập nữa.</p>
+<p data-pi="198">Chỉ còn tiếng nước. Rồi tiếng nước cũng nhỏ dần, nhỏ dần, như có ai đó vừa khoá vòi lại, từ từ, chẳng vội vàng gì.</p>
+<p data-pi="199">Rồi im.</p>
+<p data-pi="200">Cái im ở đây khác cái im lúc mới bước vào hành lang. Lúc nãy là cái im của một nơi chưa có ai, còn bây giờ là cái im của một nơi vừa có một người thôi không còn ở đó nữa.</p>
+<p data-pi="201">S quay lại nhìn cô. Mặt con bé vẫn bình thường, môi vẫn hơi cong lên như sắp cười, nhưng nó không cười.</p>
+<p data-pi="202" class="say say-other"><span class="q">“Hành lang xanh lục.”</span> Con bé nói, giọng nhỏ hơn mọi khi. <span class="q">“Chắc vậy.”</span></p>
+<p data-pi="203"><span class="nm nm-person">Clevia</span> nhớ tới hai cậu sinh đôi đứng sát nhau tới mức vai chạm vai, cậu em chỉ thò mặt ra sau vai anh. Cô nhớ tới tấm thảm xanh lục hai đứa nhận lúc Lucian xếp người.</p>
+<p data-pi="204">Cô không nói gì.</p>
+<p data-pi="205">Từ phía sảnh, xa xa, vọng lại một tiếng chuông. Không phải tiếng chuông bấm “kinh” trên quầy lễ tân. Là tiếng đồng hồ điểm giờ, trầm và dài, ngân ra rất lâu rồi mới tắt.</p>
+<p data-pi="206">Một tiếng.</p>
+</section>
+  </article>
+  <footer class="end">
+    <p class="mark">Hết chương 33</p>
+    <nav class="nav" aria-label="Chuyển chương">
+      <a href="ch32.html"><small>Chương trước</small>Chờ ngày xuất kho</a>
+      <span class="next"><small>Chương sau</small>Sắp lên</span>
+    </nav>
+    
+    <section class="cmt" id="binh-luan" data-ch="33" aria-label="Bình luận">
+    <h2>Bình luận<span class="cnt" hidden></span></h2>
+    <p class="sub">Cậu nghĩ gì về chương này? Lưu ý: bình luận có thể tiết lộ nội dung chương.</p>
+    <button type="button" class="all" hidden>Lật hết các thẻ</button>
+    <p class="cmt-empty">Đang tải bình luận…</p><ol class="cmt-list"></ol>
+    <form class="bl-form" data-kind="bl" novalidate>
+  <span class="deco" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-dasharray="1 4"/><circle cx="30" cy="30" r="21"/><circle cx="30" cy="30" r="14" stroke-dasharray="10 3 2 3"/><circle class="d" cx="30" cy="30" r="2.6"/></svg></span>
+  <p class="k">Thẻ của cậu</p>
+  <input name="name" maxlength="40" autocomplete="nickname" placeholder="Tên của cậu (bỏ trống = ẩn danh)">
+  
+  <textarea name="text" maxlength="1500" placeholder="Viết bình luận của cậu…"></textarea>
+  <input name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="row"><p class="st" role="status">Chạm và giữ vòng đỏ để gửi.</p><button type="button" class="hold" aria-label="Chạm và giữ để gửi"><span class="in">Giữ để<br>gửi</span><i></i><i></i><i></i></button></div>
+</form>
+  </section>
+  </footer>
+</main>
+<nav class="cv" aria-label="Chuyển chương nhanh"><a class="pv" href="ch32.html" aria-label="Chương trước: Chờ ngày xuất kho"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Chương 32</a><i class="mid" aria-hidden="true"></i><span>Sắp lên<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span></nav>
+<div class="cw" id="cw" hidden role="dialog" aria-modal="true" aria-labelledby="cw-h">
+  <div class="sh"></div>
+  <div class="bx"><svg class="rg" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" stroke-dasharray="1 4"/><circle cx="30" cy="30" r="21"/><circle cx="30" cy="30" r="14" stroke-dasharray="10 3 2 3"/><circle class="d" cx="30" cy="30" r="2.6"/></svg>
+    <p class="k">Khoan đã</p>
+    <h3 id="cw-h">Chương 33 chưa đọc xong</h3>
+    <p class="m">Tớ khuyên cậu đọc hết chương này rồi hẵng sang, để khỏi lỡ mạch truyện và mấy chỗ chạm trong chương.</p>
+    <div class="bt"><button type="button" class="stay">Ở lại đọc tiếp</button><a class="go" href="#">Vẫn sang chương sau</a></div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, bar=document.querySelector('header.bar'), prog=document.querySelector('.progress');
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  var tb=document.getElementById('theme');
+  function label(){tb.textContent=isDark()?'Sáng':'Tối'}
+  label();
+  tb.onclick=function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);store('a07-theme',t);label();dispatchEvent(new Event('a07-theme'))};
+  function size(d){var s=parseFloat(getComputedStyle(root).getPropertyValue('--size'))||19;s=Math.min(26,Math.max(15,s+d));root.style.setProperty('--size',s+'px');store('a07-size',s)}
+  document.getElementById('smaller').onclick=function(){size(-1)};
+  document.getElementById('bigger').onclick=function(){size(1)};
+  try{localStorage.setItem('a07-last',location.pathname.split('/').pop()||'')}catch(e){}
+  var cn=+(location.pathname.match(/ch(\d+)\.html$/)||[0,0])[1];
+
+  try{if(!+(localStorage.getItem('a07-done')||0))localStorage.setItem('a07-done',Math.max(+(localStorage.getItem('a07-max')||0),cn-1))}catch(e){}
+  try{if(cn>+(localStorage.getItem('a07-max')||0))localStorage.setItem('a07-max',cn)}catch(e){}
+
+  function done(){try{if(cn>+(localStorage.getItem('a07-done')||0))localStorage.setItem('a07-done',cn)}catch(e){}}
+  [].forEach.call(document.querySelectorAll('a.pov'),function(a){a.addEventListener('click',done)});
+  var last=0;
+  addEventListener('scroll',function(){
+    var y=scrollY, h=(window.a07fullH||document.documentElement.scrollHeight)-innerHeight;
+    prog.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+    if(h>0&&y/h>0.96&&!root.classList.contains('giu-on'))done();
+    bar.classList.toggle('hide', y>last && y>200);
+    last=y;
+  },{passive:true});
+})();
+(function(){var d=document.getElementById('drawer'),b=document.getElementById('menu');if(!d||!b)return;
+function open(){d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')});document.body.style.overflow='hidden';var c=d.querySelector('[aria-current]');if(c)c.scrollIntoView({block:'center'});if(window.a07sfx)window.a07sfx('flip')}
+function close(){d.classList.remove('on');document.body.style.overflow='';setTimeout(function(){d.hidden=true},280)}
+b.onclick=open;d.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close()});addEventListener('keydown',function(e){if(e.key==='Escape'&&!d.hidden)close()});})();(function(){var d=document.getElementById('drawer');if(!d)return;var dn=0,pos={};
+try{dn=+(localStorage.getItem('a07-done')||localStorage.getItem('a07-max')||0);pos=JSON.parse(localStorage.getItem('a07-pos')||'{}')}catch(e){}
+var last=0,lastT=0;for(var k in pos){if(pos[k].t>lastT){lastT=pos[k].t;last=+k}}
+[].forEach.call(d.querySelectorAll('li[data-n]'),function(li){var n=+li.getAttribute('data-n');
+ if(n<=dn)li.classList.add('read');else if(n===dn+1)li.classList.add('next');else li.classList.add('ahead');if(pos[n])li.classList.add('mid')});
+var nx=d.querySelector('.drc-next');if(nx){var tot=d.querySelectorAll('li[data-n]').length,t=last&&last>dn?last:Math.min(dn+1,tot)||1;
+ var li=d.querySelector('li[data-n="'+t+'"]');nx.href='ch'+(t<10?'0':'')+t+'.html';nx.querySelector('b').textContent='Chương '+t;if(li)nx.querySelector('.tt').textContent=li.querySelector('.t').textContent;
+ nx.querySelector('.bar i').style.width=Math.round(100*Math.min(dn,tot)/tot)+'%';if(!dn&&!last)nx.querySelector('small').textContent='Bắt đầu đọc'}})();
+(function(){
+  if(window.a07Nhac)return;window.a07Nhac=1;
+  var au=null,box=null;
+  function q(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  function duck(v,s){try{if(window.a07bedTo)window.a07bedTo(v,s)}catch(e){}}
+  function reset(b){if(!b)return;q('[data-seek] i',b).forEach(function(i){i.style.width='0'});q('[data-time]',b).forEach(function(t){t.textContent=t.getAttribute('data-time')})}
+  function ui(){var on=au&&!au.paused;
+    q('[data-song-box]').forEach(function(b){var me=b===box&&on;b.classList.toggle('on',me);var x=b.querySelector('.song-btn');if(x)x.setAttribute('aria-pressed',me?'true':'false')})}
+  function tick(){if(!au||!box)return;var d=au.duration||0,p=d?au.currentTime/d:0;
+    q('[data-seek] i',box).forEach(function(i){i.style.width=(p*100).toFixed(2)+'%'});
+    if(d)q('[data-time]',box).forEach(function(t){t.textContent=fmt(d-au.currentTime)})}
+  function meta(title,art){try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Project Artos 07',artwork:[{src:art||'icons/icon-512.png',sizes:art?'600x600':'512x512',type:art?'image/jpeg':'image/png'}]})}catch(e){}}
+  function get(){if(au)return au;au=new Audio();au.preload='none';au.setAttribute('playsinline','');
+    au.addEventListener('play',function(){duck(0,.8);ui()});
+    au.addEventListener('pause',function(){duck(1,1.6);ui()});
+    au.addEventListener('ended',function(){duck(1,1.6);au.currentTime=0;reset(box);ui()});
+    au.addEventListener('timeupdate',tick);au.addEventListener('loadedmetadata',tick);
+    return au}
+  function play(a){var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
+  function toggle(btn){var b=btn.closest('[data-song-box]'),a=get();
+    if(box&&box.getAttribute('data-song-box')===b.getAttribute('data-song-box')){
+      if(box!==b){reset(box);box=b;if(a.paused)play(a)}else if(a.paused)play(a);else a.pause();tick();ui();return}
+    reset(box);box=b;a.src=btn.getAttribute('data-src');meta(btn.getAttribute('data-title'),btn.getAttribute('data-art'));play(a);ui()}
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.song-btn[data-song]');if(b){ev.preventDefault();toggle(b)}});
+  function seek(ev,bar){if(bar.closest('[data-song-box]')!==box||!au||!au.duration)return;var r=bar.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;au.currentTime=Math.max(0,Math.min(1,x/r.width))*au.duration;tick()}
+  document.addEventListener('pointerdown',function(ev){var bar=ev.target.closest&&ev.target.closest('[data-seek]');if(bar)seek(ev,bar)});
+  addEventListener('pagehide',function(){if(au&&!au.paused)au.pause()});
+})();
+
+(function(){
+  var U="https://script.google.com/macros/s/AKfycbzb6LuML7Rwsq6OhoYN52ZLsMO0tR7ENJvvnOjk5SQRPxBBz_iAIY4PSKOvv5oY1hwu/exec", RING="<svg viewBox=\"0 0 60 60\" aria-hidden=\"true\"><circle cx=\"30\" cy=\"30\" r=\"27\" stroke-dasharray=\"1 4\"/><circle cx=\"30\" cy=\"30\" r=\"21\"/><circle cx=\"30\" cy=\"30\" r=\"14\" stroke-dasharray=\"10 3 2 3\"/><circle class=\"d\" cx=\"30\" cy=\"30\" r=\"2.6\"/></svg>";
+  var SEALS=['var(--pw-clevia)','var(--pw-luke)','var(--pw-leon)','var(--lamp)'];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function E(f,k){return f.elements.namedItem(k)}
+  function sfx(n){if(window.a07sfx)window.a07sfx(n)}
+  var lastFlip=0;function flipSnd(){var t=Date.now();if(t-lastFlip>140){lastFlip=t;sfx('flip')}}
+  function st(f,t,ok){var s=f.querySelector('.st');s.textContent=t;s.className='st'+(ok?' ok':'')}
+  function when(t){var d=new Date(t),p=function(x){return('0'+x).slice(-2)};return p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()}
+  function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function card(c,me){
+    var li=el('li','cc back'+(me?' me':''));li.tabIndex=0;li.setAttribute('aria-label','Thẻ úp, chạm để lật');li.style.setProperty('--seal',SEALS[hash(c.n)%SEALS.length]);
+    var ci=el('div','ci'),cf=el('div','cf'),cb=el('div','cb');
+    cf.innerHTML=RING;var w=el('p','who');var seal=el('span','seal',(c.n.trim()[0]||'?').toUpperCase());w.appendChild(seal);w.appendChild(el('b','',c.n));w.appendChild(el('time','',when(c.t)));
+    cf.appendChild(w);cf.appendChild(el('p','tx',c.x));
+    cb.innerHTML=RING;cb.appendChild(el('span','','PROJECT ARTOS 07'));cb.appendChild(el('em','tap','chạm để lật'));cb.setAttribute('aria-hidden','true');
+    ci.appendChild(cf);ci.appendChild(cb);li.appendChild(ci);return li}
+  function flip(li,quiet){if(!li.classList.contains('back'))return;li.classList.remove('back');li.classList.add('flip');li.removeAttribute('aria-label');if(!quiet)flipSnd();upd()}
+  function watch(li){li.addEventListener('click',function(){flip(li)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(li)}})}
+  function upd(){var a=sec&&sec.querySelector('.all');if(a)a.hidden=!sec.querySelector('.cc.back')}
+  var sec=document.querySelector('.cmt');
+  function count(n){var c=sec.querySelector('.cnt');c.textContent=n+' tấm thẻ';c.hidden=!n}
+  var total=0;
+  function load(){var ol=sec.querySelector('.cmt-list'),em=sec.querySelector('.cmt-empty');
+    fetch(U+'?ch='+sec.getAttribute('data-ch')).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw 0;ol.innerHTML='';d.list.forEach(function(c){var li=card(c);ol.appendChild(li);watch(li)});total=d.list.length;count(total);upd();em.textContent='Chưa có tấm thẻ nào. Cậu là người đầu tiên nha.';em.hidden=total>0})
+    .catch(function(){em.textContent='Chưa tải được bình luận. Cậu thử tải lại trang sau nha.';em.hidden=false})}
+  if(sec){sec.querySelector('.all').addEventListener('click',function(){[].forEach.call(sec.querySelectorAll('.cc.back'),function(li,i){setTimeout(function(){flip(li,i%2)},i*130)})})}
+  if(sec){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:'600px'});io.observe(sec)}else load()}
+  [].forEach.call(document.querySelectorAll('.bl-form'),function(f){
+    try{var nm=localStorage.getItem('a07-name');if(nm)E(f,'name').value=nm}catch(e){}
+    var btn=f.querySelector('.hold'),busy=false,raf=0,t0=0,NEED=900;
+    function rdy(){f.classList.toggle('ready',E(f,'text').value.trim().length>=2)}E(f,'text').addEventListener('input',rdy);
+    function setP(p){btn.style.setProperty('--p',p)}
+    function ready(){var text=E(f,'text').value.trim();if(text.length<2){st(f,'Cậu viết vài chữ trước đã nha.');E(f,'text').focus();return false}return true}
+    function send(){
+      var kind=f.getAttribute('data-kind'),d={type:kind,name:E(f,'name').value.trim(),text:E(f,'text').value.trim(),web:E(f,'web').value};if(kind==='ln')d.contact=E(f,'contact').value.trim();else d.ch=sec.getAttribute('data-ch');
+      try{localStorage.setItem('a07-name',d.name)}catch(e){}
+      busy=true;btn.disabled=true;st(f,'Đang gửi…');
+      fetch(U,{method:'POST',body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+        if(!r.ok){st(f,r.why==='nhieu'?'Đang có nhiều người gửi quá, cậu đợi vài phút rồi gửi lại nha.':'Chưa gửi được, cậu thử lại nha.');return}
+        E(f,'text').value='';rdy();if(kind==='ln'){st(f,'Đã gửi tới Clair. Cảm ơn cậu nha!',1);if(E(f,'contact'))E(f,'contact').value=''}
+        else{st(f,'Thẻ của cậu đã nằm trên bàn.',1);if(r.item){var ol=sec.querySelector('.cmt-list'),li=card(r.item,1);ol.appendChild(li);watch(li);sec.querySelector('.cmt-empty').hidden=true;count(++total);sfx('deal');setTimeout(function(){flip(li)},450)}}
+      }).catch(function(){st(f,'Chưa gửi được (mất mạng?). Cậu thử lại nha.')}).then(function(){busy=false;btn.disabled=false;setP(0);btn.classList.remove('burst')})}
+    function done(){cancelAnimationFrame(raf);btn.classList.remove('on');setP(1);btn.classList.add('burst');sfx('keyburst');setTimeout(send,reduce?0:450)}
+    function tick(){var p=Math.min(1,(performance.now()-t0)/NEED);setP(p);if(p>=1)done();else raf=requestAnimationFrame(tick)}
+    function down(e){if(busy||(e.button&&e.button>0))return;if(!ready())return;e.preventDefault();try{btn.setPointerCapture(e.pointerId)}catch(x){}t0=performance.now();btn.classList.add('on');st(f,'Giữ nữa…');sfx('nudge');raf=requestAnimationFrame(tick)}
+    function up(){if(!btn.classList.contains('on'))return;cancelAnimationFrame(raf);btn.classList.remove('on');setP(0);st(f,'Giữ lâu hơn chút nữa nha.')}
+    btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);
+    btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+    btn.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!busy){e.preventDefault();if(ready())done()}});
+  })
+})();
+(function(){var N={"key":"Tấm thẻ trong hẻm","bamboo-sword":"Bamboo-Sword","leon-unknown":"Một tấm thẻ chưa rõ mặt","teleport":"Teleport","bandage":"Bandage","smoke-veil":"Smoke Veil","protect":"Protect","remedy":"Remedy","guard":"Guard","security":"Security","mend":"Mend","the-truth":"The Truth","leon-relic":"Một tấm thẻ chưa rõ mặt","t:arms":"Thẻ hệ Vũ trang","t:element":"Thẻ hệ Nguyên tố","t:enhance":"Thẻ hệ Tăng cường","t:psyche":"Thẻ hệ Linh cảm","t:shift":"Thẻ hệ Chuyển hoá","t:bond":"Thẻ hệ Khế ước","t:rule":"Thẻ hệ Quy tắc","t:manifest":"Thẻ hệ Manifest","t:inner":"Thẻ hệ Inner"};
+function get(){try{return JSON.parse(localStorage.getItem('a07-cards')||'[]')}catch(e){return []}}
+function put(a){try{localStorage.setItem('a07-cards',JSON.stringify(a))}catch(e){}}
+var els=[].slice.call(document.querySelectorAll('[data-collect]'));if(!els.length||!('IntersectionObserver' in window))return;
+var RED=matchMedia('(prefers-reduced-motion: reduce)').matches,pill=null,tm=0,q=[],busy=false;
+function pillEl(){if(pill)return pill;pill=document.createElement('a');pill.className='bst-pill';pill.href='hoso-the.html#moi';pill.setAttribute('aria-live','polite');document.body.appendChild(pill);return pill}
+function show(ids){var p=pillEl();p.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="6" y="9" width="20" height="26" rx="2.5" transform="rotate(-8 16 22)"/><rect x="14" y="6" width="20" height="26" rx="2.5"/><circle cx="24" cy="18" r="5"/></g></svg><span><b>'+(ids.length>1?ids.length+' tấm thẻ mới':N[ids[0]])+'</b><small>đã vào Hồ sơ</small></span>';
+  p.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){p.classList.remove('on')},3600)}
+function fly(el,ids){var r=el.getBoundingClientRect(),p=pillEl();show(ids);var pr=p.getBoundingClientRect(),f=document.createElement('div');f.className='bst-fly';
+  var x0=r.left+r.width/2-29,y0=Math.max(70,Math.min(innerHeight-120,r.top+Math.min(r.height,120)/2)),x1=pr.left+8,y1=pr.top+4;
+  f.style.left=x0+'px';f.style.top=y0+'px';f.style.transform='rotate(-6deg) scale(1.3)';document.body.appendChild(f);
+  if(window.a07sfx)window.a07sfx('deal');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){f.style.transform='translate('+(x1-x0)+'px,'+(y1-y0)+'px) rotate(8deg) scale(.5)';f.style.opacity='.2'})});
+  setTimeout(function(){f.remove();p.classList.remove('hit');void p.offsetWidth;p.classList.add('hit');if(window.a07sfx)window.a07sfx('flip')},RED?50:880)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+  var have=get(),ids=e.target.getAttribute('data-collect').split(' ').filter(function(id){return have.indexOf(id)<0});
+  if(!ids.length)return;put(have.concat(ids));fly(e.target,ids)})},{threshold:.6,rootMargin:'0px 0px -12% 0px'});
+els.forEach(function(el){io.observe(el)});})();
+(function(){var b=document.getElementById('ttq'),w=document.getElementById('ttq-box');if(!b||!w)return;
+function open(){w.hidden=false;requestAnimationFrame(function(){w.classList.add('on')});document.body.style.overflow='hidden';if(window.a07sfx)window.a07sfx('flip')}
+function close(){w.classList.remove('on');document.body.style.overflow='';setTimeout(function(){w.hidden=true},300)}
+b.onclick=open;w.addEventListener('click',function(e){if(e.target.closest('[data-ttq-x]'))close()});addEventListener('keydown',function(e){if(e.key==='Escape'&&!w.hidden)close()})})();
+(function(){
+  var cn=(location.pathname.match(/ch(\d+)\.html$/)||[])[1]; if(!cn) return;
+  var root=document.documentElement, art=document.querySelector('article'); if(!art) return;
+  var els=[].slice.call(art.querySelectorAll('.scene > *'));
+  function get(){try{return JSON.parse(localStorage.getItem('a07-pos')||'{}')}catch(e){return {}}}
+  function put(o){try{localStorage.setItem('a07-pos',JSON.stringify(o))}catch(e){}}
+  var TOP=70;
+  function anchor(){
+    for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom>TOP)return {i:i,off:Math.round(r.top)}}
+    return {i:els.length-1,off:0};
+  }
+  var ready=false;
+  function save(){ if(!ready) return; var o=get(), a=anchor();
+    if(scrollY<innerHeight*0.6||a.i<3) delete o[cn]; else o[cn]={i:a.i,off:a.off,t:Date.now()};
+    put(o); }
+  var tm=0; addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(save,400)},{passive:true});
+  addEventListener('pagehide',save); document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+
+  function jump(a){ var el=els[Math.min(a.i,els.length-1)]; if(!el) return;
+    [].forEach.call(art.querySelectorAll('.act, .card-fig, .type-row'),function(b){if(b.compareDocumentPosition(el)&4||b===el)b._reminded=true});
+    scrollTo(0,el.getBoundingClientRect().top+scrollY-(a.off||TOP)); }
+  function show(){root.classList.remove('dc-wait')}
+  function toast(){
+    var t=document.createElement('div');t.className='dc-toast';t.setAttribute('role','status');
+    t.innerHTML='<i aria-hidden="true"></i><span>Đọc tiếp từ chỗ cậu dừng</span><button type="button">Về đầu chương</button>';
+    document.body.appendChild(t);requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('on')})});
+    var gone=setTimeout(close,6000);function close(){clearTimeout(gone);t.classList.remove('on');setTimeout(function(){t.remove()},400)}
+    t.querySelector('button').onclick=function(){var o=get();delete o[cn];put(o);scrollTo({top:0,behavior:'smooth'});close()};
+    var y0=scrollY;addEventListener('scroll',function f(){if(Math.abs(scrollY-y0)>innerHeight*0.8){close();removeEventListener('scroll',f)}},{passive:true});
+  }
+  var rp=null; try{rp=JSON.parse(sessionStorage.getItem('a07-replay')||'null');sessionStorage.removeItem('a07-replay')}catch(e){}
+  if(rp&&rp.ch!==cn) rp=null;
+  var bm=!rp&&!location.hash&&get()[cn]; if(bm&&bm.i<3) bm=null;
+  function go(){
+    if(rp){ jump(rp); var box=art.querySelectorAll('.act')[rp.box]; if(box){box.classList.add('dc-fresh');setTimeout(function(){box.classList.remove('dc-fresh')},1700)} }
+    else if(bm){ jump(bm); toast(); }
+    show(); setTimeout(function(){ready=true},600);
+  }
+  if(rp||bm){ var done=false; function once(){if(done)return;done=true;go()}
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){requestAnimationFrame(once)}); setTimeout(once,900);
+  } else { show(); ready=true; }
+
+  var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 3.5v4.5h4.5"/></svg>';
+  [].forEach.call(art.querySelectorAll('.act'),function(box,k){
+    var b=document.createElement('button');b.type='button';b.className='dc-again';b.innerHTML=IC;b.setAttribute('aria-label','Chơi lại tương tác này');b.tabIndex=-1;
+    box.appendChild(b); var tm=0;
+    function later(){clearTimeout(tm);b.classList.remove('on');b.tabIndex=-1;if(box.classList.contains('done'))tm=setTimeout(function(){b.classList.add('on');b.tabIndex=0},1800)}
+    new MutationObserver(function(){if(box.classList.contains('done')&&!b.classList.contains('on')&&!tm)later()}).observe(box,{attributes:true,attributeFilter:['class']});
+    box.addEventListener('pointerdown',function(e){if(e.target.closest('.dc-again'))return;tm=0;later()},{passive:true});
+    b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+    b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();
+      if(window.a07sfx)window.a07sfx('flip'); b.classList.add('spin');
+      var r=box.getBoundingClientRect(), i=els.indexOf(box);
+      try{sessionStorage.setItem('a07-replay',JSON.stringify({ch:cn,i:i<0?anchor().i:i,off:Math.round(r.top),box:k}))}catch(err){}
+      ready=false; setTimeout(function(){location.reload()},260);
+    });
+  });
+})();
+
+(function(){
+  var cv=document.querySelector('.cv'),cw=document.getElementById('cw'); if(!cv||!cw) return;
+  var cn=+(location.pathname.match(/ch(\d+)\.html$/)||[0,0])[1];
+  var bar=document.querySelector('header.bar'), endNav=document.querySelector('footer .nav');
+  function sfx(n){if(window.a07sfx)window.a07sfx(n)}
+  function read(){try{return cn<=+(localStorage.getItem('a07-done')||0)}catch(e){return true}}
+
+  var nx=cv.querySelector('.nx'); function mark(){if(nx)nx.classList.toggle('left',!read())}
+  mark(); setInterval(mark,2000);
+
+  var endIn=false; if(endNav&&'IntersectionObserver' in window)new IntersectionObserver(function(es){endIn=es[0].isIntersecting;upd()}).observe(endNav);
+  function upd(){var dr=document.querySelector('.drawer.on'),t=document.querySelector('.dc-toast.on');
+    var on=!(bar&&bar.classList.contains('hide'))&&!endIn&&!dr&&!t&&cw.hidden;cv.classList.toggle('on',on)}
+  var q=0; addEventListener('scroll',function(){if(!q){q=1;requestAnimationFrame(function(){q=0;upd()})}},{passive:true});
+  setInterval(upd,600); setTimeout(upd,300);
+  var back=null, lastFocus=null;
+  function open(href){cw.querySelector('.go').setAttribute('href',href);lastFocus=document.activeElement;cw.hidden=false;upd();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){cw.classList.add('on')})});sfx('nudge');setTimeout(function(){cw.querySelector('.stay').focus()},60)}
+  function close(){cw.classList.remove('on');setTimeout(function(){cw.hidden=true;upd();if(lastFocus&&lastFocus.focus)lastFocus.focus()},260)}
+  cw.querySelector('.stay').addEventListener('click',close);
+  cw.querySelector('.sh').addEventListener('click',close);
+  cw.querySelector('.go').addEventListener('click',function(){sfx('flip')});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!cw.hidden)close()});
+
+  [].forEach.call(document.querySelectorAll('.cv .nx, footer .nav a.next'),function(a){
+    a.addEventListener('click',function(e){if(read()){sfx('flip');return}e.preventDefault();open(a.getAttribute('href'))})});
+  var pv=cv.querySelector('.pv'); if(pv)pv.addEventListener('click',function(){sfx('flip')});
+})();
+(function client(URL) {
+  var KEY; try { KEY = localStorage.getItem('a07-pen'); } catch (e) {}
+  if (!KEY || !URL) return;
+  var root = document.documentElement, art = document.querySelector('article');
+  if (!art) return;
+  var CH = String(+((location.pathname.match(/ch(\d+)\.html$/) || [])[1] || 0)); if (CH === '0') return;
+  var SRC = null, EDITS = {}, OTHERS = {}, QK = 'a07-pen-q', ROLE = 'tg', NAME = 'Clair';
+  try { ROLE = localStorage.getItem('a07-pen-role') || 'tg'; NAME = localStorage.getItem('a07-pen-name') || 'Clair'; } catch (e) {}
+  function sfx(n) { if (window.a07sfx) window.a07sfx(n); }
+  function call(o) { o.type = 'pen'; o.key = KEY; return fetch(URL, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function q() { try { return JSON.parse(localStorage.getItem(QK) || '[]') || []; } catch (e) { return []; } }
+  function setQ(l) { try { localStorage.setItem(QK, JSON.stringify(l)); } catch (e) {} }
+  function paras(pi) { return art.querySelectorAll('p[data-pi="' + pi + '"]'); }
+  function srcOf(pi) {
+    if (SRC && SRC[pi] != null) return SRC[pi];
+    return [].map.call(paras(pi), function (p) { return p.textContent; }).join(' ');
+  }
+  function lost() { try { localStorage.removeItem('a07-pen'); localStorage.removeItem('a07-pen-role'); localStorage.removeItem('a07-pen-name'); } catch (e) {} pill.innerHTML = 'Mật mã trên máy này không còn đúng. Mở lại ở trang Tác giả.'; }
+
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.id = 'pen'; btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Bật hoặc tắt bút sửa truyện');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.8 6.8l3.4 3.4"/><path d="M4 20h7"/></svg><span class="n"></span>'; document.body.appendChild(btn);
+  var pill = document.createElement('button'); pill.type = 'button'; pill.className = 'pen-pill'; document.body.appendChild(pill);
+  var sheet = document.createElement('div'); sheet.className = 'pen-sheet'; sheet.hidden = true; document.body.appendChild(sheet);
+
+  function waiting() { var n = 0; Object.keys(OTHERS).forEach(function (k) { OTHERS[k].forEach(function (x) { if (!x.st) n++; }); }); return n; }
+  function count() {
+    var n = Object.keys(EDITS).length, w = waiting(); btn.querySelector('.n').textContent = (n + w) ? n + w : '';
+    var verb = ROLE === 'pt' ? 'Chạm đoạn để đề xuất' : 'Chạm đoạn để sửa';
+    pill.innerHTML = verb + (n ? ' · <b>' + n + ' chỗ</b>' : '') + (w ? ' · <b>' + w + ' chờ duyệt</b>' : '');
+  }
+  function mark(pi) {
+    var e = EDITS[pi];
+    [].forEach.call(paras(pi), function (p) {
+      p.classList.toggle('pen-has', !!e);
+      p.classList.toggle('pen-note', !!(e && !e.sua));
+      p.classList.toggle('pen-wait', !!(e && e.wait));
+      var o = OTHERS[pi] || [];
+      p.classList.toggle('pen-pt', o.length > 0);
+      p.classList.toggle('pen-ok', o.length > 0 && o.every(function (x) { return x.st === 'gật'; }));
+    });
+  }
+  function on(v) {
+    root.classList.toggle('pen-on', v); btn.setAttribute('aria-pressed', v ? 'true' : 'false');
+    try { sessionStorage.setItem('a07-pen-on', v ? '1' : ''); } catch (e) {}
+    dispatchEvent(new Event('scroll'));
+    if (v) { sfx('glint'); load(); }
+  }
+  btn.onclick = function () { on(!root.classList.contains('pen-on')); };
+
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    fetch('goc/ch' + ('0' + CH).slice(-2) + '.json').then(function (r) { return r.json(); }).then(function (a) { SRC = a; }).catch(function () {});
+    flush().then(function () { return call({ op: 'list', ch: CH }); }).then(function (r) {
+      if (!r.ok) { if (r.why === 'sai' || r.why === 'chua-co') lost(); return; }
+      ROLE = r.role || 'tg'; NAME = r.name || 'Clair';
+      try { localStorage.setItem('a07-pen-role', ROLE); localStorage.setItem('a07-pen-name', NAME); } catch (e) {}
+      r.list.forEach(function (e) { if (e.by === NAME) EDITS[e.pi] = e; else (OTHERS[e.pi] = OTHERS[e.pi] || []).push(e); });
+      Object.keys(OTHERS).forEach(mark);
+      q().forEach(function (o) { if (o.ch === CH) { EDITS[o.pi] = { pi: o.pi, goc: o.goc, sua: o.sua, note: o.note, wait: 1 }; } });
+      Object.keys(EDITS).forEach(mark); count();
+    }).catch(function () {
+      q().forEach(function (o) { if (o.ch === CH) { EDITS[o.pi] = { pi: o.pi, goc: o.goc, sua: o.sua, note: o.note, wait: 1 }; mark(o.pi); } });
+      count(); pill.innerHTML = 'Đang mất mạng · chỗ sửa sẽ được giữ lại';
+    });
+  }
+
+  function flush() {
+    var l = q(); if (!l.length) return Promise.resolve();
+    var o = l[0];
+    return call(o).then(function (r) {
+      if (r.ok || r.why === 'trong') { setQ(q().slice(1)); if (o.ch === CH && EDITS[o.pi]) { delete EDITS[o.pi].wait; EDITS[o.pi].id = r.id; mark(o.pi); } return flush(); }
+    });
+  }
+
+  function diff(a, b) {
+    var A = a.split(/(\s+)/), B = b.split(/(\s+)/), n = A.length, m = B.length, i, j;
+    if (n * m > 400000) return esc(b);
+    var T = []; for (i = 0; i <= n; i++) { T.push(new Uint16Array(m + 1)); }
+    for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) T[i][j] = A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+    var out = '', d = '', s = ''; i = 0; j = 0;
+    function put() { if (d) out += '<del>' + esc(d) + '</del>'; if (s) out += '<ins>' + esc(s) + '</ins>'; d = s = ''; }
+    while (i < n && j < m) {
+      if (A[i] === B[j]) { put(); out += esc(A[i]); i++; j++; }
+      else if (T[i + 1][j] >= T[i][j + 1]) d += A[i++]; else s += B[j++];
+    }
+    while (i < n) d += A[i++]; while (j < m) s += B[j++]; put();
+    return out;
+  }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function close() { sheet.classList.remove('on'); [].forEach.call(art.querySelectorAll('.pen-cur'), function (p) { p.classList.remove('pen-cur'); }); setTimeout(function () { sheet.hidden = true; sheet.innerHTML = ''; }, 260); document.body.style.overflow = ''; }
+  function openSheet(html) {
+    sheet.innerHTML = '<div class="pen-box" role="dialog" aria-modal="true">' + html + '</div>'; sheet.hidden = false;
+    document.body.style.overflow = 'hidden'; requestAnimationFrame(function () { sheet.classList.add('on'); }); sfx('flip');
+  }
+  sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('[data-x]')) close(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+
+  function edit(pi) {
+    var goc = srcOf(pi), e = EDITS[pi] || {};
+    [].forEach.call(paras(pi), function (p) { p.classList.add('pen-cur'); });
+    var sg = (OTHERS[pi] || []).map(function (x, i) {
+      return '<div class="pen-sg' + (x.st === 'gật' ? ' ok' : '') + '" data-i="' + i + '"><span class="who">' + esc(x.by) + (x.st === 'gật' ? ' · cậu đã gật' : ' đề xuất') + '</span>' +
+        (x.sua ? '<div class="pen-diff">' + diff(x.goc.trim(), x.sua.trim()) + '</div>' : '') + (x.note ? '<p class="nt">' + esc(x.note) + '</p>' : '') +
+        '<div class="pen-row">' + (x.st === 'gật' ? '<button type="button" class="un">Huỷ gật</button>' : '<button type="button" class="yes">Gật</button>') +
+        '<button type="button" class="no">Bỏ</button>' + (x.sua ? '<button type="button" class="cp">Sửa tiếp từ bản này</button>' : '') + '</div></div>';
+    }).join('');
+    var pt = ROLE === 'pt';
+    openSheet('<h3>Đoạn ' + (+pi + 1) + '</h3>' + (sg ? '<p class="sub">Đề xuất của phụ tá: gật thì tớ sửa vào truyện khi cậu bảo "kéo bản Cle".</p>' + sg + '<div class="pen-mine"><h3>Bản của cậu</h3></div>' : '') +
+      '<p class="sub">' + (pt ? 'Sửa thẳng vào chữ bên dưới. Đề xuất của cậu sẽ chờ tác giả duyệt. ' : 'Sửa thẳng vào chữ bên dưới. ') + 'Chữ nghiêng nằm giữa hai dấu *.</p>' +
+      '<textarea class="tx" rows="6"></textarea><div class="pen-diff me" hidden></div>' +
+      '<label for="pen-nt"' + (pt ? ' hidden' : '') + '>Ghi chú cho Claude (không bắt buộc)</label><textarea id="pen-nt" class="note" rows="2"' + (pt ? ' hidden' : '') + ' placeholder="Ví dụ: câu này cứng quá, đọc lại giúp tớ"></textarea>' +
+      '<div class="pen-row"><button type="button" class="go">Lưu</button><button type="button" class="rm"' + (EDITS[pi] ? '' : ' hidden') + '>Bỏ chỗ sửa này</button><button type="button" data-x>Đóng</button></div><p class="pen-msg" aria-live="polite"></p>');
+    var tx = sheet.querySelector('.tx'), nt = sheet.querySelector('.note'), dv = sheet.querySelector('.pen-diff.me'), msg = sheet.querySelector('.pen-msg');
+    tx.value = e.sua || goc; nt.value = e.note || '';
+    function grow() { tx.style.height = 'auto'; tx.style.height = Math.min(tx.scrollHeight + 4, innerHeight * 0.45) + 'px'; }
+    function show() { var v = tx.value.trim(); dv.hidden = v === goc.trim(); if (!dv.hidden) dv.innerHTML = diff(goc.trim(), v); grow(); }
+    tx.addEventListener('input', show); setTimeout(show, 0);
+    [].forEach.call(sheet.querySelectorAll('.pen-sg'), function (box) {
+      var x = OTHERS[pi][+box.getAttribute('data-i')];
+      function review(o, st) { call(o).catch(function () {}); x.st = st; }
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest('button'); if (!b) return;
+        if (b.classList.contains('yes')) { review({ op: 'review', id: x.id, yes: 1 }, 'gật'); sfx('ink'); box.classList.add('ok'); box.querySelector('.who').textContent = x.by + ' · cậu đã gật'; b.outerHTML = '<button type="button" class="un">Huỷ gật</button>'; }
+        else if (b.classList.contains('un')) { review({ op: 'review', id: x.id, undo: 1 }, ''); box.classList.remove('ok'); box.querySelector('.who').textContent = x.by + ' đề xuất'; b.outerHTML = '<button type="button" class="yes">Gật</button>'; }
+        else if (b.classList.contains('no')) { call({ op: 'review', id: x.id }).catch(function () {}); OTHERS[pi] = OTHERS[pi].filter(function (y) { return y !== x; }); if (!OTHERS[pi].length) delete OTHERS[pi]; box.remove(); }
+        else if (b.classList.contains('cp')) { tx.value = x.sua; show(); tx.focus(); return; }
+        mark(pi); count();
+      });
+    });
+    sheet.querySelector('.go').onclick = function () {
+      var sua = tx.value.trim(), note = pt ? '' : nt.value.trim();
+      if (sua === goc.trim()) sua = '';
+      if (!sua && !note) { msg.textContent = 'Chưa có gì đổi cả.'; return; }
+      var o = { op: 'save', ch: CH, pi: +pi, goc: goc, sua: sua, note: note };
+      EDITS[pi] = { pi: +pi, goc: goc, sua: sua, note: note, id: e.id, wait: 1 }; mark(pi); count();
+      msg.textContent = 'Đang gửi…'; this.disabled = true;
+      call(o).then(function (r) {
+        if (!r.ok) { if (r.why === 'sai' || r.why === 'chua-co') { lost(); msg.textContent = 'Mật mã trên máy này không còn đúng.'; } else msg.textContent = 'Chưa lưu được, cậu thử lại nhé.'; return; }
+        EDITS[pi].id = r.id; delete EDITS[pi].wait; mark(pi); sfx('ink'); flash(pi); close();
+      }).catch(function () {
+        var l = q().filter(function (x) { return !(x.ch === CH && x.pi === +pi && x.op === 'save'); }); l.push(o); setQ(l);
+        sfx('ink'); flash(pi); close(); pill.innerHTML = 'Đang mất mạng · đã giữ chỗ sửa, có mạng sẽ tự gửi';
+      });
+    };
+    sheet.querySelector('.rm').onclick = function () {
+      var id = (EDITS[pi] || {}).id; delete EDITS[pi]; mark(pi); count();
+      setQ(q().filter(function (x) { return !(x.ch === CH && x.pi === +pi); }));
+      if (id) call({ op: 'del', id: id }).catch(function () {});
+      close();
+    };
+  }
+  function flash(pi) { [].forEach.call(paras(pi), function (p) { p.classList.remove('pen-flash'); void p.offsetWidth; p.classList.add('pen-flash'); }); }
+
+  art.addEventListener('click', function (e) {
+    if (!root.classList.contains('pen-on')) return;
+    var p = e.target.closest && e.target.closest('p[data-pi]'); if (!p || !art.contains(p)) return;
+    if (getSelection && String(getSelection()).length > 2) return;
+    e.preventDefault(); e.stopPropagation(); edit(p.getAttribute('data-pi'));
+  }, true);
+
+  pill.onclick = function () {
+    var items = [];
+    Object.keys(EDITS).forEach(function (k) { var x = EDITS[k]; items.push({ k: +k, h: '<li data-go="' + k + '"' + (x.sua ? '' : ' class="nt"') + '><small>Đoạn ' + (+k + 1) + (x.sua ? ' · sửa chữ' : ' · ghi chú') + (x.wait ? ' · chưa gửi' : '') + '</small>' + esc((x.note || x.sua).slice(0, 140)) + '</li>' }); });
+    Object.keys(OTHERS).forEach(function (k) { OTHERS[k].forEach(function (x) { items.push({ k: +k, h: '<li data-go="' + k + '" class="pt' + (x.st ? ' ok' : '') + '"><small>Đoạn ' + (+k + 1) + ' · ' + esc(x.by) + (x.st ? ' · đã gật' : ' · chờ duyệt') + '</small>' + esc((x.note || x.sua).slice(0, 140)) + '</li>' }); }); });
+    items.sort(function (a, b) { return a.k - b.k; });
+    if (!items.length && ROLE === 'pt') return;
+    openSheet('<h3>Chỗ đã ghi · Chương ' + CH + '</h3><p class="sub">' + (ROLE === 'pt' ? 'Chạm để nhảy tới đoạn đó. Đề xuất của cậu đang chờ tác giả duyệt.' : 'Chạm để nhảy tới đoạn đó. Trang chỉ đổi sau khi cậu bảo Claude "kéo bản Cle".') + '</p><ul class="pen-list">' +
+      items.map(function (x) { return x.h; }).join('') + '</ul>' + (ROLE === 'tg' ? '<a class="pen-link" href="tacgia.html#phu-ta">Quản lý phụ tá</a>' : '') +
+      '<div class="pen-row"><button type="button" data-x>Đóng</button></div>');
+    sheet.querySelector('.pen-list').onclick = function (e) {
+      var li = e.target.closest('li'); if (!li) return; var k = li.getAttribute('data-go'); close();
+      var p = paras(k)[0]; if (p) { p.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { flash(k); }, 500); }
+    };
+  };
+
+  count();
+  var was; try { was = sessionStorage.getItem('a07-pen-on'); } catch (e) {}
+  if (was) on(true); else { load(); }
+})("https://script.google.com/macros/s/AKfycbzb6LuML7Rwsq6OhoYN52ZLsMO0tR7ENJvvnOjk5SQRPxBBz_iAIY4PSKOvv5oY1hwu/exec");
+
+(function(){
+  if(window.a07Nhac)return;window.a07Nhac=1;
+  var au=null,box=null;
+  function q(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+  function fmt(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+  function duck(v,s){try{if(window.a07bedTo)window.a07bedTo(v,s)}catch(e){}}
+  function reset(b){if(!b)return;q('[data-seek] i',b).forEach(function(i){i.style.width='0'});q('[data-time]',b).forEach(function(t){t.textContent=t.getAttribute('data-time')})}
+  function ui(){var on=au&&!au.paused;
+    q('[data-song-box]').forEach(function(b){var me=b===box&&on;b.classList.toggle('on',me);var x=b.querySelector('.song-btn');if(x)x.setAttribute('aria-pressed',me?'true':'false')})}
+  function tick(){if(!au||!box)return;var d=au.duration||0,p=d?au.currentTime/d:0;
+    q('[data-seek] i',box).forEach(function(i){i.style.width=(p*100).toFixed(2)+'%'});
+    if(d)q('[data-time]',box).forEach(function(t){t.textContent=fmt(d-au.currentTime)})}
+  function meta(title,art){try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:'Project Artos 07',artwork:[{src:art||'icons/icon-512.png',sizes:art?'600x600':'512x512',type:art?'image/jpeg':'image/png'}]})}catch(e){}}
+  function get(){if(au)return au;au=new Audio();au.preload='none';au.setAttribute('playsinline','');
+    au.addEventListener('play',function(){duck(0,.8);ui()});
+    au.addEventListener('pause',function(){duck(1,1.6);ui()});
+    au.addEventListener('ended',function(){duck(1,1.6);au.currentTime=0;reset(box);ui()});
+    au.addEventListener('timeupdate',tick);au.addEventListener('loadedmetadata',tick);
+    return au}
+  function play(a){var p=a.play();if(p&&p.catch)p.catch(function(){ui()})}
+  function toggle(btn){var b=btn.closest('[data-song-box]'),a=get();
+    if(box&&box.getAttribute('data-song-box')===b.getAttribute('data-song-box')){
+      if(box!==b){reset(box);box=b;if(a.paused)play(a)}else if(a.paused)play(a);else a.pause();tick();ui();return}
+    reset(box);box=b;a.src=btn.getAttribute('data-src');meta(btn.getAttribute('data-title'),btn.getAttribute('data-art'));play(a);ui()}
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.song-btn[data-song]');if(b){ev.preventDefault();toggle(b)}});
+  function seek(ev,bar){if(bar.closest('[data-song-box]')!==box||!au||!au.duration)return;var r=bar.getBoundingClientRect(),x=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;au.currentTime=Math.max(0,Math.min(1,x/r.width))*au.duration;tick()}
+  document.addEventListener('pointerdown',function(ev){var bar=ev.target.closest&&ev.target.closest('[data-seek]');if(bar)seek(ev,bar)});
+  addEventListener('pagehide',function(){if(au&&!au.paused)au.pause()});
+})();
+
+</script>
+<script src="fx-df5f8a9dd0.js"></script>
+</body>
+</html>
