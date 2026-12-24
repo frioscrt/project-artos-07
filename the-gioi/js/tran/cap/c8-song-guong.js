@@ -1,0 +1,41 @@
+// Anomaly Sense đấu Understudy: kiếm gỗ nhìn trước đường đòn, bầy mảnh gương bắt chước dáng từng Core khác mà đánh.
+import { V3, em, ra, vao, kep, pha, bam } from '../../toan.js';
+import { Tuong } from '../../core/song.js';
+import { bung, canhMacDinh, VONG } from './chung.js';
+const P = V3, _v = V3(), Y = V3(0, 1, 0);
+export default {
+  k: ['song', 'guong'], ten: 'Anomaly Sense đấu Understudy', den: [260, 200],
+  viA: (Q, c) => c.song.p.clone().addScaledVector(c.song.d, 16), viB: (Q, c) => c.guong.p,
+  don(Q, c) { const g = c.guong; g.dang = 'khoi'; g.B.length = 0; for (const m of g.M) m.tan = 0; g.nhanh = 7; g.G = 0; c.song.F.length = 0; c.song.di = null; c.song.ve = null; },
+  dau(Q, c) { const s = c.song, g = c.guong; s.co = 12; s.F.length = 0; s.di = null; s.ve = null; s.p.copy(Q.q(136, 92, 170)); s.nen.copy(s.p); s.d.set(0, -1, 0); s.dD.copy(s.d); s.toc = 6; s.sang = s.sangD = 1; g.day = null; g.co = g.coD = 6.4; g.dang = 'khoi'; g.B.length = 0; g.nhanh = 6; g.sang = g.sangD = .5; g.p.copy(Q.q(156, 44, 140)); g.nen.copy(g.p); g.d.set(0, 0, 1); g.dD.copy(g.d); for (const m of g.M) { m.tan = 0; m.p.copy(Q.q(156, 0, 140)).add(P((m.h - .5) * 60, 2 + 4 * bam(m.h * 9), (bam(m.h * 5) - .5) * 100)); m.s = 1; m.v.set(0, 0, 0); } },
+  kich(Q, c) {
+    const { T, tg } = Q, s = c.song, g = c.guong, at = (x, f, d) => Q.at(x, f, d), q = (...a) => Q.q(...a), h = (...a) => Q.h(...a), MS = Q.mA, MG = Q.mB, ho = ['choang', 'chem'];
+    const toi = (p, T_, k = em) => { T.nem('song', p, T_, k); }, chem = (p, d, T_, toc = 26) => { toi(p, T_, vao); s.toc = toc; s.dD.copy(d); }, thu = (p, d, T_) => { toi(p, T_, em); s.toc = 11; s.dD.copy(d); };
+    /** hé ra vài đường kiếm tương lai, đường cuối là đường sẽ đi */
+    const truoc = (L, giay) => { for (const [b, d] of L) { const f = new Tuong(s.p, b, s.d, d); f.so = 8; f.sang = 1.5; s.F.push(f); T.hen(giay, () => { f.kD = 0; }); } s.gon(s.p.clone(), 46, .9, 1.3); Q.keu('ngan', s.p, .8, .9); }, vo = (tu, luc, T_ = .6) => { g.no(tu, luc, T_); T.dv.vang('kinh', tu, Y, 26, { toc: 50, xoe: 1, co: [.8, 2.6], nguy: .3, song: 6 }); Q.keu('vo_kinh_to', tu, .8, 1); }, bien = (dang, co, d, nhanh = 12) => { g.dang = dang; g.coD = co; g.nhanh = nhanh; if (d) g.dD.copy(d); Q.keu('kinh', g.p, .8, 1); };
+    // mở: mảnh gương trên mặt phố bay lên kết khối, kiếm gỗ hạ xuống
+    at(-8, () => { toi(q(138, 40, 168), 1.4, em); s.toc = 5; }); at(-6.6, () => { s.dD.copy(h(-.1, 1, 0)); s.gon(s.p.clone(), 60, 1.4, 1.2); Q.keu('ngan', s.p, .8, .6); }); at(-5, () => { bien('giao', 5.2, h(-.1, .9, .2), 5); });
+    // chậm: vô số đường kiếm xanh hiện ra quanh lưỡi thật, rồi một nhát chém xuống
+    at(-2.9, () => { thu(q(140, 44, 172), h(-.5, .85, .1), .35); truoc([[q(152, 34, 152), h(.9, .1, -.4)], [q(146, 50, 156), h(.4, .3, -.9)], [q(158, 30, 160), h(1, -.3, .1)], [q(148, 40, 156), h(.6, -.2, -.8)]], 1.0); }); Q.da(0, () => s.p, .95, .85); at(0, () => { chem(q(148, 40, 156), h(.6, -.1, -.75), .2, 30); g.dD.copy(h(-.7, .5, .5)); }, -.2);
+    at(0, () => { const p = q(155, 42, 146); Q.cu(p, h(.3, 0, -1), MS, .95, { t: ho }); vo(p, 60, .7); s.gon(p, 70, 1, 1.4); toi(q(134, 46, 176), .4, bung); g.toi(q(160, 48, 134), .4, bung); });
+    // gương hoá roi xích, quật trượt vào toà nhà
+    at(1.5, () => { bien('xich', 7.5, h(-.4, .1, .9), 13); g.toi(q(150, 52, 160), .4, em); Q.keu('xich_re', g.p, .7, .9); }); Q.da(2.5, () => g.p, .9, .8); at(2.5, () => { g.dD.copy(h(1, -.05, -.1)); g.d.copy(h(.8, 0, .6)); g.toi(q(152, 44, 152), .2, vao); toi(q(130, 26, 164), .22, bung); s.dD.copy(h(-.8, .5, 0)); }, -.24);
+    at(2.5, () => { const p = q(182, 43, 150); Q.cu(p, h(1, 0, -.1), MG, .8, { bui: 0, t: ['choang', 'xich_va'] }); Q.vaoNha(Q.N(5), p, 14, h(1, -.05, 0), 32, 1); T.dv.vang('kinh', p, h(-1, .2, 0), 24, { toc: 40, xoe: .9, co: [.8, 2.4], nguy: .3, song: 6 }); });
+    // ba nhịp: gương làm thương, làm quạt, làm ô; kiếm biết trước nên lần nào cũng tới đúng chỗ
+    [[5, 'giao', 5.4, 150, 46, 142, 138, 40, 158, .8, .1, -.6, .5], [6, 'quat', 7.5, 146, 36, 136, 160, 44, 154, -.8, .2, -.6, .6], [7, 'o', 6.6, 150, 32, 130, 148, 62, 148, .1, -.7, -.75, .9]].forEach(([x, dang, co, X, y, z, a, b, e, u, v, w, m]) => { at(x - .95, () => { bien(dang, co, h(-u * .4, dang == 'o' ? .8 : .2, 1), 16); g.toi(q(X, y, z), .25, em); truoc([[q(a, b, e), h(u, v, w)], [q(a - u * 14, b + 8, e), h(-u, v, w)]], .42); }); Q.da(x, () => s.p, .6, 1.1); at(x, () => chem(q(a, b, e), h(u, v, w), .16, 34), -.16); at(x, () => { const p = q(X, y + 2, z + 8); Q.cu(p, h(u * .5, 0, -1), MS, m, { t: ho, kinh: 32 }); vo(p, 44 + 30 * m, .34); T.hen(.1, () => { s.toc = 12; s.dD.copy(h(-u, .8, .3)); toi(q(a - u * 8, b + 6, e + 12), .28, bung); }); }); });
+    // gương hoá mưa tên rồi ôm trọn thanh kiếm, tống vào toà nhà
+    at(8.2, () => { bien('ten', 9, h(0, 0, 1), 12); g.toi(q(148, 48, 150), .3, em); thu(q(152, 34, 168), h(-.2, 1, 0), .35); }); at(9.2, () => { bien('khoi', 4.4, h(0, 0, 1), 16); g.toi(s.p.clone().add(P(0, 16, 0)), .25, vao); Q.keu('nen_to', s.p, .5, 1.1); T.hen(.28, () => { toi(q(160, 44, 162), .4, em); g.toi(q(160, 60, 162), .4, em); T.giatMay(2, s.p, Y, .35); }); }); Q.da(11, () => g.p, 1, .75); at(11, () => { toi(q(122, 32, 180), .36, vao); s.toc = 12; s.dD.copy(h(-.6, .8, .1)); g.toi(q(121, 46, 180), .36, vao); }, -.36);
+    at(11, () => { const p = q(114, 44, 180); Q.cu(p, h(-1, 0, .1), MG, 1, { kinh: 52, t: ho }); Q.vaoNha(Q.N(2), p, 17, h(-1, -.05, .1), 34, 1); vo(p, 60, .8); g.toi(q(156, 58, 186), .7, bung); bien('khoi', 6.4, h(0, 0, 1), 7); T.hen(.2, () => Q.keu('loat_ten', p, .6, .9)); });
+    at(11.5, () => { Q.dN = q(130, 44, 181); Q.doNha(2, 47, h(1, 0, .08), Q.dN, 18, p => { Q.cu(p.clone().setY(p.y + 5), Y, MS, 1, { t: ho, kinh: 60 }); chem(q(132, 50, 184), h(.7, .7, .1), .12, 40); s.gon(p, 80, 1.1, 1.6); T.hen(.12, () => { tg.sap.thoi(q(130, 46, 182), 64, 62); Q.keu('loat_ten', p, .8, .8); }); }); truoc([[q(132, 50, 184), h(.7, .7, .1)], [q(124, 40, 190), h(-.6, .7, .2)], [q(140, 34, 176), h(.9, .3, .2)]], 1.6); }); at(12.6, () => { thu(q(129, 16, 182), h(-.3, 1, .1), .8); s.sangD = 2; });
+    // lật kèo: gương hoá thành chính thanh kiếm; hai lưỡi chạm nhau, bản giả vỡ
+    at(18.9, () => { bien('giao', 6.6, h(-.3, 1, .1), 12); g.toi(q(162, 46, 188), .5, em); thu(q(130, 34, 190), h(-.6, .8, .2), .5); }); at(19.9, () => truoc([[q(144, 40, 190), h(.9, .2, .1)], [q(140, 52, 192), h(.8, -.5, .2)], [q(150, 30, 190), h(.7, .7, .1)]], .5)); Q.da(21, () => s.p, 1, .9); at(21, () => { chem(q(142, 38, 190), h(.95, .25, 0), .18, 34); g.dD.copy(h(-1, .3, .1)); g.d.copy(h(-.6, .8, .1)); g.toi(q(156, 46, 189), .18, vao); }, -.18);
+    at(21, () => { const p = q(153, 45, 192); Q.cu(p, h(1, 0, .1), MS, .95, { t: ho }); T.dungT = .14; s.gon(p, 80, 1, 1.5); T.hen(.1, () => vo(p, 80, .8)); }); at(22.3, () => { bien('khoi', 6, h(0, 0, 1), 9); g.toi(q(164, 44, 184), .5, em); s.toc = 14; s.dD.copy(h(-.3, 1, .3)); toi(q(132, 46, 192), .4, em); Q.keu('vut_kiem', s.p, .8, .8); });
+    // kết: nhát chém kéo theo mọi tương lai cùng lúc
+    at(23.4, () => { thu(q(124, 40, 192), h(-.9, .4, .1), .4); truoc([[q(160, 38, 186), h(1, -.1, 0)], [q(158, 52, 188), h(.9, .4, 0)], [q(158, 26, 188), h(.9, -.5, 0)], [q(154, 44, 194), h(1, .1, .3)], [q(154, 34, 180), h(1, 0, -.3)]], .85); bien('o', 7, h(-1, .1, .1), 12); }); Q.da(25, () => s.p, 1, .7); at(25, () => { chem(q(156, 37, 186), h(1, -.12, 0), .26, 40); g.toi(q(178, 35, 184), .26, vao); }, -.26);
+    at(25, () => { const p = q(181, 34, 184); Q.cu(p, h(1, -.2, 0), MS, 1, { kinh: 60, t: ho }); Q.vaoNha(Q.N(6), p, 18, h(1, -.1, 0), 38, 1); T.dungT = .16; vo(p, 95, 3.6); T.dv.vang('kinh', p, h(-1, .5, .2), 40, { toc: 70, xoe: 1, co: [1, 3.4], nguy: .3, song: 8 }); s.gon(p, 100, 1.4, 1.6); T.hen(.2, () => Q.keu('loat_ten', p, .7, .75)); });
+    at(25.6, () => { Q.sapNha(6, 30, h(-1, 0, .12)); s.toc = 8; s.dD.copy(h(.2, 1, .1)); toi(q(142, 40, 190), .8, bung); }); at(29.5, () => { s.toc = 3; s.dD.copy(h(-.06, -1, 0)); toi(q(144, 46, 190), 1.8, em); s.sangD = 1; g.toi(q(162, 30, 190), .1, em); bien('khoi', 4.5, h(0, 0, 1), 2.2); }); at(32, () => s.gon(s.p.clone(), 90, 2.2, 1));
+  },
+  khung(Q, c, d) { c.guong.khung(d); c.song.khung(d); },
+  vong: [{ k: .45, a: [66, -12], R: [70, 82], h: [12, 28], cao: 40, rong: 6, an: [4, 5, 6, 7] }, VONG[1], VONG[2]],
+  canh: canhMacDinh()
+};
